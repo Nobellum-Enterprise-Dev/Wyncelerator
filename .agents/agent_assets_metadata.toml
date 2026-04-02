@@ -18,3 +18,21 @@ id = "yeF3IEZuDlnLZLa8PDnfI"
 uri = "file://artifacts/wyncelerator-site/public/apply-hero.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "yJoC1936v-TSq_CmC_pdR"
+uri = "file://artifacts/wyncelerator-site/public/community-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "F-1xfiQIdX9nJT0jlUwfM"
+uri = "file://artifacts/wyncelerator-site/public/resources-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "rbslUnDQ8jKVm1Ba8chJ2"
+uri = "file://artifacts/wyncelerator-site/public/contact-hero.png"
+type = "image"
+title = "generated_image"
