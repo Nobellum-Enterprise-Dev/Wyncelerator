@@ -21,7 +21,9 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   ├── mockup-sandbox/     # React + Vite canvas mockup preview server (port 8081)
+│   └── wyncelerator-site/  # WyNcelerator public website (port 23366, previewPath /)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -90,6 +92,20 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 ### `lib/api-client-react` (`@workspace/api-client-react`)
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
+
+### `artifacts/wyncelerator-site` (`@workspace/wyncelerator-site`)
+
+WyNcelerator public marketing website. React + Vite, Tailwind, Framer Motion. No backend needed (pure frontend).
+
+- Port: 23366 (reads `PORT` env var), previewPath: `/`
+- Fonts: Instrument Serif (italic headings), Barlow (body/UI) — loaded from Google Fonts in `index.html`
+- CSS: `src/index.css` — black-themed design system + `liquid-glass` / `liquid-glass-strong` CSS component classes
+- Routing: `wouter` with `base={import.meta.env.BASE_URL}`
+- Pages: `src/pages/Home.tsx` (full landing page), `src/pages/About.tsx` (about/story)
+- Components: `src/components/Nav.tsx` (floating pill navbar), `src/components/HlsVideo.tsx` (lazy hls.js video player)
+- Hero video: `public/wyn-hero-bg.mp4` served statically
+- HLS video streams from Mux used for section backgrounds
+- Company docs (brand, programs, leadership, etc.): `artifacts/mockup-sandbox/src/components/mockups/wyncelerator/docs/`
 
 ### `scripts` (`@workspace/scripts`)
 

@@ -7,7 +7,7 @@ export const modules: ModuleMap = {
   "./components/mockups/agency-landing/HlsVideo.tsx": () => import("../components/mockups/agency-landing/HlsVideo.tsx"),
   "./components/mockups/synapse-hero/HeroSection.tsx": () => import("../components/mockups/synapse-hero/HeroSection.tsx"),
   "./components/mockups/velorah-hero/VelorahCinematicHero.tsx": () => import("../components/mockups/velorah-hero/VelorahCinematicHero.tsx"),
+  "./components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx": () => import("../components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx"),
   "./components/mockups/wyncelerator/WyNcelerator.tsx": () => import("../components/mockups/wyncelerator/WyNcelerator.tsx"),
-  "./components/mockups/wyncelerator/WyNceleratorAbout.tsx": () => import("../components/mockups/wyncelerator/WyNceleratorAbout.tsx"),
-  "./components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx": () => import("../components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx")
+  "./components/mockups/wyncelerator/WyNceleratorAbout.tsx": () => import("../components/mockups/wyncelerator/WyNceleratorAbout.tsx")
 };
