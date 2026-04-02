@@ -493,7 +493,7 @@ function FAQ() {
     { q: "What happens after my program ends?", a: "You remain part of the WyNcelerator community forever. Access to networks, events, capital opportunities, and peer support continues." },
   ];
   return (
-    <section className="py-24 px-6 bg-black">
+    <section id="faq" className="py-24 px-6 bg-black">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <Badge>FAQ</Badge>

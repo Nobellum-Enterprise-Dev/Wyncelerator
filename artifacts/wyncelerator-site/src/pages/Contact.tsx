@@ -8,7 +8,7 @@ const LIME = "#C8F135";
 const CREAM = "#F5F2ED";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
-const SUBJECTS = ["General Inquiry", "Programs & Applications", "Partnership Opportunity", "Media & Press", "Other"];
+const SUBJECTS = ["General", "Programs", "Partnership", "Media"];
 
 const SOCIALS = [
   { label: "LinkedIn", url: "https://linkedin.com", icon: "in" },
@@ -248,15 +248,15 @@ function InfoColumn() {
       <div style={{ background: CREAM, borderRadius: 10, padding: "22px 24px", border: "1px solid rgba(0,0,0,0.07)" }}>
         <div style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#0d1a0d", marginBottom: 6 }}>Have a program question?</div>
         <p style={{ ...inter, fontSize: "0.78rem", color: "#666", lineHeight: 1.55, margin: "0 0 12px" }}>
-          Check our Programs FAQ or jump straight to applying — we review every application personally.
+          Check our FAQ on the homepage — we've answered the most common questions founders ask before applying.
         </p>
-        <Link href="/programs">
+        <Link href="/#faq">
           <button style={{
             ...inter, background: "none", border: "none", cursor: "pointer",
             color: NAV_BG, fontWeight: 600, fontSize: "0.78rem",
             padding: 0, display: "inline-flex", alignItems: "center", gap: 4,
           }}>
-            Explore programs <ArrowUpRight size={12} />
+            View FAQ <ArrowUpRight size={12} />
           </button>
         </Link>
       </div>

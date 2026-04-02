@@ -36,3 +36,21 @@ id = "rbslUnDQ8jKVm1Ba8chJ2"
 uri = "file://artifacts/wyncelerator-site/public/contact-hero.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "zm-00Bao8XknGJJE_GK1a"
+uri = "file://artifacts/wyncelerator-site/public/testimonial-ayasha.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "snjZjMO4-F91KjAplbZBN"
+uri = "file://artifacts/wyncelerator-site/public/testimonial-fatima.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AP3s0PnRKFseTl7ZDMSro"
+uri = "file://artifacts/wyncelerator-site/public/testimonial-priya.png"
+type = "image"
+title = "generated_image"

@@ -9,6 +9,7 @@ const inter = { fontFamily: "'Inter', sans-serif" };
 
 const TESTIMONIALS = [
   {
+    photo: "/testimonial-ayasha.png",
     initials: "AP",
     color: "#2E5FA3",
     name: "Ayasha Patel",
@@ -18,6 +19,7 @@ const TESTIMONIALS = [
       "WyNcelerator didn't just give me a mentor. It gave me a whole ecosystem — founders who understood my cross-border challenges, investors who actually showed up, and a community that pushed me forward when I wasn't sure I could.",
   },
   {
+    photo: "/testimonial-fatima.png",
     initials: "FA",
     color: "#7B5EA7",
     name: "Fatima Al-Rashid",
@@ -27,6 +29,7 @@ const TESTIMONIALS = [
       "The trade mission to Toronto completely changed the trajectory of our company. In five days I had more qualified meetings than I had arranged in twelve months of outreach on my own. That's the WyN network working.",
   },
   {
+    photo: "/testimonial-priya.png",
     initials: "PS",
     color: "#2A7D5E",
     name: "Priya Sharma",
@@ -139,13 +142,15 @@ function Testimonials() {
                 "{t.quote}"
               </p>
               <div style={{ display: "flex", alignItems: "center", gap: 12, borderTop: "1px solid rgba(0,0,0,0.07)", paddingTop: 16 }}>
-                <div style={{
-                  width: 42, height: 42, borderRadius: "50%",
-                  background: t.color, display: "flex", alignItems: "center", justifyContent: "center",
-                  flexShrink: 0,
-                }}>
-                  <span style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#fff" }}>{t.initials}</span>
-                </div>
+                <img
+                  src={t.photo}
+                  alt={t.name}
+                  style={{
+                    width: 42, height: 42, borderRadius: "50%",
+                    objectFit: "cover", flexShrink: 0,
+                    filter: "saturate(0.15) contrast(1.05)",
+                  }}
+                />
                 <div>
                   <div style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#0d1a0d" }}>{t.name}</div>
                   <div style={{ ...inter, fontSize: "0.75rem", color: "#666" }}>{t.venture}</div>
