@@ -5,5 +5,6 @@ export const modules: ModuleMap = {
   "./components/mockups/agency-landing/AgencyLanding.tsx": () => import("../components/mockups/agency-landing/AgencyLanding.tsx"),
   "./components/mockups/agency-landing/BlurText.tsx": () => import("../components/mockups/agency-landing/BlurText.tsx"),
   "./components/mockups/agency-landing/HlsVideo.tsx": () => import("../components/mockups/agency-landing/HlsVideo.tsx"),
-  "./components/mockups/synapse-hero/HeroSection.tsx": () => import("../components/mockups/synapse-hero/HeroSection.tsx")
+  "./components/mockups/synapse-hero/HeroSection.tsx": () => import("../components/mockups/synapse-hero/HeroSection.tsx"),
+  "./components/mockups/velorah-hero/VelorahCinematicHero.tsx": () => import("../components/mockups/velorah-hero/VelorahCinematicHero.tsx")
 };
