@@ -4,6 +4,10 @@ import {
   Linkedin, ArrowRight, Award, TrendingUp,
 } from "lucide-react";
 import { HlsVideo } from "@/components/HlsVideo";
+import nurselPhoto from "@assets/Nursel_Atar_Headshot_1775165927155.jpeg";
+import malcolmPhoto from "@assets/Malcolm_crop_1775165927154.jpg";
+import sedefPhoto from "@assets/Sedef_A_Headshot_1775165927156.jpeg";
+import bilgePhoto from "@assets/Bilge-OTBX_Buzz_1775165927156.jpg";
 
 const serif = { fontFamily: "'Instrument Serif', serif", fontStyle: "italic" as const };
 const barlow = { fontFamily: "'Barlow', sans-serif" };
@@ -277,10 +281,10 @@ function GlobalPresence() {
 
 function Leadership() {
   const team = [
-    { name: "Nursel Atar", title: "Founder & Chair", role: "35 yrs international law | CTBC WoN Founder", bio: "Legal powerhouse with deep expertise in cross-border transactions. The visionary behind WyNcelerator's mission to empower women founders globally.", initials: "NA" },
-    { name: "Malcolm Wright", title: "Vice Chair", role: "Co-Founder Nobellum | Founder Wrightway Education", bio: "Partnership architect focused on international collaboration and accessible learning. Brings strategic business development to every ecosystem he builds.", initials: "MW" },
-    { name: "Sedef Akinli Kocak, PhD", title: "Director", role: "AI Director, Vector Institute | Adjunct Prof., Ontario Tech", bio: "Canada's Top 25 Women in AI. AI researcher and workforce capacity builder bringing cutting-edge tech insight and responsible innovation leadership.", initials: "SK" },
-    { name: "Bilge Isikdogan", title: "Director", role: "Educator | Strategic Consultant | Community Builder", bio: "Toronto-based consultant at the intersection of international business and community. Passionate about accessible pathways for underrepresented founders.", initials: "BI" },
+    { name: "Nursel Atar", title: "Founder & Chair", role: "35 yrs international law | CTBC WoN Founder", bio: "Legal powerhouse with deep expertise in cross-border transactions. The visionary behind WyNcelerator's mission to empower women founders globally.", photo: nurselPhoto },
+    { name: "Malcolm Wright", title: "Vice Chair", role: "Co-Founder Nobellum | Founder Wrightway Education", bio: "Partnership architect focused on international collaboration and accessible learning. Brings strategic business development to every ecosystem he builds.", photo: malcolmPhoto },
+    { name: "Sedef Akinli Kocak, PhD", title: "Director", role: "AI Director, Vector Institute | Adjunct Prof., Ontario Tech", bio: "Canada's Top 25 Women in AI. AI researcher and workforce capacity builder bringing cutting-edge tech insight and responsible innovation leadership.", photo: sedefPhoto },
+    { name: "Bilge Isikdogan", title: "Director", role: "Educator | Strategic Consultant | Community Builder", bio: "Toronto-based consultant at the intersection of international business and community. Passionate about accessible pathways for underrepresented founders.", photo: bilgePhoto },
   ];
   return (
     <section id="leadership" className="relative overflow-hidden bg-black" style={{ paddingTop: 128, paddingBottom: 128 }}>
@@ -300,11 +304,11 @@ function Leadership() {
           </p>
         </div>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {team.map(({ name, title, role, bio, initials }) => (
+          {team.map(({ name, title, role, bio, photo }) => (
             <div key={name} className="liquid-glass rounded-2xl overflow-hidden">
               <div className="p-7 flex flex-col items-center text-center" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-                <div className="liquid-glass-strong rounded-full w-16 h-16 flex items-center justify-center mb-4">
-                  <span className="text-white font-bold text-xl" style={barlow}>{initials}</span>
+                <div className="rounded-full w-20 h-20 overflow-hidden mb-4 ring-1 ring-white/20">
+                  <img src={photo} alt={name} className="w-full h-full object-cover object-top" />
                 </div>
                 <div className="text-white text-sm font-semibold mb-0.5" style={barlow}>{name}</div>
                 <div className="text-white/50 text-xs" style={barlow}>{title}</div>
