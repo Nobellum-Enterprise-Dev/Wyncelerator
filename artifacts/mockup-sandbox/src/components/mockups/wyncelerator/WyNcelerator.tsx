@@ -7,6 +7,7 @@ import {
   CheckCircle, ArrowRight,
 } from "lucide-react";
 import { HlsVideo } from "../agency-landing/HlsVideo";
+import wynHeroBg from "../../../assets/videos/wyn-hero-bg.mp4";
 
 /* ─── Shared style tokens ─── */
 const serif = { fontFamily: "'Instrument Serif', serif", fontStyle: "italic" as const };
@@ -101,9 +102,8 @@ function Hero() {
     <section className="relative overflow-hidden bg-black" style={{ minHeight: 920 }}>
       {/* Video background */}
       <video
-        className="absolute w-full h-auto object-contain z-0"
-        style={{ top: "18%" }}
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4"
+        className="absolute w-full h-full object-cover z-0"
+        src={wynHeroBg}
         autoPlay loop muted playsInline
       />
       <div className="absolute inset-0 bg-black/20 z-0" />
