@@ -1,4 +1,4 @@
-const VIDEO_SRC = `${import.meta.env.BASE_URL}bg-loop.mp4`;
+const VIDEO_SRC = "/bg-loop.mp4";
 
 function VelorahNavbar() {
   const links = ["Home", "Studio", "About", "Journal", "Reach Us"];
