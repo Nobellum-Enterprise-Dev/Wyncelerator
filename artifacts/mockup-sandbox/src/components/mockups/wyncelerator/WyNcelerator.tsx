@@ -393,7 +393,7 @@ function Testimonials() {
   return (
     <section style={{ background: C.offWhite, padding: "6rem 2rem" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-        <SectionHeader heading="Community Voices" subheading='Hear from founders who've built with WyNcelerator.' />
+        <SectionHeader heading="Community Voices" subheading="Hear from founders who&apos;ve built with WyNcelerator." />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "1.5rem" }}>
           {testimonials.map(({ quote, name, title, initials }) => (
             <div key={name} style={{ background: "#fff", borderRadius: 16, padding: "2rem", boxShadow: "0 2px 14px rgba(31,78,121,0.07)", borderTop: `3px solid ${C.gold}` }}>
@@ -423,13 +423,32 @@ function Testimonials() {
 
 function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
+  const id = `faq-${q.replace(/\s+/g, "-").slice(0, 32)}`;
   return (
     <div style={{ borderBottom: `1px solid ${C.border}`, padding: "1.25rem 0" }}>
-      <button onClick={() => setOpen(!open)} style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", background: "none", border: "none", cursor: "pointer", textAlign: "left", padding: 0 }}>
+      <button
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls={id}
+        style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", background: "none", border: "none", cursor: "pointer", textAlign: "left", padding: 0 }}
+      >
         <span style={{ ...sans, fontSize: 15, fontWeight: 600, color: C.blue }}>{q}</span>
-        {open ? <Minus size={18} color={C.emerald} /> : <Plus size={18} color={C.emerald} />}
+        <span aria-hidden style={{ flexShrink: 0, marginLeft: 12 }}>
+          {open ? <Minus size={18} color={C.emerald} /> : <Plus size={18} color={C.emerald} />}
+        </span>
       </button>
-      {open && <p style={{ ...sans, fontSize: 14, color: C.gray, lineHeight: 1.7, margin: "0.75rem 0 0", maxWidth: "90%" }}>{a}</p>}
+      <div
+        id={id}
+        role="region"
+        style={{
+          overflow: "hidden",
+          maxHeight: open ? 400 : 0,
+          opacity: open ? 1 : 0,
+          transition: "max-height 0.28s ease, opacity 0.2s ease",
+        }}
+      >
+        <p style={{ ...sans, fontSize: 14, color: C.gray, lineHeight: 1.7, margin: "0.75rem 0 0", maxWidth: "92%" }}>{a}</p>
+      </div>
     </div>
   );
 }
