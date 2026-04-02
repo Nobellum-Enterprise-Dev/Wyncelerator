@@ -4,6 +4,7 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Programs from "@/pages/Programs";
 import Apply from "@/pages/Apply";
+import ComingSoon from "@/pages/ComingSoon";
 
 function NotFound() {
   return (
@@ -36,6 +37,24 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/programs" component={Programs} />
       <Route path="/apply" component={Apply} />
+      <Route path="/community">
+        <ComingSoon
+          title="Community"
+          subtitle="Connect with 200+ women and youth founders, global mentors, and cross-border collaborators building together."
+        />
+      </Route>
+      <Route path="/resources">
+        <ComingSoon
+          title="Resources"
+          subtitle="Workshops, press kit, founder stories, blog posts, and upcoming events — all in one place."
+        />
+      </Route>
+      <Route path="/contact">
+        <ComingSoon
+          title="Contact Us"
+          subtitle="Have questions about our programs or want to partner with WyNcelerator? We'd love to hear from you."
+        />
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );

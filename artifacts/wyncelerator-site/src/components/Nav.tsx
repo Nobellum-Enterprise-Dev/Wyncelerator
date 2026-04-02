@@ -40,12 +40,14 @@ export function Nav() {
             );
           })}
         </div>
-        <button
-          className="flex items-center gap-1.5 bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium hover:bg-white/90 transition-colors"
-          style={barlow}
-        >
-          Apply Now <ArrowUpRight size={14} />
-        </button>
+        <Link href="/apply">
+          <button
+            className="flex items-center gap-1.5 bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium hover:bg-white/90 transition-colors"
+            style={barlow}
+          >
+            Apply Now <ArrowUpRight size={14} />
+          </button>
+        </Link>
       </div>
     </nav>
   );
