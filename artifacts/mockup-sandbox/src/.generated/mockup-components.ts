@@ -9,5 +9,6 @@ export const modules: ModuleMap = {
   "./components/mockups/velorah-hero/VelorahCinematicHero.tsx": () => import("../components/mockups/velorah-hero/VelorahCinematicHero.tsx"),
   "./components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx": () => import("../components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx"),
   "./components/mockups/wyncelerator/WyNcelerator.tsx": () => import("../components/mockups/wyncelerator/WyNcelerator.tsx"),
-  "./components/mockups/wyncelerator/WyNceleratorAbout.tsx": () => import("../components/mockups/wyncelerator/WyNceleratorAbout.tsx")
+  "./components/mockups/wyncelerator/WyNceleratorAbout.tsx": () => import("../components/mockups/wyncelerator/WyNceleratorAbout.tsx"),
+  "./components/mockups/wyncelerator-launchify-hero/WyNceleratorLaunchifyHero.tsx": () => import("../components/mockups/wyncelerator-launchify-hero/WyNceleratorLaunchifyHero.tsx")
 };

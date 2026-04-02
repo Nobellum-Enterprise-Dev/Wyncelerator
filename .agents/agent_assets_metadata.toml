@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "__bjSFxr8Pnv8OrPQ7UwR"
+uri = "file://artifacts/mockup-sandbox/public/images/wyn-hero-bg.png"
+type = "image"
+title = "generated_image"
