@@ -1,7 +1,9 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { Nav } from "@/components/Nav";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
+import Programs from "@/pages/Programs";
+import Apply from "@/pages/Apply";
 
 function NotFound() {
   return (
@@ -18,11 +20,22 @@ function NotFound() {
   );
 }
 
+const LAUNCHIFY_ROUTES = ["/programs", "/apply", "/community", "/resources", "/contact"];
+
+function AppNav() {
+  const [location] = useLocation();
+  const isLaunchify = LAUNCHIFY_ROUTES.some((r) => location === r || location.startsWith(r + "/"));
+  if (isLaunchify) return null;
+  return <Nav />;
+}
+
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
+      <Route path="/programs" component={Programs} />
+      <Route path="/apply" component={Apply} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -31,7 +44,7 @@ function Router() {
 function App() {
   return (
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-      <Nav />
+      <AppNav />
       <Router />
     </WouterRouter>
   );

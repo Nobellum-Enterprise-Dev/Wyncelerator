@@ -6,9 +6,8 @@ const barlow = { fontFamily: "'Barlow', sans-serif" };
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Programs", href: "/#programs" },
-  { label: "Leadership", href: "/about#leadership" },
-  { label: "Partners", href: "/about#partners" },
+  { label: "Programs", href: "/programs" },
+  { label: "Apply", href: "/apply" },
 ];
 
 export function Nav() {

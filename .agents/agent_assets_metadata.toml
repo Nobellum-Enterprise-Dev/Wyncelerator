@@ -6,3 +6,15 @@ id = "__bjSFxr8Pnv8OrPQ7UwR"
 uri = "file://artifacts/mockup-sandbox/public/images/wyn-hero-bg.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "ITUkZQd73uPx6jP01Z69t"
+uri = "file://artifacts/wyncelerator-site/public/programs-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "yeF3IEZuDlnLZLa8PDnfI"
+uri = "file://artifacts/wyncelerator-site/public/apply-hero.png"
+type = "image"
+title = "generated_image"
