@@ -1,4 +1,6 @@
-const VIDEO_SRC = "/bg-loop.mp4";
+import bgLoopVideo from "../../../assets/videos/bg-loop.mp4";
+
+const VIDEO_SRC = bgLoopVideo;
 
 function VelorahNavbar() {
   const links = ["Home", "Studio", "About", "Journal", "Reach Us"];
