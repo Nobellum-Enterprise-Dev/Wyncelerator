@@ -134,7 +134,7 @@ function Hero() {
     <div style={{ position: "relative", height: 440, overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0,
-        backgroundImage: "url(/contact-hero.png)",
+        backgroundImage: "url(/team/IMG_6615.jpg)",
         backgroundSize: "cover", backgroundPosition: "center 30%",
         filter: "saturate(0.06) brightness(0.62)",
       }} />

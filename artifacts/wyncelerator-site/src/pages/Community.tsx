@@ -81,7 +81,7 @@ function Hero() {
     <div style={{ position: "relative", height: 500, overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0,
-        backgroundImage: "url(/community-hero.png)",
+        backgroundImage: "url(/team/IMG_6620.jpg)",
         backgroundSize: "cover", backgroundPosition: "center 30%",
         filter: "saturate(0.06) brightness(0.62)",
       }} />
@@ -118,6 +118,61 @@ function Hero() {
         <p style={{ ...inter, fontWeight: 400, fontSize: "0.97rem", color: "rgba(255,255,255,0.7)", marginTop: 16, maxWidth: 480, lineHeight: 1.65 }}>
           Founders who've been there. Mentors who've done it. A community that holds you accountable and celebrates your wins.
         </p>
+      </div>
+    </div>
+  );
+}
+
+function PhotoGallery() {
+  const photos = [
+    { src: "/team/IMG_6620.jpg", alt: "Large WyNcelerator cohort group event" },
+    { src: "/team/IMG_6621.jpg", alt: "Cohort workshop and classroom session" },
+    { src: "/team/IMG_6622.jpg", alt: "Celebratory group with hands raised" },
+    { src: "/team/IMG_6623.jpg", alt: "WyNcelerator community event" },
+    { src: "/team/IMG_6619.jpg", alt: "Event with agenda presentation on screen" },
+    { src: "/team/IMG_6615.jpg", alt: "Women's group with certificate celebration" },
+  ];
+  return (
+    <div style={{ background: "#0d1a0d", padding: "72px 2.5rem" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Community in Action</p>
+        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 44px", lineHeight: 1.1 }}>
+          Real founders. Real moments.
+        </h2>
+        <style>{`
+          .wyn-gallery-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+          @media (min-width: 640px) { .wyn-gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+          @media (min-width: 900px) { .wyn-gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+        `}</style>
+        <div className="wyn-gallery-grid">
+          {photos.map((photo, i) => (
+            <div key={i} style={{
+              borderRadius: 10, overflow: "hidden",
+              aspectRatio: "4/3",
+              position: "relative",
+            }}>
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                style={{
+                  width: "100%", height: "100%",
+                  objectFit: "cover",
+                  display: "block",
+                  filter: "saturate(0.12) contrast(1.05) brightness(0.85)",
+                  transition: "filter 0.3s, transform 0.3s",
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLImageElement).style.filter = "saturate(0.5) contrast(1.05) brightness(0.9)";
+                  (e.currentTarget as HTMLImageElement).style.transform = "scale(1.03)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLImageElement).style.filter = "saturate(0.12) contrast(1.05) brightness(0.85)";
+                  (e.currentTarget as HTMLImageElement).style.transform = "scale(1)";
+                }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -316,6 +371,7 @@ export default function Community() {
       <LaunchifyNav />
       <div style={{ paddingTop: 60 }}>
         <Hero />
+        <PhotoGallery />
         <Testimonials />
         <MentorNetwork />
         <Events />

@@ -42,11 +42,13 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-black" style={{ minHeight: 780 }}>
-      <HlsVideo
-        src="https://stream.mux.com/9JXDljEVWYwWu01PUkAemafDugK89o01BR6zqJ3aS9u00A.m3u8"
+      <img
+        src="/team/IMG_4011.jpg"
+        alt="WyNcelerator team at BDC atrium"
         className="absolute inset-0 w-full h-full object-cover z-0"
+        style={{ filter: "saturate(0.08) brightness(0.6)" }}
       />
-      <div className="absolute inset-0 bg-black/60 z-[1]" />
+      <div className="absolute inset-0 bg-black/55 z-[1]" />
       <VideoFades />
       <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 min-h-[780px]">
         <motion.div
@@ -203,6 +205,37 @@ function Values() {
             </div>
             <h3 className="text-white text-lg mb-2" style={serif}>{title}</h3>
             <p className="text-white/60 text-sm leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CohortPhotoStrip() {
+  const photos = [
+    { src: "/team/IMG_4011.jpg", alt: "WyNcelerator team at BDC atrium" },
+    { src: "/team/IMG_6619.jpg", alt: "Event with agenda on screen" },
+    { src: "/team/IMG_6621.jpg", alt: "Cohort in workshop session" },
+  ];
+  return (
+    <section className="py-16 px-6 md:px-16 bg-black overflow-hidden">
+      <div className="max-w-6xl mx-auto mb-10 text-center">
+        <Badge>Cohort in Action</Badge>
+        <SectionHeading>Where the work happens.</SectionHeading>
+        <p className="mt-4 text-white/50 text-sm max-w-md mx-auto leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
+          Workshops, masterclasses, and events that turn founders into builders.
+        </p>
+      </div>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+        {photos.map((photo, i) => (
+          <div key={i} className="rounded-2xl overflow-hidden" style={{ aspectRatio: "4/3" }}>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              className="w-full h-full object-cover"
+              style={{ filter: "saturate(0.1) brightness(0.75)" }}
+            />
           </div>
         ))}
       </div>
@@ -416,6 +449,7 @@ export default function About() {
       <MissionVision />
       <OurStory />
       <Values />
+      <CohortPhotoStrip />
       <Impact />
       <GlobalPresence />
       <Leadership />
