@@ -2,9 +2,9 @@ import { ArrowUpRight, Calendar, MapPin, Users } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
 
-const NAV_BG = "#1B2D1B";
-const LIME = "#C8F135";
-const CREAM = "#F5F2ED";
+const NAV_BG = "#1F4E79";
+const GOLD = "#C6A75C";
+const CREAM = "#F4EFE8";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 const TESTIMONIALS = [
@@ -42,7 +42,7 @@ const TESTIMONIALS = [
 
 const MENTORS = [
   { initials: "AO", color: "#2E5FA3", name: "Dr. Amara Osei", domain: "Legal & Compliance", org: "Partner, Fraser LLP" },
-  { initials: "MC", color: "#1B2D1B", name: "Marcus Chen", domain: "Venture Capital", org: "Principal, Relay Ventures" },
+  { initials: "MC", color: "#1F4E79", name: "Marcus Chen", domain: "Venture Capital", org: "Principal, Relay Ventures" },
   { initials: "EY", color: "#7B5EA7", name: "Elif Yıldız", domain: "International Expansion", org: "CEO, TradeLink Advisory" },
   { initials: "SM", color: "#A0522D", name: "Sandra Morrison", domain: "Marketing & Brand", org: "Founder, True North Creative" },
   { initials: "KM", color: "#2A7D5E", name: "Kofi Mensah", domain: "Operations & Scale", org: "COO, BuildRight Inc." },
@@ -87,20 +87,20 @@ function Hero() {
       }} />
       <div style={{
         position: "absolute", inset: 0,
-        background: "linear-gradient(to bottom, rgba(27,45,27,0.55) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.65) 100%)",
+        background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
       <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 70, width: 280, height: 240, pointerEvents: "none" }}>
-        <path d="M230 28 C210 12, 182 44, 238 64 C278 78, 262 26, 230 28" stroke="#E53E3E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="238" y1="21" x2="252" y2="10" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <line x1="238" y1="21" x2="226" y2="10" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <path d="M60 185 Q95 162 132 184 Q165 204 200 170" stroke="#E53E3E" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+        <path d="M230 28 C210 12, 182 44, 238 64 C278 78, 262 26, 230 28" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <line x1="238" y1="21" x2="252" y2="10" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <line x1="238" y1="21" x2="226" y2="10" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <path d="M60 185 Q95 162 132 184 Q165 204 200 170" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
       </svg>
       <div style={{ position: "relative", zIndex: 10, paddingTop: 120, paddingLeft: "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
         }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E53E3E", flexShrink: 0, boxShadow: "0 0 0 3px rgba(229,62,62,0.25)" }} />
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>200+ Founders</span>
           <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
           <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>3 countries & growing</span>
@@ -113,7 +113,7 @@ function Hero() {
           letterSpacing: "-0.035em", margin: 0,
         }}>
           A network built<br />
-          <span style={{ color: LIME }}>for builders.</span>
+          <span style={{ color: GOLD }}>for builders.</span>
         </h1>
         <p style={{ ...inter, fontWeight: 400, fontSize: "0.97rem", color: "rgba(255,255,255,0.7)", marginTop: 16, maxWidth: 480, lineHeight: 1.65 }}>
           Founders who've been there. Mentors who've done it. A community that holds you accountable and celebrates your wins.
@@ -233,7 +233,7 @@ function Events() {
               display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap",
             }}>
               <div style={{
-                background: LIME, borderRadius: 6, padding: "10px 14px",
+                background: GOLD, borderRadius: 6, padding: "10px 14px",
                 display: "flex", flexDirection: "column", alignItems: "center",
                 flexShrink: 0, minWidth: 64,
               }}>
@@ -272,7 +272,7 @@ function JoinCTA() {
           {["#2E5FA3", "#7B5EA7", "#2A7D5E", "#A0522D"].map((c, i) => (
             <div key={c} style={{
               width: 40, height: 40, borderRadius: "50%", background: c,
-              border: "2px solid #F5F2ED", marginLeft: i > 0 ? -10 : 0,
+              border: "2px solid #F4EFE8", marginLeft: i > 0 ? -10 : 0,
               display: "flex", alignItems: "center", justifyContent: "center",
             }}>
               <Users size={14} style={{ color: "rgba(255,255,255,0.85)" }} />

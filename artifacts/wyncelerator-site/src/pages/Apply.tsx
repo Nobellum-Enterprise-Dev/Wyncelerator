@@ -3,9 +3,9 @@ import { ArrowUpRight, CheckCircle, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
 
-const NAV_BG = "#1B2D1B";
-const LIME = "#C8F135";
-const CREAM = "#F5F2ED";
+const NAV_BG = "#1F4E79";
+const GOLD = "#C6A75C";
+const CREAM = "#F4EFE8";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 const STAGES = ["Idea stage", "Pre-revenue", "Revenue generating", "Scaling", "Other"];
@@ -59,23 +59,23 @@ function Hero() {
       }} />
       <div style={{
         position: "absolute", inset: 0,
-        background: "linear-gradient(to bottom, rgba(27,45,27,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
+        background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
       <svg
         viewBox="0 0 280 240" fill="none"
         style={{ position: "absolute", right: "5%", top: 80, width: 260, height: 220, pointerEvents: "none" }}
       >
-        <path d="M200 40 C180 22, 155 52, 210 70 C252 83, 235 34, 200 40" stroke="#E53E3E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="208" y1="33" x2="222" y2="22" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <line x1="208" y1="33" x2="196" y2="22" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <path d="M50 180 Q85 158 120 178 Q152 196 188 165" stroke="#E53E3E" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="4 3" />
+        <path d="M200 40 C180 22, 155 52, 210 70 C252 83, 235 34, 200 40" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <line x1="208" y1="33" x2="222" y2="22" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <line x1="208" y1="33" x2="196" y2="22" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <path d="M50 180 Q85 158 120 178 Q152 196 188 165" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="4 3" />
       </svg>
       <div style={{ position: "relative", zIndex: 10, paddingTop: 110, paddingLeft: "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 20,
         }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E53E3E", flexShrink: 0, boxShadow: "0 0 0 3px rgba(229,62,62,0.25)" }} />
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Cohort 2026</span>
           <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
           <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>Rolling applications open</span>
@@ -88,7 +88,7 @@ function Hero() {
           letterSpacing: "-0.035em", margin: 0,
         }}>
           Ready to build<br />
-          <span style={{ color: LIME }}>your future?</span>
+          <span style={{ color: GOLD }}>your future?</span>
         </h1>
         <p style={{
           ...inter, fontWeight: 400, fontSize: "0.97rem",
@@ -117,7 +117,7 @@ function ProcessSteps() {
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <span style={{
                   ...inter, fontWeight: 800, fontSize: "2rem",
-                  color: LIME, lineHeight: 1, letterSpacing: "-0.04em",
+                  color: GOLD, lineHeight: 1, letterSpacing: "-0.04em",
                 }}>
                   {step.number}
                 </span>
@@ -142,7 +142,7 @@ function ProcessSteps() {
 function CohortBanner() {
   return (
     <div style={{
-      background: LIME, padding: "20px 2.5rem",
+      background: GOLD, padding: "20px 2.5rem",
       display: "flex", alignItems: "center", justifyContent: "center", gap: 32, flexWrap: "wrap",
     }}>
       {[
@@ -152,7 +152,7 @@ function CohortBanner() {
         { label: "Equity", value: "Free — always" },
       ].map(({ label, value }) => (
         <div key={label} style={{ textAlign: "center" }}>
-          <div style={{ ...inter, fontSize: "0.65rem", fontWeight: 700, color: "rgba(27,45,27,0.6)", letterSpacing: "0.12em", textTransform: "uppercase" }}>{label}</div>
+          <div style={{ ...inter, fontSize: "0.65rem", fontWeight: 700, color: "rgba(31,78,121,0.6)", letterSpacing: "0.12em", textTransform: "uppercase" }}>{label}</div>
           <div style={{ ...inter, fontSize: "0.95rem", fontWeight: 800, color: NAV_BG }}>{value}</div>
         </div>
       ))}
@@ -239,7 +239,7 @@ function ApplicationForm() {
         border: "1px solid rgba(0,0,0,0.08)", display: "flex", flexDirection: "column", alignItems: "center", gap: 16,
       }}>
         <div style={{ width: 56, height: 56, borderRadius: "50%", background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <CheckCircle size={28} style={{ color: LIME }} />
+          <CheckCircle size={28} style={{ color: GOLD }} />
         </div>
         <h3 style={{ ...inter, fontWeight: 800, fontSize: "1.5rem", color: "#0d1a0d", margin: 0, letterSpacing: "-0.02em" }}>
           Application received!
@@ -374,7 +374,7 @@ export default function Apply() {
           <Link href="/programs">
             <button style={{
               ...inter, background: "none", border: "none", cursor: "pointer",
-              color: LIME, fontWeight: 700, fontSize: "0.9rem",
+              color: GOLD, fontWeight: 700, fontSize: "0.9rem",
               display: "inline-flex", alignItems: "center", gap: 5,
             }}>
               Explore all programs <ChevronRight size={15} />

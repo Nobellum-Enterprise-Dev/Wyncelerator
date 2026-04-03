@@ -7,10 +7,10 @@ import malcolmPhoto from "@assets/Malcolm_crop_1775165927154.jpg";
 import sedefPhoto from "@assets/Sedef_A_Headshot_1775165927156.jpeg";
 import bilgePhoto from "@assets/Bilge-OTBX_Buzz_1775165927156.jpg";
 
-const NAV_BG = "#1B2D1B";
-const LIME = "#C8F135";
-const CREAM = "#F5F2ED";
-const RED = "#E53E3E";
+const NAV_BG = "#1F4E79";
+const GOLD = "#C6A75C";
+const CREAM = "#F4EFE8";
+const EMERALD = "#2E8B57";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 /* ── Shared sub-components ─────────────────────────────────────── */
@@ -40,7 +40,7 @@ function LimeBtn({ children, href }: { children: React.ReactNode; href?: string 
   const style: React.CSSProperties = {
     ...inter,
     display: "inline-flex", alignItems: "center", gap: 6,
-    background: LIME, color: NAV_BG,
+    background: GOLD, color: NAV_BG,
     border: "none", borderRadius: 6,
     padding: "10px 20px", fontSize: "0.82rem", fontWeight: 700,
     cursor: "pointer", textDecoration: "none",
@@ -65,8 +65,8 @@ function TextLink({ children, href }: { children: React.ReactNode; href?: string
 function Doodle1({ style }: { style?: React.CSSProperties }) {
   return (
     <svg width="110" height="90" viewBox="0 0 110 90" fill="none" style={style}>
-      <path d="M55 20 C75 10 95 30 85 50 C75 70 45 65 35 50 C25 35 35 15 55 20Z" stroke={RED} strokeWidth="2.2" fill="none" strokeLinecap="round" />
-      <path d="M30 72 Q55 60 80 72" stroke={RED} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+      <path d="M55 20 C75 10 95 30 85 50 C75 70 45 65 35 50 C25 35 35 15 55 20Z" stroke={EMERALD} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <path d="M30 72 Q55 60 80 72" stroke={EMERALD} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
     </svg>
   );
 }
@@ -74,7 +74,7 @@ function Doodle1({ style }: { style?: React.CSSProperties }) {
 function Doodle2({ style }: { style?: React.CSSProperties }) {
   return (
     <svg width="80" height="50" viewBox="0 0 80 50" fill="none" style={style}>
-      <path d="M5 30 Q20 5 40 25 Q60 45 75 20" stroke={RED} strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M5 30 Q20 5 40 25 Q60 45 75 20" stroke={EMERALD} strokeWidth="2" fill="none" strokeLinecap="round" />
     </svg>
   );
 }
@@ -113,11 +113,11 @@ function Hero() {
             ...inter,
             display: "inline-flex", alignItems: "center", gap: 8,
             background: "rgba(10,30,10,0.75)", backdropFilter: "blur(10px)",
-            border: `1px solid rgba(200,241,53,0.2)`,
+            border: `1px solid rgba(198,167,92,0.25)`,
             borderRadius: 999, padding: "7px 14px",
             fontSize: "0.73rem", color: "#fff",
           }}>
-            <span style={{ width: 8, height: 8, borderRadius: "50%", background: RED, display: "inline-block", boxShadow: `0 0 0 3px rgba(229,62,62,0.3)` }} />
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: EMERALD, display: "inline-block", boxShadow: `0 0 0 3px rgba(46,139,87,0.35)` }} />
             <span style={{ fontWeight: 700 }}>Cohort 2026</span>
             <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
             <span style={{ color: "rgba(255,255,255,0.7)", fontWeight: 400 }}>Applications now open</span>
@@ -140,7 +140,7 @@ function Hero() {
             The accelerator<br />
             that helps women<br />
             founders{" "}
-            <span style={{ color: LIME }}>build global</span>
+            <span style={{ color: EMERALD }}>build global</span>
             <br />ventures.
           </h1>
         </div>
@@ -218,7 +218,7 @@ function Stats() {
             padding: "32px 24px", textAlign: "center",
             borderRight: i < 3 ? "1px solid rgba(255,255,255,0.08)" : undefined,
           }}>
-            <div style={{ ...inter, fontWeight: 800, fontSize: "2.2rem", color: LIME, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.value}</div>
+            <div style={{ ...inter, fontWeight: 800, fontSize: "2.2rem", color: GOLD, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.value}</div>
             <div style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.55)", marginTop: 6 }}>{s.label}</div>
           </div>
         ))}
@@ -257,7 +257,7 @@ function ValueProposition() {
         </div>
         <div style={{ marginTop: 40 }}>
           <DarkBtn href="/about">
-            <span style={{ color: LIME }}>Learn Our Story</span> <ArrowUpRight size={14} style={{ color: LIME }} />
+            <span style={{ color: GOLD }}>Learn Our Story</span> <ArrowUpRight size={14} style={{ color: GOLD }} />
           </DarkBtn>
         </div>
       </div>
@@ -296,7 +296,7 @@ function Programs() {
               <span style={{
                 ...inter, fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em",
                 textTransform: "uppercase", color: NAV_BG,
-                background: `${LIME}55`, borderRadius: 4, padding: "3px 8px",
+                background: `${GOLD}55`, borderRadius: 4, padding: "3px 8px",
                 display: "inline-block", alignSelf: "flex-start",
               }}>{p.badge}</span>
               <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.97rem", color: "#0d1a0d", margin: 0 }}>{p.title}</h3>
@@ -305,7 +305,7 @@ function Programs() {
             </div>
           ))}
         </div>
-        <div style={{ marginTop: 28, padding: "20px 24px", background: `${LIME}22`, borderRadius: 10, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+        <div style={{ marginTop: 28, padding: "20px 24px", background: `${GOLD}22`, borderRadius: 10, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <p style={{ ...inter, fontSize: "0.84rem", color: NAV_BG, fontWeight: 600, margin: 0 }}>All WyNcelerator programs are 100% equity-free. We support your venture without claiming ownership.</p>
           <DarkBtn href="/apply">Apply for Cohort 2026 <ArrowUpRight size={13} /></DarkBtn>
         </div>
@@ -383,7 +383,7 @@ function Leadership() {
               />
               <div style={{ padding: "16px 18px" }}>
                 <div style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: NAV_BG }}>{name}</div>
-                <div style={{ ...inter, fontSize: "0.75rem", color: LIME.replace("C8F135", "4a7c1a"), fontWeight: 600, marginTop: 2, color: "#5a8a1a" }}>{title}</div>
+                <div style={{ ...inter, fontSize: "0.75rem", color: "#2E8B57", fontWeight: 600, marginTop: 2 }}>{title}</div>
                 <div style={{ ...inter, fontSize: "0.72rem", color: "#888", marginTop: 4, lineHeight: 1.5 }}>{role}</div>
               </div>
             </div>
@@ -424,9 +424,9 @@ function Partners() {
             }}>
               <div style={{
                 width: 44, height: 44, borderRadius: 8, flexShrink: 0,
-                background: `${LIME}22`, display: "flex", alignItems: "center", justifyContent: "center",
+                background: `${GOLD}22`, display: "flex", alignItems: "center", justifyContent: "center",
               }}>
-                <span style={{ ...inter, fontWeight: 700, fontSize: "0.65rem", color: LIME, textAlign: "center", lineHeight: 1.2 }}>{abbr}</span>
+                <span style={{ ...inter, fontWeight: 700, fontSize: "0.65rem", color: GOLD, textAlign: "center", lineHeight: 1.2 }}>{abbr}</span>
               </div>
               <div>
                 <div style={{ ...inter, fontWeight: 700, fontSize: "0.88rem", color: "#fff", marginBottom: 5 }}>{name}</div>
@@ -474,7 +474,7 @@ function HowItWorks() {
                 background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center",
                 marginBottom: 18, position: "relative", zIndex: 1,
               }}>
-                <span style={{ ...inter, fontWeight: 700, fontSize: "0.75rem", color: LIME }}>{s.num}</span>
+                <span style={{ ...inter, fontWeight: 700, fontSize: "0.75rem", color: GOLD }}>{s.num}</span>
               </div>
               <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.95rem", color: NAV_BG, margin: "0 0 10px" }}>{s.title}</h3>
               <p style={{ ...inter, fontSize: "0.81rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{s.desc}</p>
@@ -621,7 +621,7 @@ function CTAFooter() {
         display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12,
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ width: 22, height: 22, borderRadius: "50%", background: LIME, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 22, height: 22, borderRadius: "50%", background: GOLD, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <span style={{ ...inter, fontWeight: 800, fontSize: "0.55rem", color: NAV_BG }}>W</span>
           </div>
           <span style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#fff" }}>WyNcelerator</span>

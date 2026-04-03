@@ -3,9 +3,9 @@ import { ArrowUpRight, CheckCircle, Mail, MapPin, Globe } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
 
-const NAV_BG = "#1B2D1B";
-const LIME = "#C8F135";
-const CREAM = "#F5F2ED";
+const NAV_BG = "#1F4E79";
+const GOLD = "#C6A75C";
+const CREAM = "#F4EFE8";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 const SUBJECTS = ["General", "Programs", "Partnership", "Media"];
@@ -54,7 +54,7 @@ function ContactForm() {
         display: "flex", flexDirection: "column", alignItems: "center", gap: 16,
       }}>
         <div style={{ width: 56, height: 56, borderRadius: "50%", background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <CheckCircle size={28} style={{ color: LIME }} />
+          <CheckCircle size={28} style={{ color: GOLD }} />
         </div>
         <h3 style={{ ...inter, fontWeight: 800, fontSize: "1.4rem", color: "#0d1a0d", margin: 0, letterSpacing: "-0.02em" }}>Message sent!</h3>
         <p style={{ ...inter, fontSize: "0.88rem", color: "#555", lineHeight: 1.65, maxWidth: 340, margin: 0 }}>
@@ -140,20 +140,20 @@ function Hero() {
       }} />
       <div style={{
         position: "absolute", inset: 0,
-        background: "linear-gradient(to bottom, rgba(27,45,27,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
+        background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
       <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 60, width: 260, height: 220, pointerEvents: "none" }}>
-        <path d="M220 30 C200 12, 172 46, 228 66 C270 80, 252 26, 220 30" stroke="#E53E3E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="228" y1="23" x2="242" y2="12" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <line x1="228" y1="23" x2="216" y2="12" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <path d="M60 178 Q95 154 132 178 Q165 198 202 164" stroke="#E53E3E" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+        <path d="M220 30 C200 12, 172 46, 228 66 C270 80, 252 26, 220 30" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <line x1="228" y1="23" x2="242" y2="12" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <line x1="228" y1="23" x2="216" y2="12" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <path d="M60 178 Q95 154 132 178 Q165 198 202 164" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
       </svg>
       <div style={{ position: "relative", zIndex: 10, paddingTop: 112, paddingLeft: "2.5rem", maxWidth: 600 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
         }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E53E3E", flexShrink: 0, boxShadow: "0 0 0 3px rgba(229,62,62,0.25)" }} />
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Toronto & Virtual</span>
           <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
           <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>Reply within 1–2 business days</span>
@@ -164,7 +164,7 @@ function Hero() {
           lineHeight: 1.06, color: "#fff",
           letterSpacing: "-0.035em", margin: 0,
         }}>
-          Let's <span style={{ color: LIME }}>talk.</span>
+          Let's <span style={{ color: GOLD }}>talk.</span>
         </h1>
         <p style={{ ...inter, fontWeight: 400, fontSize: "0.97rem", color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 420, lineHeight: 1.65 }}>
           Whether you're a founder with questions, a partner with an idea, or a journalist with a story — we want to hear from you.
@@ -180,7 +180,7 @@ function InfoColumn() {
       <div style={{ background: "#fff", borderRadius: 10, padding: "28px 28px", border: "1px solid rgba(0,0,0,0.08)" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
           <div style={{ width: 36, height: 36, borderRadius: 6, background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-            <MapPin size={16} style={{ color: LIME }} />
+            <MapPin size={16} style={{ color: GOLD }} />
           </div>
           <div>
             <div style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#0d1a0d", marginBottom: 4 }}>Toronto Office</div>
@@ -197,7 +197,7 @@ function InfoColumn() {
       <div style={{ background: "#fff", borderRadius: 10, padding: "28px 28px", border: "1px solid rgba(0,0,0,0.08)" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
           <div style={{ width: 36, height: 36, borderRadius: 6, background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-            <Globe size={16} style={{ color: LIME }} />
+            <Globe size={16} style={{ color: GOLD }} />
           </div>
           <div>
             <div style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#0d1a0d", marginBottom: 4 }}>Virtual First</div>
@@ -212,7 +212,7 @@ function InfoColumn() {
       <div style={{ background: "#fff", borderRadius: 10, padding: "28px 28px", border: "1px solid rgba(0,0,0,0.08)" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
           <div style={{ width: 36, height: 36, borderRadius: 6, background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-            <Mail size={16} style={{ color: LIME }} />
+            <Mail size={16} style={{ color: GOLD }} />
           </div>
           <div>
             <div style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#0d1a0d", marginBottom: 4 }}>Email</div>
@@ -235,7 +235,7 @@ function InfoColumn() {
                 display: "flex", alignItems: "center", justifyContent: "center",
                 cursor: "pointer",
               }}>
-                <span style={{ ...inter, fontWeight: 700, fontSize: "0.78rem", color: LIME }}>{s.icon}</span>
+                <span style={{ ...inter, fontWeight: 700, fontSize: "0.78rem", color: GOLD }}>{s.icon}</span>
               </div>
             </a>
           ))}

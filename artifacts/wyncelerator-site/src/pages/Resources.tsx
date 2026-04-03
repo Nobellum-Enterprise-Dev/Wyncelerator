@@ -2,9 +2,9 @@ import { ArrowUpRight, Calendar, Download, Mail } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
 
-const NAV_BG = "#1B2D1B";
-const LIME = "#C8F135";
-const CREAM = "#F5F2ED";
+const NAV_BG = "#1F4E79";
+const GOLD = "#C6A75C";
+const CREAM = "#F4EFE8";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 const ARTICLES = [
@@ -42,7 +42,7 @@ const ARTICLES = [
   },
   {
     category: "Fundraising",
-    categoryColor: "#1B2D1B",
+    categoryColor: "#1F4E79",
     title: "Investor Readiness: What Canadian VCs Actually Want to See",
     excerpt: "We talked to 12 Canadian investors. Here's what your deck, data room, and pitch need to show before you take the first meeting.",
     date: "Feb 1, 2026",
@@ -90,20 +90,20 @@ function Hero() {
       }} />
       <div style={{
         position: "absolute", inset: 0,
-        background: "linear-gradient(to bottom, rgba(27,45,27,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
+        background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
       <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 70, width: 270, height: 230, pointerEvents: "none" }}>
-        <path d="M225 32 C205 14, 176 48, 234 66 C276 80, 258 28, 225 32" stroke="#E53E3E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="233" y1="25" x2="248" y2="13" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <line x1="233" y1="25" x2="220" y2="14" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <path d="M70 175 Q105 152 142 175 Q172 195 208 162" stroke="#E53E3E" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+        <path d="M225 32 C205 14, 176 48, 234 66 C276 80, 258 28, 225 32" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <line x1="233" y1="25" x2="248" y2="13" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <line x1="233" y1="25" x2="220" y2="14" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <path d="M70 175 Q105 152 142 175 Q172 195 208 162" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
       </svg>
       <div style={{ position: "relative", zIndex: 10, paddingTop: 120, paddingLeft: "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
         }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E53E3E", flexShrink: 0, boxShadow: "0 0 0 3px rgba(229,62,62,0.25)" }} />
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Founder Library</span>
           <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
           <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>Free for all founders</span>
@@ -116,7 +116,7 @@ function Hero() {
           letterSpacing: "-0.035em", margin: 0,
         }}>
           Tools, insights, and<br />
-          <span style={{ color: LIME }}>stories for founders.</span>
+          <span style={{ color: GOLD }}>stories for founders.</span>
         </h1>
         <p style={{ ...inter, fontWeight: 400, fontSize: "0.97rem", color: "rgba(255,255,255,0.7)", marginTop: 16, maxWidth: 480, lineHeight: 1.65 }}>
           Practical guides, founder stories, and workshops built for the realities of cross-border entrepreneurship.
@@ -212,7 +212,7 @@ function Workshops() {
                 display: "flex", flexDirection: "column", alignItems: "center",
                 flexShrink: 0, minWidth: 52, textAlign: "center",
               }}>
-                <span style={{ ...inter, fontWeight: 800, fontSize: "0.9rem", color: LIME, lineHeight: 1 }}>{w.date}</span>
+                <span style={{ ...inter, fontWeight: 800, fontSize: "0.9rem", color: GOLD, lineHeight: 1 }}>{w.date}</span>
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#0d1a0d" }}>{w.title}</div>
@@ -251,7 +251,7 @@ function PressMedia() {
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <button style={{
-              ...inter, background: LIME, border: "none", cursor: "pointer",
+              ...inter, background: GOLD, border: "none", cursor: "pointer",
               color: NAV_BG, fontWeight: 700, fontSize: "0.82rem",
               padding: "11px 20px", borderRadius: 4,
               display: "inline-flex", alignItems: "center", gap: 6,
@@ -282,7 +282,7 @@ function PressMedia() {
               padding: "16px 20px", display: "flex", justifyContent: "space-between", alignItems: "center",
             }}>
               <span style={{ ...inter, fontSize: "0.82rem", color: "rgba(255,255,255,0.55)" }}>{label}</span>
-              <span style={{ ...inter, fontWeight: 800, fontSize: "1.2rem", color: LIME }}>{value}</span>
+              <span style={{ ...inter, fontWeight: 800, fontSize: "1.2rem", color: GOLD }}>{value}</span>
             </div>
           ))}
         </div>

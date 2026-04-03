@@ -3,10 +3,10 @@ import { ArrowUpRight, Clock, Users, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
 
-const NAV_BG = "#1B2D1B";
-const LIME = "#C8F135";
-const CREAM = "#F5F2ED";
-const CREAM_DIM = "#EDE9E3";
+const NAV_BG = "#1F4E79";
+const GOLD = "#C6A75C";
+const CREAM = "#F4EFE8";
+const CREAM_DIM = "#D9CFC1";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 const programs = [
@@ -28,7 +28,7 @@ const programs = [
     number: "02",
     name: "Accelerator Program",
     tag: "Core Program",
-    tagColor: "#1B2D1B",
+    tagColor: "#1F4E79",
     format: "Virtual-first with Toronto immersion",
     timeline: "3–6 months",
     who: "Post-certificate founders & direct high-potential applicants",
@@ -179,24 +179,24 @@ function Hero() {
       }} />
       <div style={{
         position: "absolute", inset: 0,
-        background: "linear-gradient(to bottom, rgba(27,45,27,0.5) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.6) 100%)",
+        background: "linear-gradient(to bottom, rgba(15,30,60,0.5) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.6) 100%)",
       }} />
       <svg
         viewBox="0 0 280 240" fill="none"
         style={{ position: "absolute", right: "5%", top: 80, width: 280, height: 240, pointerEvents: "none" }}
       >
-        <path d="M220 30 C200 15, 175 45, 230 65 C270 78, 255 28, 220 30" stroke="#E53E3E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="228" y1="24" x2="242" y2="14" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <line x1="228" y1="24" x2="218" y2="13" stroke="#E53E3E" strokeWidth="2" strokeLinecap="round" />
-        <path d="M80 170 Q110 148 145 172 Q175 196 210 162" stroke="#E53E3E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <path d="M210 162 Q240 148 232 182" stroke="#E53E3E" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <path d="M220 30 C200 15, 175 45, 230 65 C270 78, 255 28, 220 30" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <line x1="228" y1="24" x2="242" y2="14" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <line x1="228" y1="24" x2="218" y2="13" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <path d="M80 170 Q110 148 145 172 Q175 196 210 162" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <path d="M210 162 Q240 148 232 182" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
       </svg>
       <div style={{ position: "relative", zIndex: 10, paddingTop: 116, paddingLeft: "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
           background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
         }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E53E3E", flexShrink: 0, boxShadow: "0 0 0 3px rgba(229,62,62,0.25)" }} />
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>6 Pathways</span>
           <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
           <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>All equity-free</span>
@@ -209,7 +209,7 @@ function Hero() {
           letterSpacing: "-0.035em", margin: 0,
         }}>
           Six pathways.<br />
-          <span style={{ color: LIME }}>One mission.</span>
+          <span style={{ color: GOLD }}>One mission.</span>
         </h1>
         <p style={{
           ...inter, fontWeight: 400, fontSize: "1rem",
@@ -231,7 +231,7 @@ function EquityFreeBanner() {
       <div style={{ display: "flex", gap: 32, flexWrap: "wrap", justifyContent: "center" }}>
         {["Equity-free — we never take a stake in your company", "Cross-border by design — built for international founders", "Rolling applications — no fixed intake deadline"].map((t) => (
           <div key={t} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ ...inter, color: LIME, fontSize: "1.1rem", lineHeight: 1 }}>✓</span>
+            <span style={{ ...inter, color: GOLD, fontSize: "1.1rem", lineHeight: 1 }}>✓</span>
             <span style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.85)", fontWeight: 500 }}>{t}</span>
           </div>
         ))}
@@ -239,7 +239,7 @@ function EquityFreeBanner() {
       <Link href="/apply">
         <button style={{
           ...inter,
-          background: LIME, border: "none", cursor: "pointer",
+          background: GOLD, border: "none", cursor: "pointer",
           color: NAV_BG, fontWeight: 700, fontSize: "0.9rem",
           padding: "13px 28px", borderRadius: "5px",
           display: "inline-flex", alignItems: "center", gap: 6,
