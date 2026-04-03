@@ -23,7 +23,7 @@ function NotFound() {
   );
 }
 
-const LAUNCHIFY_ROUTES = ["/programs", "/apply", "/community", "/resources", "/contact"];
+const LAUNCHIFY_ROUTES = ["/", "/programs", "/apply", "/community", "/resources", "/contact"];
 
 function AppNav() {
   const [location] = useLocation();
