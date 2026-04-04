@@ -18,8 +18,9 @@ const inter = { fontFamily: "'Inter', sans-serif" };
 /* ── Shared sub-components ─────────────────────────────────────── */
 
 function SectionLabel({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  void light;
   return (
-    <p style={{ ...inter, fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.13em", color: light ? "rgba(255,255,255,0.45)" : "#888", textTransform: "uppercase", marginBottom: 12 }}>
+    <p style={{ ...inter, fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.13em", color: GOLD, textTransform: "uppercase", marginBottom: 12 }}>
       {children}
     </p>
   );
@@ -86,7 +87,7 @@ function Doodle2({ style }: { style?: React.CSSProperties }) {
 function Hero() {
   const isMobile = useIsMobile();
   return (
-    <div style={{ background: NAV_BG }}>
+    <div>
       <LaunchifyNav />
       {/* Hero image block */}
       <div style={{ position: "relative", height: isMobile ? 420 : 560, overflow: "hidden" }}>
@@ -99,10 +100,10 @@ function Hero() {
             filter: "saturate(0.08) contrast(1.1) brightness(0.7)",
           }}
         />
-        {/* Gradient to tie into dark green below */}
+        {/* Gradient to tie into dark editorial below */}
         <div style={{
           position: "absolute", bottom: 0, left: 0, right: 0, height: 220,
-          background: `linear-gradient(to bottom, transparent, ${NAV_BG})`,
+          background: "linear-gradient(to bottom, transparent, #060f1c)",
           pointerEvents: "none",
         }} />
 
@@ -144,7 +145,7 @@ function Hero() {
             The accelerator<br />
             that helps women<br />
             founders{" "}
-            <span style={{ color: EMERALD }}>build global</span>
+            <span style={{ color: GOLD, fontStyle: "italic" }}>build global</span>
             <br />ventures.
           </h1>
         </div>
@@ -221,7 +222,8 @@ function Stats() {
     <section style={{ background: CREAM, padding: isMobile ? "20px 16px 32px" : "40px 48px 56px" }}>
       <div style={{
         maxWidth: 900, margin: "0 auto",
-        background: NAV_BG, borderRadius: 14,
+        background: "#fff", borderRadius: 14,
+        border: "1px solid #D9CFC1",
         display: "grid",
         gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)",
         overflow: "hidden",
@@ -230,12 +232,12 @@ function Stats() {
           <div key={s.label} style={{
             padding: isMobile ? "20px 16px" : "32px 24px", textAlign: "center",
             borderRight: isMobile
-              ? (i % 2 === 0 ? "1px solid rgba(255,255,255,0.08)" : undefined)
-              : (i < 3 ? "1px solid rgba(255,255,255,0.08)" : undefined),
-            borderBottom: isMobile && i < 2 ? "1px solid rgba(255,255,255,0.08)" : undefined,
+              ? (i % 2 === 0 ? "1px solid #D9CFC1" : undefined)
+              : (i < 3 ? "1px solid #D9CFC1" : undefined),
+            borderBottom: isMobile && i < 2 ? "1px solid #D9CFC1" : undefined,
           }}>
             <div style={{ ...inter, fontWeight: 800, fontSize: isMobile ? "1.8rem" : "2.2rem", color: GOLD, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.value}</div>
-            <div style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.55)", marginTop: 6 }}>{s.label}</div>
+            <div style={{ ...inter, fontSize: "0.75rem", color: "#888", marginTop: 6 }}>{s.label}</div>
           </div>
         ))}
       </div>
@@ -254,23 +256,23 @@ function ValueProposition() {
     { icon: Heart, title: "Integrated Support Model", desc: "Community + capital + mentorship working together. Holistic founder support that understands both ambition and humanity." },
   ];
   return (
-    <section style={{ background: NAV_BG, padding: isMobile ? "48px 16px" : "80px 48px" }}>
+    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel light>What Makes Us Different</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff", maxWidth: 560, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px" }}>
+        <SectionLabel>What Makes Us Different</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, maxWidth: 560, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px" }}>
           Closing the gap between potential and opportunity.
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: 16 }}>
           {cards.map((c) => (
             <div key={c.title} style={{
-              background: "rgba(255,255,255,0.05)", borderRadius: 12, padding: "28px 28px",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "#fff", borderRadius: 12, padding: "28px 28px",
+              border: "1px solid #D9CFC1",
             }}>
-              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 10, background: `rgba(198,167,92,0.15)`, marginBottom: 14 }}>
+              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 10, background: `rgba(198,167,92,0.12)`, marginBottom: 14 }}>
                 <c.icon size={22} style={{ color: GOLD }} />
               </div>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: "#fff", margin: "0 0 8px" }}>{c.title}</h3>
-              <p style={{ ...inter, fontSize: "0.83rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.65, margin: 0 }}>{c.desc}</p>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: NAV_BG, margin: "0 0 8px" }}>{c.title}</h3>
+              <p style={{ ...inter, fontSize: "0.83rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{c.desc}</p>
             </div>
           ))}
         </div>
@@ -345,23 +347,23 @@ function WhoWeServe() {
     { icon: TrendingUp, title: "Early-Stage Startups", desc: "0–2 years in. Ready to validate, scale, and access capital. We support you through every milestone." },
   ];
   return (
-    <section style={{ background: NAV_BG, padding: isMobile ? "48px 16px" : "80px 48px" }}>
+    <section style={{ background: "#fff", padding: isMobile ? "48px 16px" : "80px 48px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel light>Who This Is For</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff", lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", maxWidth: 480 }}>
+        <SectionLabel>Who This Is For</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", maxWidth: 480 }}>
           Built for ambitious founders.
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: 12 }}>
           {personas.map((p) => (
             <div key={p.title} style={{
-              background: "rgba(255,255,255,0.06)", borderRadius: 12, padding: isMobile ? "20px 16px" : "26px 22px",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: CREAM, borderRadius: 12, padding: isMobile ? "20px 16px" : "26px 22px",
+              border: "1px solid #D9CFC1",
             }}>
               <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: `rgba(198,167,92,0.12)`, marginBottom: 12 }}>
                 <p.icon size={20} style={{ color: GOLD }} />
               </div>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#fff", margin: "0 0 6px" }}>{p.title}</h3>
-              <p style={{ ...inter, fontSize: "0.78rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: NAV_BG, margin: "0 0 6px" }}>{p.title}</h3>
+              <p style={{ ...inter, fontSize: "0.78rem", color: "#555", lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
             </div>
           ))}
         </div>
@@ -431,37 +433,37 @@ function Partners() {
     { name: "Turkish Consulate", abbr: "TC", desc: "Supporting diplomatic ties and business relations between Canada and Türkiye." },
   ];
   return (
-    <section style={{ background: NAV_BG, padding: isMobile ? "48px 16px" : "80px 48px" }}>
+    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel light>Global Network</SectionLabel>
+        <SectionLabel>Global Network</SectionLabel>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
-          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff", lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, maxWidth: 400 }}>
+          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, maxWidth: 400 }}>
             Partners & collaborators.
           </h2>
-          {!isMobile && <p style={{ ...inter, fontSize: "0.82rem", color: "rgba(255,255,255,0.5)", margin: 0, maxWidth: 280 }}>Working with leading organizations across Canada and globally.</p>}
+          {!isMobile && <p style={{ ...inter, fontSize: "0.82rem", color: "#888", margin: 0, maxWidth: 280 }}>Working with leading organizations across Canada and globally.</p>}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 12 }}>
           {partners.map(({ name, abbr, desc }) => (
             <div key={name} style={{
-              background: "rgba(255,255,255,0.05)", borderRadius: 12, padding: "20px 20px",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "#fff", borderRadius: 12, padding: "20px 20px",
+              border: "1px solid #D9CFC1",
               display: "flex", gap: 14, alignItems: "flex-start",
             }}>
               <div style={{
                 width: 44, height: 44, borderRadius: 8, flexShrink: 0,
-                background: `${GOLD}22`, display: "flex", alignItems: "center", justifyContent: "center",
+                background: `rgba(198,167,92,0.1)`, display: "flex", alignItems: "center", justifyContent: "center",
               }}>
                 <span style={{ ...inter, fontWeight: 700, fontSize: "0.65rem", color: GOLD, textAlign: "center", lineHeight: 1.2 }}>{abbr}</span>
               </div>
               <div>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "0.88rem", color: "#fff", marginBottom: 5 }}>{name}</div>
-                <p style={{ ...inter, fontSize: "0.78rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.6, margin: 0 }}>{desc}</p>
+                <div style={{ ...inter, fontWeight: 700, fontSize: "0.88rem", color: NAV_BG, marginBottom: 5 }}>{name}</div>
+                <p style={{ ...inter, fontSize: "0.78rem", color: "#555", lineHeight: 1.6, margin: 0 }}>{desc}</p>
               </div>
             </div>
           ))}
         </div>
         <div style={{ marginTop: 32, textAlign: "center" }}>
-          <p style={{ ...inter, fontSize: "0.82rem", color: "rgba(255,255,255,0.4)", marginBottom: 14 }}>Interested in partnering with WyNcelerator?</p>
+          <p style={{ ...inter, fontSize: "0.82rem", color: "#888", marginBottom: 14 }}>Interested in partnering with WyNcelerator?</p>
           <LimeBtn href="/contact">Get in Touch <ArrowUpRight size={14} /></LimeBtn>
         </div>
       </div>
@@ -526,31 +528,31 @@ function Testimonials() {
     { quote: "The integrated support model — community, capital, mentorship — is what sets WyNcelerator apart. They believed in our vision when we doubted ourselves.", name: "Marcus Johnson", role: "Co-Founder, Innovation Labs" },
   ];
   return (
-    <section style={{ background: NAV_BG, padding: isMobile ? "48px 16px" : "80px 48px" }}>
+    <section style={{ background: "#fff", padding: isMobile ? "48px 16px" : "80px 48px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel light>Community Voices</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: "#fff", lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", maxWidth: 420 }}>
+        <SectionLabel>Community Voices</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", maxWidth: 420 }}>
           Don't take our word for it.
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
           {testimonials.map((t) => (
             <div key={t.name} style={{
-              background: "rgba(255,255,255,0.06)", borderRadius: 12, padding: "24px 22px",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: CREAM, borderRadius: 12, padding: "24px 22px",
+              border: "1px solid #D9CFC1",
               display: "flex", flexDirection: "column", gap: 16,
             }}>
-              <p style={{ ...inter, fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", lineHeight: 1.7, fontStyle: "italic", margin: 0, flex: 1 }}>
+              <p style={{ ...inter, fontSize: "0.88rem", color: "#444", lineHeight: 1.7, fontStyle: "italic", margin: 0, flex: 1 }}>
                 "{t.quote}"
               </p>
-              <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 14 }}>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "0.84rem", color: "#fff" }}>{t.name}</div>
-                <div style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.45)", marginTop: 3 }}>{t.role}</div>
+              <div style={{ borderTop: "1px solid rgba(0,0,0,0.07)", paddingTop: 14 }}>
+                <div style={{ ...inter, fontWeight: 700, fontSize: "0.84rem", color: NAV_BG }}>{t.name}</div>
+                <div style={{ ...inter, fontSize: "0.75rem", color: "#888", marginTop: 3 }}>{t.role}</div>
               </div>
             </div>
           ))}
         </div>
         <div style={{ marginTop: 32, textAlign: "center" }}>
-          <p style={{ ...inter, fontSize: "0.82rem", color: "rgba(255,255,255,0.4)", marginBottom: 14 }}>Join 200+ founders building global ventures with WyNcelerator.</p>
+          <p style={{ ...inter, fontSize: "0.82rem", color: "#888", marginBottom: 14 }}>Join 200+ founders building global ventures with WyNcelerator.</p>
           <LimeBtn href="/community">Explore Our Community <ArrowUpRight size={14} /></LimeBtn>
         </div>
       </div>
@@ -673,7 +675,7 @@ function CTAFooter() {
 
 export default function Home() {
   return (
-    <div style={{ background: NAV_BG, overflowX: "hidden" }}>
+    <div style={{ background: CREAM, overflowX: "hidden" }}>
       <Hero />
       <Stats />
       <ValueProposition />

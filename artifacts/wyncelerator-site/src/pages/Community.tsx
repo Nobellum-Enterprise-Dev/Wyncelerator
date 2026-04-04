@@ -102,7 +102,8 @@ function Hero() {
       <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 90 : 120, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
+          background: "rgba(10,30,50,0.75)", backdropFilter: "blur(10px)", borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
+          border: "1px solid rgba(198,167,92,0.2)",
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>200+ Founders</span>
@@ -281,17 +282,17 @@ function MentorNetwork() {
 function Events() {
   const isMobile = useIsMobile();
   return (
-    <div style={{ background: NAV_BG, padding: isMobile ? "48px 1rem" : "72px 2.5rem" }}>
+    <div style={{ background: CREAM, padding: isMobile ? "48px 1rem" : "72px 2.5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Upcoming Events</p>
-        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 32px", lineHeight: 1.1 }}>
+        <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Upcoming Events</p>
+        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: NAV_BG, letterSpacing: "-0.03em", margin: "0 0 32px", lineHeight: 1.1 }}>
           Mark your calendar.
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {EVENTS.map((ev) => (
             <div key={ev.title} style={{
-              background: "rgba(255,255,255,0.06)", borderRadius: 8,
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "#fff", borderRadius: 8,
+              border: "1px solid #D9CFC1",
               padding: isMobile ? "18px 16px" : "24px 28px",
               display: "flex", alignItems: isMobile ? "flex-start" : "center", gap: isMobile ? 16 : 28, flexWrap: isMobile ? "nowrap" : "wrap",
               flexDirection: isMobile ? "column" : "row",
@@ -305,16 +306,16 @@ function Events() {
                 <span style={{ ...inter, fontWeight: 600, fontSize: "0.65rem", color: NAV_BG }}>{ev.year}</span>
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: "#fff", marginBottom: 4 }}>{ev.title}</div>
+                <div style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: NAV_BG, marginBottom: 4 }}>{ev.title}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 6 }}>
-                  <Calendar size={12} style={{ color: "rgba(255,255,255,0.4)" }} />
-                  <span style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.55)" }}>{ev.format}</span>
+                  <Calendar size={12} style={{ color: "#aaa" }} />
+                  <span style={{ ...inter, fontSize: "0.75rem", color: "#888" }}>{ev.format}</span>
                 </div>
-                <p style={{ ...inter, fontSize: "0.82rem", color: "rgba(255,255,255,0.62)", margin: 0, lineHeight: 1.5 }}>{ev.desc}</p>
+                <p style={{ ...inter, fontSize: "0.82rem", color: "#555", margin: 0, lineHeight: 1.5 }}>{ev.desc}</p>
               </div>
               <button style={{
-                ...inter, background: "none", border: "1.5px solid rgba(255,255,255,0.25)", borderRadius: 4,
-                padding: "9px 16px", cursor: "pointer", color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: "0.78rem",
+                ...inter, background: "none", border: `1.5px solid ${NAV_BG}`, borderRadius: 4,
+                padding: "9px 16px", cursor: "pointer", color: NAV_BG, fontWeight: 600, fontSize: "0.78rem",
                 flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5,
                 alignSelf: isMobile ? "flex-start" : "center",
               }}>
@@ -378,7 +379,7 @@ function JoinCTA() {
 export default function Community() {
   const isMobile = useIsMobile();
   return (
-    <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
+    <div style={{ ...inter, background: CREAM, minHeight: "100vh" }}>
       <LaunchifyNav />
       <div style={{ paddingTop: 60 }}>
         <Hero />

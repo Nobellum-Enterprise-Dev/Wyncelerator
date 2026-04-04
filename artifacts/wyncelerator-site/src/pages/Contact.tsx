@@ -158,7 +158,8 @@ function Hero() {
       <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 88 : 112, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 600 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
+          background: "rgba(10,30,50,0.75)", backdropFilter: "blur(10px)", borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
+          border: "1px solid rgba(198,167,92,0.2)",
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Toronto & Virtual</span>
@@ -274,7 +275,7 @@ function InfoColumn() {
 export default function Contact() {
   const isMobile = useIsMobile();
   return (
-    <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
+    <div style={{ ...inter, background: CREAM, minHeight: "100vh" }}>
       <LaunchifyNav />
       <div style={{ paddingTop: 60 }}>
         <Hero />

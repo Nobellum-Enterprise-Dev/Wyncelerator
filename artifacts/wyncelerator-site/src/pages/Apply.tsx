@@ -77,7 +77,8 @@ function Hero() {
       <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 80 : 110, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
+          background: "rgba(10,30,50,0.75)", backdropFilter: "blur(10px)", borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
+          border: "1px solid rgba(198,167,92,0.2)",
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Cohort 2026</span>
@@ -108,12 +109,12 @@ function Hero() {
 function ProcessSteps() {
   const isMobile = useIsMobile();
   return (
-    <div style={{ background: NAV_BG, padding: isMobile ? "40px 1rem" : "64px 2.5rem" }}>
+    <div style={{ background: "#fff", padding: isMobile ? "40px 1rem" : "64px 2.5rem", borderTop: "1px solid #D9CFC1" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8, textAlign: "center" }}>
+        <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8, textAlign: "center" }}>
           How it works
         </p>
-        <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.8vw,2.2rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 36px", textAlign: "center" }}>
+        <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.8vw,2.2rem)", fontWeight: 800, color: NAV_BG, letterSpacing: "-0.03em", margin: "0 0 36px", textAlign: "center" }}>
           Three steps to your next chapter.
         </h2>
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr 1fr", gap: isMobile ? 24 : 32 }}>
@@ -125,10 +126,10 @@ function ProcessSteps() {
               }}>
                 {step.number}
               </span>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.2rem", color: "#fff", margin: 0 }}>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.2rem", color: NAV_BG, margin: 0 }}>
                 {step.title}
               </h3>
-              <p style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.62)", lineHeight: 1.65, margin: 0 }}>
+              <p style={{ ...inter, fontSize: "0.85rem", color: "#555", lineHeight: 1.65, margin: 0 }}>
                 {step.desc}
               </p>
             </div>
@@ -310,7 +311,7 @@ function ApplicationForm() {
 export default function Apply() {
   const isMobile = useIsMobile();
   return (
-    <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
+    <div style={{ ...inter, background: CREAM, minHeight: "100vh" }}>
       <LaunchifyNav />
 
       <div style={{ paddingTop: 60 }}>
@@ -371,14 +372,14 @@ export default function Apply() {
           </div>
         </div>
 
-        <div style={{ background: NAV_BG, padding: isMobile ? "32px 1rem" : "48px 2.5rem", textAlign: "center" }}>
-          <p style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.55)", margin: "0 0 6px" }}>
+        <div style={{ background: "#fff", padding: isMobile ? "32px 1rem" : "48px 2.5rem", textAlign: "center", borderTop: "1px solid #D9CFC1" }}>
+          <p style={{ ...inter, fontSize: "0.85rem", color: "#888", margin: "0 0 6px" }}>
             Want to learn more before applying?
           </p>
           <Link href="/programs">
             <button style={{
               ...inter, background: "none", border: "none", cursor: "pointer",
-              color: GOLD, fontWeight: 700, fontSize: "0.9rem",
+              color: NAV_BG, fontWeight: 700, fontSize: "0.9rem",
               display: "inline-flex", alignItems: "center", gap: 5,
             }}>
               Explore all programs <ChevronRight size={15} />
