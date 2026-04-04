@@ -1,6 +1,7 @@
-import { ArrowUpRight, Calendar, MapPin, Users } from "lucide-react";
+import { ArrowUpRight, Calendar, Users } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const NAV_BG = "#1F4E79";
 const GOLD = "#C6A75C";
@@ -77,8 +78,9 @@ const EVENTS = [
 ];
 
 function Hero() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ position: "relative", height: 500, overflow: "hidden" }}>
+    <div style={{ position: "relative", height: isMobile ? 380 : 500, overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0,
         backgroundImage: "url(/team/IMG_6620.jpg)",
@@ -89,16 +91,18 @@ function Hero() {
         position: "absolute", inset: 0,
         background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
-      <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 70, width: 280, height: 240, pointerEvents: "none" }}>
-        <path d="M230 28 C210 12, 182 44, 238 64 C278 78, 262 26, 230 28" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="238" y1="21" x2="252" y2="10" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <line x1="238" y1="21" x2="226" y2="10" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <path d="M60 185 Q95 162 132 184 Q165 204 200 170" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
-      </svg>
-      <div style={{ position: "relative", zIndex: 10, paddingTop: 120, paddingLeft: "2.5rem", maxWidth: 680 }}>
+      {!isMobile && (
+        <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 70, width: 280, height: 240, pointerEvents: "none" }}>
+          <path d="M230 28 C210 12, 182 44, 238 64 C278 78, 262 26, 230 28" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <line x1="238" y1="21" x2="252" y2="10" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <line x1="238" y1="21" x2="226" y2="10" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <path d="M60 185 Q95 162 132 184 Q165 204 200 170" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+        </svg>
+      )}
+      <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 90 : 120, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
+          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>200+ Founders</span>
@@ -108,14 +112,14 @@ function Hero() {
         </div>
         <h1 style={{
           ...inter, fontWeight: 800,
-          fontSize: "clamp(2.4rem, 5vw, 3.5rem)",
+          fontSize: isMobile ? "2rem" : "clamp(2.4rem, 5vw, 3.5rem)",
           lineHeight: 1.06, color: "#fff",
           letterSpacing: "-0.035em", margin: 0,
         }}>
           A network built<br />
           <span style={{ color: GOLD }}>for builders.</span>
         </h1>
-        <p style={{ ...inter, fontWeight: 400, fontSize: "0.97rem", color: "rgba(255,255,255,0.7)", marginTop: 16, maxWidth: 480, lineHeight: 1.65 }}>
+        <p style={{ ...inter, fontWeight: 400, fontSize: "0.92rem", color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 480, lineHeight: 1.65 }}>
           Founders who've been there. Mentors who've done it. A community that holds you accountable and celebrates your wins.
         </p>
       </div>
@@ -124,6 +128,7 @@ function Hero() {
 }
 
 function PhotoGallery() {
+  const isMobile = useIsMobile();
   const photos = [
     { src: "/team/IMG_6620.jpg", alt: "Large WyNcelerator cohort group event" },
     { src: "/team/IMG_6621.jpg", alt: "Cohort workshop and classroom session" },
@@ -133,10 +138,10 @@ function PhotoGallery() {
     { src: "/team/IMG_6615.jpg", alt: "Women's group with certificate celebration" },
   ];
   return (
-    <div style={{ background: "#0d1a0d", padding: "72px 2.5rem" }}>
+    <div style={{ background: "#0d1a0d", padding: isMobile ? "48px 1rem" : "72px 2.5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Community in Action</p>
-        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 44px", lineHeight: 1.1 }}>
+        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 32px", lineHeight: 1.1 }}>
           Real founders. Real moments.
         </h2>
         <style>{`
@@ -179,24 +184,25 @@ function PhotoGallery() {
 }
 
 function Testimonials() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: CREAM, padding: "72px 2.5rem" }}>
+    <div style={{ background: CREAM, padding: isMobile ? "48px 1rem" : "72px 2.5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Founder Voices</p>
-        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 44px", lineHeight: 1.1 }}>
+        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 32px", lineHeight: 1.1 }}>
           Hear it from the community.
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 20 }}>
           {TESTIMONIALS.map((t) => (
             <div key={t.name} style={{
-              background: "#fff", borderRadius: 10, padding: "32px 28px",
-              border: "1px solid rgba(0,0,0,0.08)", display: "flex", flexDirection: "column", gap: 20,
+              background: "#fff", borderRadius: 10, padding: "28px 24px",
+              border: "1px solid rgba(0,0,0,0.08)", display: "flex", flexDirection: "column", gap: 18,
               boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
             }}>
-              <p style={{ ...inter, fontSize: "1.05rem", color: "#222", lineHeight: 1.65, fontStyle: "italic", margin: 0, flex: 1 }}>
+              <p style={{ ...inter, fontSize: "0.95rem", color: "#222", lineHeight: 1.65, fontStyle: "italic", margin: 0, flex: 1 }}>
                 "{t.quote}"
               </p>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, borderTop: "1px solid rgba(0,0,0,0.07)", paddingTop: 16 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, borderTop: "1px solid rgba(0,0,0,0.07)", paddingTop: 14 }}>
                 <img
                   src={t.photo}
                   alt={t.name}
@@ -221,10 +227,11 @@ function Testimonials() {
 }
 
 function MentorNetwork() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: "#fff", padding: "72px 2.5rem", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
+    <div style={{ background: "#fff", padding: isMobile ? "48px 1rem" : "72px 2.5rem", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 44, flexWrap: "wrap", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
           <div>
             <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Mentor Network</p>
             <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: 0, lineHeight: 1.1 }}>
@@ -237,33 +244,33 @@ function MentorNetwork() {
               padding: "10px 18px", cursor: "pointer", color: NAV_BG, fontWeight: 600, fontSize: "0.82rem",
               display: "inline-flex", alignItems: "center", gap: 5,
             }}>
-              Get matched with a mentor <ArrowUpRight size={13} />
+              Get matched <ArrowUpRight size={13} />
             </button>
           </Link>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
           {MENTORS.map((m) => (
             <div key={m.name} style={{
-              background: CREAM, borderRadius: 8, padding: "24px 22px",
+              background: CREAM, borderRadius: 8, padding: "20px 18px",
               border: "1px solid rgba(0,0,0,0.07)",
-              display: "flex", alignItems: "center", gap: 14,
+              display: "flex", alignItems: "center", gap: 12,
             }}>
               <div style={{
-                width: 50, height: 50, borderRadius: "50%",
+                width: 48, height: 48, borderRadius: "50%",
                 background: m.color, display: "flex", alignItems: "center", justifyContent: "center",
                 flexShrink: 0,
               }}>
-                <span style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#fff" }}>{m.initials}</span>
+                <span style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#fff" }}>{m.initials}</span>
               </div>
               <div>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#0d1a0d" }}>{m.name}</div>
-                <div style={{ ...inter, fontSize: "0.75rem", fontWeight: 600, color: "#555", marginTop: 2 }}>{m.domain}</div>
-                <div style={{ ...inter, fontSize: "0.72rem", color: "#999", marginTop: 2 }}>{m.org}</div>
+                <div style={{ ...inter, fontWeight: 700, fontSize: "0.88rem", color: "#0d1a0d" }}>{m.name}</div>
+                <div style={{ ...inter, fontSize: "0.73rem", fontWeight: 600, color: "#555", marginTop: 2 }}>{m.domain}</div>
+                <div style={{ ...inter, fontSize: "0.7rem", color: "#999", marginTop: 2 }}>{m.org}</div>
               </div>
             </div>
           ))}
         </div>
-        <p style={{ ...inter, fontSize: "0.78rem", color: "#aaa", marginTop: 20, textAlign: "center" }}>
+        <p style={{ ...inter, fontSize: "0.78rem", color: "#aaa", marginTop: 18, textAlign: "center" }}>
           30+ mentors across legal, finance, technology, marketing, and international trade.
         </p>
       </div>
@@ -272,32 +279,34 @@ function MentorNetwork() {
 }
 
 function Events() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: NAV_BG, padding: "72px 2.5rem" }}>
+    <div style={{ background: NAV_BG, padding: isMobile ? "48px 1rem" : "72px 2.5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Upcoming Events</p>
-        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 44px", lineHeight: 1.1 }}>
+        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 32px", lineHeight: 1.1 }}>
           Mark your calendar.
         </h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {EVENTS.map((ev) => (
             <div key={ev.title} style={{
               background: "rgba(255,255,255,0.06)", borderRadius: 8,
               border: "1px solid rgba(255,255,255,0.1)",
-              padding: "24px 28px",
-              display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap",
+              padding: isMobile ? "18px 16px" : "24px 28px",
+              display: "flex", alignItems: isMobile ? "flex-start" : "center", gap: isMobile ? 16 : 28, flexWrap: isMobile ? "nowrap" : "wrap",
+              flexDirection: isMobile ? "column" : "row",
             }}>
               <div style={{
                 background: GOLD, borderRadius: 6, padding: "10px 14px",
-                display: "flex", flexDirection: "column", alignItems: "center",
-                flexShrink: 0, minWidth: 64,
+                display: "flex", flexDirection: "row", alignItems: "center", gap: 6,
+                flexShrink: 0,
               }}>
-                <span style={{ ...inter, fontWeight: 800, fontSize: "1.2rem", color: NAV_BG, lineHeight: 1 }}>{ev.date}</span>
-                <span style={{ ...inter, fontWeight: 600, fontSize: "0.65rem", color: NAV_BG, marginTop: 2 }}>{ev.year}</span>
+                <span style={{ ...inter, fontWeight: 800, fontSize: "1rem", color: NAV_BG, lineHeight: 1 }}>{ev.date}</span>
+                <span style={{ ...inter, fontWeight: 600, fontSize: "0.65rem", color: NAV_BG }}>{ev.year}</span>
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "1.05rem", color: "#fff", marginBottom: 4 }}>{ev.title}</div>
-                <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 8 }}>
+                <div style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: "#fff", marginBottom: 4 }}>{ev.title}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 6 }}>
                   <Calendar size={12} style={{ color: "rgba(255,255,255,0.4)" }} />
                   <span style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.55)" }}>{ev.format}</span>
                 </div>
@@ -305,9 +314,9 @@ function Events() {
               </div>
               <button style={{
                 ...inter, background: "none", border: "1.5px solid rgba(255,255,255,0.25)", borderRadius: 4,
-                padding: "10px 18px", cursor: "pointer", color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: "0.78rem",
+                padding: "9px 16px", cursor: "pointer", color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: "0.78rem",
                 flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 5,
-                whiteSpace: "nowrap" as const,
+                alignSelf: isMobile ? "flex-start" : "center",
               }}>
                 {ev.cta} <ArrowUpRight size={13} />
               </button>
@@ -320,10 +329,11 @@ function Events() {
 }
 
 function JoinCTA() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: CREAM, padding: "80px 2.5rem", textAlign: "center" }}>
+    <div style={{ background: CREAM, padding: isMobile ? "48px 1rem" : "80px 2.5rem", textAlign: "center" }}>
       <div style={{ maxWidth: 580, margin: "0 auto" }}>
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 24, gap: -8 }}>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 20, gap: -8 }}>
           {["#2E5FA3", "#7B5EA7", "#2A7D5E", "#A0522D"].map((c, i) => (
             <div key={c} style={{
               width: 40, height: 40, borderRadius: "50%", background: c,
@@ -337,7 +347,7 @@ function JoinCTA() {
         <h2 style={{ ...inter, fontSize: "clamp(1.8rem,3vw,2.5rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 14px" }}>
           Ready to find<br />your people?
         </h2>
-        <p style={{ ...inter, fontSize: "0.9rem", color: "#555", lineHeight: 1.65, margin: "0 0 28px" }}>
+        <p style={{ ...inter, fontSize: "0.9rem", color: "#555", lineHeight: 1.65, margin: "0 0 24px" }}>
           Join a community of women and youth founders building cross-border ventures. You don't need a finished product. You just need the drive.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
@@ -366,6 +376,7 @@ function JoinCTA() {
 }
 
 export default function Community() {
+  const isMobile = useIsMobile();
   return (
     <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
       <LaunchifyNav />
@@ -377,7 +388,7 @@ export default function Community() {
         <Events />
         <JoinCTA />
         <footer style={{
-          background: NAV_BG, padding: "16px 2.5rem",
+          background: NAV_BG, padding: isMobile ? "16px 1rem" : "16px 2.5rem",
           display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
           borderTop: "1px solid rgba(255,255,255,0.08)",
         }}>

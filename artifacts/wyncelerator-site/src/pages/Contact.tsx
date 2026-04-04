@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, CheckCircle, Mail, MapPin, Globe } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const NAV_BG = "#1F4E79";
 const GOLD = "#C6A75C";
@@ -19,6 +20,7 @@ const SOCIALS = [
 type FormData = { name: string; email: string; subject: string; message: string };
 
 function ContactForm() {
+  const isMobile = useIsMobile();
   const [form, setForm] = useState<FormData>({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -49,7 +51,7 @@ function ContactForm() {
   if (submitted) {
     return (
       <div style={{
-        background: "#fff", borderRadius: 10, padding: "64px 40px",
+        background: "#fff", borderRadius: 10, padding: "48px 28px",
         border: "1px solid rgba(0,0,0,0.08)", textAlign: "center",
         display: "flex", flexDirection: "column", alignItems: "center", gap: 16,
       }}>
@@ -71,8 +73,8 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+    <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 12 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <label style={{ ...inter, fontSize: "0.8rem", fontWeight: 600, color: "#222" }}>Full Name *</label>
           <input
@@ -118,7 +120,9 @@ function ContactForm() {
         ...inter, background: NAV_BG, border: "none", cursor: "pointer",
         color: "#fff", fontWeight: 700, fontSize: "0.9rem",
         padding: "13px 26px", borderRadius: 5,
-        display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start",
+        display: "inline-flex", alignItems: "center", gap: 8,
+        alignSelf: isMobile ? "stretch" : "flex-start",
+        justifyContent: isMobile ? "center" : "flex-start",
       }}>
         Send Message <ArrowUpRight size={15} strokeWidth={2.5} />
       </button>
@@ -130,8 +134,9 @@ function ContactForm() {
 }
 
 function Hero() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ position: "relative", height: 440, overflow: "hidden" }}>
+    <div style={{ position: "relative", height: isMobile ? 340 : 440, overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0,
         backgroundImage: "url(/team/IMG_6615.jpg)",
@@ -142,16 +147,18 @@ function Hero() {
         position: "absolute", inset: 0,
         background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
-      <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 60, width: 260, height: 220, pointerEvents: "none" }}>
-        <path d="M220 30 C200 12, 172 46, 228 66 C270 80, 252 26, 220 30" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="228" y1="23" x2="242" y2="12" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <line x1="228" y1="23" x2="216" y2="12" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <path d="M60 178 Q95 154 132 178 Q165 198 202 164" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
-      </svg>
-      <div style={{ position: "relative", zIndex: 10, paddingTop: 112, paddingLeft: "2.5rem", maxWidth: 600 }}>
+      {!isMobile && (
+        <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 60, width: 260, height: 220, pointerEvents: "none" }}>
+          <path d="M220 30 C200 12, 172 46, 228 66 C270 80, 252 26, 220 30" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <line x1="228" y1="23" x2="242" y2="12" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <line x1="228" y1="23" x2="216" y2="12" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <path d="M60 178 Q95 154 132 178 Q165 198 202 164" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+        </svg>
+      )}
+      <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 88 : 112, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 600 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
+          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Toronto & Virtual</span>
@@ -160,13 +167,13 @@ function Hero() {
         </div>
         <h1 style={{
           ...inter, fontWeight: 800,
-          fontSize: "clamp(2.4rem, 5vw, 3.5rem)",
+          fontSize: isMobile ? "2.4rem" : "clamp(2.4rem, 5vw, 3.5rem)",
           lineHeight: 1.06, color: "#fff",
           letterSpacing: "-0.035em", margin: 0,
         }}>
           Let's <span style={{ color: GOLD }}>talk.</span>
         </h1>
-        <p style={{ ...inter, fontWeight: 400, fontSize: "0.97rem", color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 420, lineHeight: 1.65 }}>
+        <p style={{ ...inter, fontWeight: 400, fontSize: "0.92rem", color: "rgba(255,255,255,0.7)", marginTop: 12, maxWidth: 420, lineHeight: 1.65 }}>
           Whether you're a founder with questions, a partner with an idea, or a journalist with a story — we want to hear from you.
         </p>
       </div>
@@ -176,8 +183,8 @@ function Hero() {
 
 function InfoColumn() {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-      <div style={{ background: "#fff", borderRadius: 10, padding: "28px 28px", border: "1px solid rgba(0,0,0,0.08)" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      <div style={{ background: "#fff", borderRadius: 10, padding: "24px 24px", border: "1px solid rgba(0,0,0,0.08)" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
           <div style={{ width: 36, height: 36, borderRadius: 6, background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <MapPin size={16} style={{ color: GOLD }} />
@@ -194,7 +201,7 @@ function InfoColumn() {
         </div>
       </div>
 
-      <div style={{ background: "#fff", borderRadius: 10, padding: "28px 28px", border: "1px solid rgba(0,0,0,0.08)" }}>
+      <div style={{ background: "#fff", borderRadius: 10, padding: "24px 24px", border: "1px solid rgba(0,0,0,0.08)" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
           <div style={{ width: 36, height: 36, borderRadius: 6, background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <Globe size={16} style={{ color: GOLD }} />
@@ -209,7 +216,7 @@ function InfoColumn() {
         </div>
       </div>
 
-      <div style={{ background: "#fff", borderRadius: 10, padding: "28px 28px", border: "1px solid rgba(0,0,0,0.08)" }}>
+      <div style={{ background: "#fff", borderRadius: 10, padding: "24px 24px", border: "1px solid rgba(0,0,0,0.08)" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
           <div style={{ width: 36, height: 36, borderRadius: 6, background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <Mail size={16} style={{ color: GOLD }} />
@@ -224,8 +231,8 @@ function InfoColumn() {
         </div>
       </div>
 
-      <div style={{ background: "#fff", borderRadius: 10, padding: "24px 28px", border: "1px solid rgba(0,0,0,0.08)" }}>
-        <div style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#0d1a0d", marginBottom: 14 }}>Follow us</div>
+      <div style={{ background: "#fff", borderRadius: 10, padding: "20px 24px", border: "1px solid rgba(0,0,0,0.08)" }}>
+        <div style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#0d1a0d", marginBottom: 12 }}>Follow us</div>
         <div style={{ display: "flex", gap: 10 }}>
           {SOCIALS.map((s) => (
             <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer"
@@ -245,7 +252,7 @@ function InfoColumn() {
         </div>
       </div>
 
-      <div style={{ background: CREAM, borderRadius: 10, padding: "22px 24px", border: "1px solid rgba(0,0,0,0.07)" }}>
+      <div style={{ background: CREAM, borderRadius: 10, padding: "18px 20px", border: "1px solid rgba(0,0,0,0.07)" }}>
         <div style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#0d1a0d", marginBottom: 6 }}>Have a program question?</div>
         <p style={{ ...inter, fontSize: "0.78rem", color: "#666", lineHeight: 1.55, margin: "0 0 12px" }}>
           Check our FAQ on the homepage — we've answered the most common questions founders ask before applying.
@@ -265,20 +272,21 @@ function InfoColumn() {
 }
 
 export default function Contact() {
+  const isMobile = useIsMobile();
   return (
     <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
       <LaunchifyNav />
       <div style={{ paddingTop: 60 }}>
         <Hero />
 
-        <div style={{ background: CREAM, padding: "72px 2.5rem" }}>
-          <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 60, alignItems: "start" }}>
+        <div style={{ background: CREAM, padding: isMobile ? "40px 1rem" : "72px 2.5rem" }}>
+          <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr", gap: isMobile ? 40 : 60, alignItems: "start" }}>
             <div>
               <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Send us a message</p>
-              <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.4vw,2rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 28px", lineHeight: 1.1 }}>
+              <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.4vw,2rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 24px", lineHeight: 1.1 }}>
                 We'd love to hear from you.
               </h2>
-              <div style={{ background: "#fff", borderRadius: 10, padding: "36px 36px", border: "1px solid rgba(0,0,0,0.08)", boxShadow: "0 4px 24px rgba(0,0,0,0.05)" }}>
+              <div style={{ background: "#fff", borderRadius: 10, padding: isMobile ? "24px 20px" : "36px 36px", border: "1px solid rgba(0,0,0,0.08)", boxShadow: "0 4px 24px rgba(0,0,0,0.05)" }}>
                 <ContactForm />
               </div>
             </div>
@@ -287,7 +295,7 @@ export default function Contact() {
         </div>
 
         <footer style={{
-          background: NAV_BG, padding: "16px 2.5rem",
+          background: NAV_BG, padding: isMobile ? "16px 1rem" : "16px 2.5rem",
           display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
           borderTop: "1px solid rgba(255,255,255,0.08)",
         }}>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, CheckCircle, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const NAV_BG = "#1F4E79";
 const GOLD = "#C6A75C";
@@ -48,8 +49,9 @@ const ELIGIBILITY = [
 ];
 
 function Hero() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ position: "relative", height: 480, overflow: "hidden" }}>
+    <div style={{ position: "relative", height: isMobile ? 360 : 480, overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0,
         backgroundImage: "url(/team/IMG_6622.jpg)",
@@ -61,19 +63,21 @@ function Hero() {
         position: "absolute", inset: 0,
         background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
-      <svg
-        viewBox="0 0 280 240" fill="none"
-        style={{ position: "absolute", right: "5%", top: 80, width: 260, height: 220, pointerEvents: "none" }}
-      >
-        <path d="M200 40 C180 22, 155 52, 210 70 C252 83, 235 34, 200 40" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="208" y1="33" x2="222" y2="22" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <line x1="208" y1="33" x2="196" y2="22" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <path d="M50 180 Q85 158 120 178 Q152 196 188 165" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="4 3" />
-      </svg>
-      <div style={{ position: "relative", zIndex: 10, paddingTop: 110, paddingLeft: "2.5rem", maxWidth: 680 }}>
+      {!isMobile && (
+        <svg
+          viewBox="0 0 280 240" fill="none"
+          style={{ position: "absolute", right: "5%", top: 80, width: 260, height: 220, pointerEvents: "none" }}
+        >
+          <path d="M200 40 C180 22, 155 52, 210 70 C252 83, 235 34, 200 40" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <line x1="208" y1="33" x2="222" y2="22" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <line x1="208" y1="33" x2="196" y2="22" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <path d="M50 180 Q85 158 120 178 Q152 196 188 165" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="4 3" />
+        </svg>
+      )}
+      <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 80 : 110, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 20,
+          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Cohort 2026</span>
@@ -83,7 +87,7 @@ function Hero() {
         </div>
         <h1 style={{
           ...inter, fontWeight: 800,
-          fontSize: "clamp(2.2rem, 4.5vw, 3.2rem)",
+          fontSize: isMobile ? "2rem" : "clamp(2.2rem, 4.5vw, 3.2rem)",
           lineHeight: 1.08, color: "#fff",
           letterSpacing: "-0.035em", margin: 0,
         }}>
@@ -91,8 +95,8 @@ function Hero() {
           <span style={{ color: GOLD }}>your future?</span>
         </h1>
         <p style={{
-          ...inter, fontWeight: 400, fontSize: "0.97rem",
-          color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 480, lineHeight: 1.65,
+          ...inter, fontWeight: 400, fontSize: "0.92rem",
+          color: "rgba(255,255,255,0.7)", marginTop: 12, maxWidth: 480, lineHeight: 1.65,
         }}>
           No equity taken. No perfect pitch required. Just a founder with a vision and the drive to make it real.
         </p>
@@ -102,30 +106,26 @@ function Hero() {
 }
 
 function ProcessSteps() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: NAV_BG, padding: "64px 2.5rem" }}>
+    <div style={{ background: NAV_BG, padding: isMobile ? "40px 1rem" : "64px 2.5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8, textAlign: "center" }}>
           How it works
         </p>
-        <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.8vw,2.2rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 48px", textAlign: "center" }}>
+        <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.8vw,2.2rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 36px", textAlign: "center" }}>
           Three steps to your next chapter.
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 32, position: "relative" }}>
-          {STEPS.map((step, i) => (
-            <div key={step.number} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span style={{
-                  ...inter, fontWeight: 800, fontSize: "2rem",
-                  color: GOLD, lineHeight: 1, letterSpacing: "-0.04em",
-                }}>
-                  {step.number}
-                </span>
-                {i < STEPS.length - 1 && (
-                  <div style={{ flex: 1, height: 1, background: "rgba(200,241,53,0.2)", marginTop: -2, display: "none" }} />
-                )}
-              </div>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.25rem", color: "#fff", margin: 0 }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr 1fr", gap: isMobile ? 24 : 32 }}>
+          {STEPS.map((step) => (
+            <div key={step.number} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <span style={{
+                ...inter, fontWeight: 800, fontSize: "2rem",
+                color: GOLD, lineHeight: 1, letterSpacing: "-0.04em",
+              }}>
+                {step.number}
+              </span>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.2rem", color: "#fff", margin: 0 }}>
                 {step.title}
               </h3>
               <p style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.62)", lineHeight: 1.65, margin: 0 }}>
@@ -140,10 +140,11 @@ function ProcessSteps() {
 }
 
 function CohortBanner() {
+  const isMobile = useIsMobile();
   return (
     <div style={{
-      background: GOLD, padding: "20px 2.5rem",
-      display: "flex", alignItems: "center", justifyContent: "center", gap: 32, flexWrap: "wrap",
+      background: GOLD, padding: isMobile ? "16px 1rem" : "20px 2.5rem",
+      display: "flex", alignItems: "center", justifyContent: "center", gap: isMobile ? 20 : 32, flexWrap: "wrap",
     }}>
       {[
         { label: "Cohort", value: "2026" },
@@ -171,6 +172,7 @@ type FormData = {
 };
 
 function ApplicationForm() {
+  const isMobile = useIsMobile();
   const [form, setForm] = useState<FormData>({ name: "", email: "", venture: "", stage: "", country: "", program: "", about: "" });
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -235,7 +237,7 @@ function ApplicationForm() {
   if (submitted) {
     return (
       <div style={{
-        background: "#fff", borderRadius: 10, padding: "64px 40px", textAlign: "center",
+        background: "#fff", borderRadius: 10, padding: "48px 28px", textAlign: "center",
         border: "1px solid rgba(0,0,0,0.08)", display: "flex", flexDirection: "column", alignItems: "center", gap: 16,
       }}>
         <div style={{ width: 56, height: 56, borderRadius: "50%", background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -258,13 +260,13 @@ function ApplicationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+    <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 14 }}>
         {field("name", "Full Name *", "Jane Doe")}
         {field("email", "Email Address *", "jane@example.com", "email")}
       </div>
       {field("venture", "Venture / Company Name *", "e.g. Greenwave Technologies")}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 14 }}>
         {selectField("stage", "Venture Stage *", "Select your stage", STAGES)}
         {selectField("country", "Country of Origin", "Select country", COUNTRIES)}
       </div>
@@ -292,7 +294,8 @@ function ApplicationForm() {
           color: "#fff", fontWeight: 700, fontSize: "0.9rem",
           padding: "14px 28px", borderRadius: 5,
           display: "inline-flex", alignItems: "center", gap: 8,
-          alignSelf: "flex-start", marginTop: 4,
+          alignSelf: isMobile ? "stretch" : "flex-start", marginTop: 4,
+          justifyContent: isMobile ? "center" : "flex-start",
         }}
       >
         Submit Application <ArrowUpRight size={15} strokeWidth={2.5} />
@@ -305,6 +308,7 @@ function ApplicationForm() {
 }
 
 export default function Apply() {
+  const isMobile = useIsMobile();
   return (
     <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
       <LaunchifyNav />
@@ -314,19 +318,19 @@ export default function Apply() {
         <ProcessSteps />
         <CohortBanner />
 
-        <div style={{ background: CREAM, padding: "72px 2.5rem" }}>
-          <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: 64, alignItems: "start" }}>
+        <div style={{ background: CREAM, padding: isMobile ? "40px 1rem" : "72px 2.5rem" }}>
+          <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.6fr", gap: isMobile ? 40 : 64, alignItems: "start" }}>
             <div>
               <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
                 Who can apply
               </p>
-              <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.5vw,2rem)", fontWeight: 800, color: "#0d1a0d", margin: "0 0 20px", letterSpacing: "-0.03em" }}>
+              <h2 style={{ ...inter, fontSize: "clamp(1.6rem,2.5vw,2rem)", fontWeight: 800, color: "#0d1a0d", margin: "0 0 16px", letterSpacing: "-0.03em" }}>
                 Is this for me?
               </h2>
-              <p style={{ ...inter, fontSize: "0.88rem", color: "#555", lineHeight: 1.7, margin: "0 0 28px" }}>
+              <p style={{ ...inter, fontSize: "0.88rem", color: "#555", lineHeight: 1.7, margin: "0 0 24px" }}>
                 WyNcelerator is built for underrepresented founders. If any of the below describes you, you belong here.
               </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {ELIGIBILITY.map((item) => (
                   <div key={item} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
                     <CheckCircle size={16} style={{ color: NAV_BG, flexShrink: 0, marginTop: 1 }} />
@@ -334,7 +338,7 @@ export default function Apply() {
                   </div>
                 ))}
               </div>
-              <div style={{ marginTop: 32, padding: "20px 22px", background: "#fff", borderRadius: 8, border: "1px solid rgba(0,0,0,0.08)" }}>
+              <div style={{ marginTop: 28, padding: "18px 20px", background: "#fff", borderRadius: 8, border: "1px solid rgba(0,0,0,0.08)" }}>
                 <p style={{ ...inter, fontSize: "0.8rem", fontWeight: 700, color: "#0d1a0d", margin: "0 0 4px" }}>Not sure you qualify?</p>
                 <p style={{ ...inter, fontSize: "0.8rem", color: "#666", lineHeight: 1.55, margin: "0 0 12px" }}>
                   Apply anyway. If there's a better fit, we'll tell you. We'd rather have a conversation than have you miss your opportunity.
@@ -352,9 +356,9 @@ export default function Apply() {
             </div>
 
             <div>
-              <div style={{ background: "#fff", borderRadius: 10, padding: "36px 36px", border: "1px solid rgba(0,0,0,0.08)", boxShadow: "0 4px 24px rgba(0,0,0,0.05)" }}>
-                <div style={{ marginBottom: 28 }}>
-                  <h2 style={{ ...inter, fontSize: "1.45rem", fontWeight: 800, color: "#0d1a0d", margin: "0 0 6px", letterSpacing: "-0.025em" }}>
+              <div style={{ background: "#fff", borderRadius: 10, padding: isMobile ? "24px 20px" : "36px 36px", border: "1px solid rgba(0,0,0,0.08)", boxShadow: "0 4px 24px rgba(0,0,0,0.05)" }}>
+                <div style={{ marginBottom: 24 }}>
+                  <h2 style={{ ...inter, fontSize: "1.35rem", fontWeight: 800, color: "#0d1a0d", margin: "0 0 6px", letterSpacing: "-0.025em" }}>
                     Application Form
                   </h2>
                   <p style={{ ...inter, fontSize: "0.82rem", color: "#888", margin: 0 }}>
@@ -367,7 +371,7 @@ export default function Apply() {
           </div>
         </div>
 
-        <div style={{ background: NAV_BG, padding: "48px 2.5rem", textAlign: "center" }}>
+        <div style={{ background: NAV_BG, padding: isMobile ? "32px 1rem" : "48px 2.5rem", textAlign: "center" }}>
           <p style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.55)", margin: "0 0 6px" }}>
             Want to learn more before applying?
           </p>
@@ -383,7 +387,7 @@ export default function Apply() {
         </div>
 
         <footer style={{
-          background: "#0d1a0d", padding: "16px 2.5rem",
+          background: "#0d1a0d", padding: isMobile ? "16px 1rem" : "16px 2.5rem",
           display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
           borderTop: "1px solid rgba(255,255,255,0.06)",
         }}>

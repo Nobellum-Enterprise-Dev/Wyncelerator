@@ -1,6 +1,7 @@
 import { ArrowUpRight, Calendar, Download, Mail } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const NAV_BG = "#1F4E79";
 const GOLD = "#C6A75C";
@@ -80,8 +81,9 @@ const WORKSHOPS = [
 ];
 
 function Hero() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ position: "relative", height: 480, overflow: "hidden" }}>
+    <div style={{ position: "relative", height: isMobile ? 360 : 480, overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0,
         backgroundImage: "url(/team/IMG_6619.jpg)",
@@ -92,16 +94,18 @@ function Hero() {
         position: "absolute", inset: 0,
         background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.65) 100%)",
       }} />
-      <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 70, width: 270, height: 230, pointerEvents: "none" }}>
-        <path d="M225 32 C205 14, 176 48, 234 66 C276 80, 258 28, 225 32" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="233" y1="25" x2="248" y2="13" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <line x1="233" y1="25" x2="220" y2="14" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <path d="M70 175 Q105 152 142 175 Q172 195 208 162" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
-      </svg>
-      <div style={{ position: "relative", zIndex: 10, paddingTop: 120, paddingLeft: "2.5rem", maxWidth: 680 }}>
+      {!isMobile && (
+        <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 70, width: 270, height: 230, pointerEvents: "none" }}>
+          <path d="M225 32 C205 14, 176 48, 234 66 C276 80, 258 28, 225 32" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <line x1="233" y1="25" x2="248" y2="13" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <line x1="233" y1="25" x2="220" y2="14" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <path d="M70 175 Q105 152 142 175 Q172 195 208 162" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+        </svg>
+      )}
+      <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 90 : 120, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
+          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Founder Library</span>
@@ -111,14 +115,14 @@ function Hero() {
         </div>
         <h1 style={{
           ...inter, fontWeight: 800,
-          fontSize: "clamp(2.2rem, 4.5vw, 3.3rem)",
+          fontSize: isMobile ? "1.9rem" : "clamp(2.2rem, 4.5vw, 3.3rem)",
           lineHeight: 1.06, color: "#fff",
           letterSpacing: "-0.035em", margin: 0,
         }}>
           Tools, insights, and<br />
           <span style={{ color: GOLD }}>stories for founders.</span>
         </h1>
-        <p style={{ ...inter, fontWeight: 400, fontSize: "0.97rem", color: "rgba(255,255,255,0.7)", marginTop: 16, maxWidth: 480, lineHeight: 1.65 }}>
+        <p style={{ ...inter, fontWeight: 400, fontSize: "0.92rem", color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 480, lineHeight: 1.65 }}>
           Practical guides, founder stories, and workshops built for the realities of cross-border entrepreneurship.
         </p>
       </div>
@@ -127,19 +131,20 @@ function Hero() {
 }
 
 function ArticleGrid() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: CREAM, padding: "72px 2.5rem" }}>
+    <div style={{ background: CREAM, padding: isMobile ? "48px 1rem" : "72px 2.5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Articles & Guides</p>
-        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 44px", lineHeight: 1.1 }}>
+        <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 32px", lineHeight: 1.1 }}>
           From the WyNcelerator blog.
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 20 }}>
           {ARTICLES.map((a) => (
             <div key={a.title} style={{
-              background: "#fff", borderRadius: 10, padding: "28px 26px",
+              background: "#fff", borderRadius: 10, padding: "24px 22px",
               border: "1px solid rgba(0,0,0,0.08)",
-              display: "flex", flexDirection: "column", gap: 14,
+              display: "flex", flexDirection: "column", gap: 12,
               boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
               cursor: "pointer",
             }}>
@@ -153,13 +158,13 @@ function ArticleGrid() {
                 </span>
                 <span style={{ ...inter, fontSize: "0.7rem", color: "#bbb" }}>{a.readTime}</span>
               </div>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: "#0d1a0d", margin: 0, lineHeight: 1.3, flex: 1 }}>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.97rem", color: "#0d1a0d", margin: 0, lineHeight: 1.3, flex: 1 }}>
                 {a.title}
               </h3>
               <p style={{ ...inter, fontSize: "0.8rem", color: "#666", margin: 0, lineHeight: 1.6 }}>
                 {a.excerpt}
               </p>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 10 }}>
                 <span style={{ ...inter, fontSize: "0.7rem", color: "#aaa" }}>{a.date}</span>
                 <button style={{
                   ...inter, background: "none", border: "none", cursor: "pointer",
@@ -178,15 +183,16 @@ function ArticleGrid() {
 }
 
 function Workshops() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: "#fff", padding: "72px 2.5rem", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 64, alignItems: "start" }}>
+    <div style={{ background: "#fff", padding: isMobile ? "48px 1rem" : "72px 2.5rem", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1.5fr", gap: isMobile ? 36 : 64, alignItems: "start" }}>
         <div>
           <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Workshops & Webinars</p>
-          <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.5vw,2.1rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 16px", lineHeight: 1.1 }}>
+          <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.5vw,2.1rem)", fontWeight: 800, color: "#0d1a0d", letterSpacing: "-0.03em", margin: "0 0 14px", lineHeight: 1.1 }}>
             Live sessions,<br />practical learning.
           </h2>
-          <p style={{ ...inter, fontSize: "0.88rem", color: "#555", lineHeight: 1.7, margin: "0 0 24px" }}>
+          <p style={{ ...inter, fontSize: "0.88rem", color: "#555", lineHeight: 1.7, margin: "0 0 20px" }}>
             Free virtual workshops open to all WyNcelerator founders, applicants, and community members. No commitment required.
           </p>
           <Link href="/apply">
@@ -200,12 +206,12 @@ function Workshops() {
             </button>
           </Link>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {WORKSHOPS.map((w) => (
             <div key={w.title} style={{
-              background: CREAM, borderRadius: 8, padding: "20px 22px",
+              background: CREAM, borderRadius: 8, padding: "18px 18px",
               border: "1px solid rgba(0,0,0,0.07)",
-              display: "flex", alignItems: "center", gap: 18,
+              display: "flex", alignItems: "center", gap: 16,
             }}>
               <div style={{
                 background: NAV_BG, borderRadius: 6, padding: "10px 12px",
@@ -214,8 +220,8 @@ function Workshops() {
               }}>
                 <span style={{ ...inter, fontWeight: 800, fontSize: "0.9rem", color: GOLD, lineHeight: 1 }}>{w.date}</span>
               </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: "#0d1a0d" }}>{w.title}</div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ ...inter, fontWeight: 700, fontSize: "0.88rem", color: "#0d1a0d" }}>{w.title}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4 }}>
                   <Calendar size={11} style={{ color: "#999" }} />
                   <span style={{ ...inter, fontSize: "0.72rem", color: "#888" }}>{w.format}</span>
@@ -224,7 +230,7 @@ function Workshops() {
               </div>
               <button style={{
                 ...inter, background: "none", border: `1.5px solid ${NAV_BG}`, borderRadius: 4,
-                padding: "8px 14px", cursor: "pointer", color: NAV_BG, fontWeight: 600, fontSize: "0.75rem",
+                padding: "8px 12px", cursor: "pointer", color: NAV_BG, fontWeight: 600, fontSize: "0.72rem",
                 flexShrink: 0, whiteSpace: "nowrap" as const,
               }}>
                 Register
@@ -238,15 +244,16 @@ function Workshops() {
 }
 
 function PressMedia() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ background: NAV_BG, padding: "72px 2.5rem" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
+    <div style={{ background: NAV_BG, padding: isMobile ? "48px 1rem" : "72px 2.5rem" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 36 : 60, alignItems: "center" }}>
         <div>
           <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>Press & Media</p>
-          <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.5vw,2.1rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 16px", lineHeight: 1.1 }}>
+          <h2 style={{ ...inter, fontSize: "clamp(1.7rem,2.5vw,2.1rem)", fontWeight: 800, color: "#fff", letterSpacing: "-0.03em", margin: "0 0 14px", lineHeight: 1.1 }}>
             Covering WyNcelerator?
           </h2>
-          <p style={{ ...inter, fontSize: "0.88rem", color: "rgba(255,255,255,0.62)", lineHeight: 1.7, margin: "0 0 28px" }}>
+          <p style={{ ...inter, fontSize: "0.88rem", color: "rgba(255,255,255,0.62)", lineHeight: 1.7, margin: "0 0 24px" }}>
             Our press kit includes logos, brand assets, founder bios, program descriptions, and key statistics. For interview requests or media inquiries, reach out directly.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -269,7 +276,7 @@ function PressMedia() {
             </Link>
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {[
             { label: "Founded", value: "2024" },
             { label: "Founders in network", value: "200+" },
@@ -279,7 +286,7 @@ function PressMedia() {
             <div key={label} style={{
               background: "rgba(255,255,255,0.05)", borderRadius: 6,
               border: "1px solid rgba(255,255,255,0.08)",
-              padding: "16px 20px", display: "flex", justifyContent: "space-between", alignItems: "center",
+              padding: "14px 18px", display: "flex", justifyContent: "space-between", alignItems: "center",
             }}>
               <span style={{ ...inter, fontSize: "0.82rem", color: "rgba(255,255,255,0.55)" }}>{label}</span>
               <span style={{ ...inter, fontWeight: 800, fontSize: "1.2rem", color: GOLD }}>{value}</span>
@@ -292,6 +299,7 @@ function PressMedia() {
 }
 
 export default function Resources() {
+  const isMobile = useIsMobile();
   return (
     <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
       <LaunchifyNav />
@@ -301,7 +309,7 @@ export default function Resources() {
         <Workshops />
         <PressMedia />
         <footer style={{
-          background: "#0d1a0d", padding: "16px 2.5rem",
+          background: "#0d1a0d", padding: isMobile ? "16px 1rem" : "16px 2.5rem",
           display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
           borderTop: "1px solid rgba(255,255,255,0.06)",
         }}>

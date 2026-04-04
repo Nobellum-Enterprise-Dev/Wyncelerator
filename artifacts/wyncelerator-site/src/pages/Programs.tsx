@@ -2,11 +2,11 @@ import { useState } from "react";
 import { ArrowUpRight, Clock, Users, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const NAV_BG = "#1F4E79";
 const GOLD = "#C6A75C";
 const CREAM = "#F4EFE8";
-const CREAM_DIM = "#D9CFC1";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 const programs = [
@@ -101,8 +101,8 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
         background: hovered ? "#fff" : CREAM,
         border: `1px solid rgba(0,0,0,0.10)`,
         borderRadius: "10px",
-        padding: "32px 30px",
-        display: "flex", flexDirection: "column", gap: "16px",
+        padding: "28px 24px",
+        display: "flex", flexDirection: "column", gap: "14px",
         transition: "background 0.18s, box-shadow 0.18s",
         boxShadow: hovered ? "0 8px 40px rgba(0,0,0,0.09)" : "none",
       }}
@@ -122,11 +122,11 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
         </span>
       </div>
 
-      <h3 style={{ ...inter, fontSize: "1.25rem", fontWeight: 700, color: "#0d1a0d", margin: 0, lineHeight: 1.2 }}>
+      <h3 style={{ ...inter, fontSize: "1.15rem", fontWeight: 700, color: "#0d1a0d", margin: 0, lineHeight: 1.2 }}>
         {program.name}
       </h3>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Clock size={12} style={{ color: "#666", flexShrink: 0 }} />
           <span style={{ ...inter, fontSize: "0.75rem", color: "#555" }}>{program.timeline}</span>
@@ -141,7 +141,7 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
         <span style={{ color: "#888", fontWeight: 400 }}>For: </span>{program.who}
       </p>
 
-      <p style={{ ...inter, fontSize: "0.85rem", color: "#555", margin: 0, lineHeight: 1.6, fontWeight: 400, flex: 1 }}>
+      <p style={{ ...inter, fontSize: "0.82rem", color: "#555", margin: 0, lineHeight: 1.6, fontWeight: 400, flex: 1 }}>
         {program.description}
       </p>
 
@@ -168,8 +168,9 @@ function ProgramCard({ program, index }: { program: typeof programs[0]; index: n
 }
 
 function Hero() {
+  const isMobile = useIsMobile();
   return (
-    <div style={{ position: "relative", height: 520, overflow: "hidden" }}>
+    <div style={{ position: "relative", height: isMobile ? 380 : 520, overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0,
         backgroundImage: "url(/team/IMG_6621.jpg)",
@@ -181,20 +182,22 @@ function Hero() {
         position: "absolute", inset: 0,
         background: "linear-gradient(to bottom, rgba(15,30,60,0.5) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.6) 100%)",
       }} />
-      <svg
-        viewBox="0 0 280 240" fill="none"
-        style={{ position: "absolute", right: "5%", top: 80, width: 280, height: 240, pointerEvents: "none" }}
-      >
-        <path d="M220 30 C200 15, 175 45, 230 65 C270 78, 255 28, 220 30" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <line x1="228" y1="24" x2="242" y2="14" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <line x1="228" y1="24" x2="218" y2="13" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
-        <path d="M80 170 Q110 148 145 172 Q175 196 210 162" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-        <path d="M210 162 Q240 148 232 182" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-      </svg>
-      <div style={{ position: "relative", zIndex: 10, paddingTop: 116, paddingLeft: "2.5rem", maxWidth: 680 }}>
+      {!isMobile && (
+        <svg
+          viewBox="0 0 280 240" fill="none"
+          style={{ position: "absolute", right: "5%", top: 80, width: 280, height: 240, pointerEvents: "none" }}
+        >
+          <path d="M220 30 C200 15, 175 45, 230 65 C270 78, 255 28, 220 30" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <line x1="228" y1="24" x2="242" y2="14" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <line x1="228" y1="24" x2="218" y2="13" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+          <path d="M80 170 Q110 148 145 172 Q175 196 210 162" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <path d="M210 162 Q240 148 232 182" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        </svg>
+      )}
+      <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 80 : 116, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 680 }}>
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
-          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 22,
+          background: NAV_BG, borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
           <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>6 Pathways</span>
@@ -204,7 +207,7 @@ function Hero() {
         </div>
         <h1 style={{
           ...inter, fontWeight: 800,
-          fontSize: "clamp(2.4rem, 5vw, 3.5rem)",
+          fontSize: isMobile ? "2rem" : "clamp(2.4rem, 5vw, 3.5rem)",
           lineHeight: 1.06, color: "#fff",
           letterSpacing: "-0.035em", margin: 0,
         }}>
@@ -212,8 +215,8 @@ function Hero() {
           <span style={{ color: GOLD }}>One mission.</span>
         </h1>
         <p style={{
-          ...inter, fontWeight: 400, fontSize: "1rem",
-          color: "rgba(255,255,255,0.72)", marginTop: 16, maxWidth: 480, lineHeight: 1.65,
+          ...inter, fontWeight: 400, fontSize: "0.97rem",
+          color: "rgba(255,255,255,0.72)", marginTop: 14, maxWidth: 480, lineHeight: 1.65,
         }}>
           Choose the program that fits your stage. Every pathway is equity-free, cross-border by design, and built to help you build global ventures.
         </p>
@@ -223,16 +226,17 @@ function Hero() {
 }
 
 function EquityFreeBanner() {
+  const isMobile = useIsMobile();
   return (
     <div style={{
-      background: NAV_BG, padding: "48px 2.5rem",
+      background: NAV_BG, padding: isMobile ? "32px 1rem" : "48px 2.5rem",
       display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 20,
     }}>
-      <div style={{ display: "flex", gap: 32, flexWrap: "wrap", justifyContent: "center" }}>
+      <div style={{ display: "flex", gap: isMobile ? 16 : 32, flexWrap: "wrap", justifyContent: "center", flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "flex-start" : "center" }}>
         {["Equity-free — we never take a stake in your company", "Cross-border by design — built for international founders", "Rolling applications — no fixed intake deadline"].map((t) => (
           <div key={t} style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ ...inter, color: GOLD, fontSize: "1.1rem", lineHeight: 1 }}>✓</span>
-            <span style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.85)", fontWeight: 500 }}>{t}</span>
+            <span style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.85)", fontWeight: 500, textAlign: "left" }}>{t}</span>
           </div>
         ))}
       </div>
@@ -253,6 +257,7 @@ function EquityFreeBanner() {
 }
 
 export default function Programs() {
+  const isMobile = useIsMobile();
   return (
     <div style={{ ...inter, background: "#0d1a0d", minHeight: "100vh" }}>
       <LaunchifyNav />
@@ -260,9 +265,9 @@ export default function Programs() {
       <div style={{ paddingTop: 60 }}>
         <Hero />
 
-        <div style={{ background: CREAM, padding: "72px 2.5rem" }}>
+        <div style={{ background: CREAM, padding: isMobile ? "40px 1rem" : "72px 2.5rem" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-            <div style={{ marginBottom: 52, display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+            <div style={{ marginBottom: 36, display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
               <div>
                 <p style={{ ...inter, fontSize: "0.75rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
                   All Programs
@@ -278,15 +283,15 @@ export default function Programs() {
                   padding: "10px 18px", cursor: "pointer",
                   color: NAV_BG, fontWeight: 600, fontSize: "0.82rem",
                 }}>
-                  Not sure which one? <ChevronRight size={14} /> Talk to us
+                  Not sure? <ChevronRight size={14} /> Talk to us
                 </button>
               </Link>
             </div>
 
             <div style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(440px, 1fr))",
-              gap: 24,
+              gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fill, minmax(440px, 1fr))",
+              gap: 20,
             }}>
               {programs.map((program, i) => (
                 <ProgramCard key={program.id} program={program} index={i} />
@@ -297,9 +302,9 @@ export default function Programs() {
 
         <EquityFreeBanner />
 
-        <div style={{ background: CREAM, padding: "56px 2.5rem", textAlign: "center" }}>
+        <div style={{ background: CREAM, padding: isMobile ? "40px 1rem" : "56px 2.5rem", textAlign: "center" }}>
           <div style={{ maxWidth: 600, margin: "0 auto" }}>
-            <h3 style={{ ...inter, fontSize: "1.6rem", fontWeight: 800, color: "#0d1a0d", margin: "0 0 12px", letterSpacing: "-0.02em" }}>
+            <h3 style={{ ...inter, fontSize: "1.5rem", fontWeight: 800, color: "#0d1a0d", margin: "0 0 12px", letterSpacing: "-0.02em" }}>
               Still deciding? We're here to help.
             </h3>
             <p style={{ ...inter, fontSize: "0.9rem", color: "#555", lineHeight: 1.65, margin: "0 0 24px" }}>
@@ -330,7 +335,7 @@ export default function Programs() {
         </div>
 
         <footer style={{
-          background: NAV_BG, padding: "16px 2.5rem",
+          background: NAV_BG, padding: isMobile ? "16px 1rem" : "16px 2.5rem",
           display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
           borderTop: "1px solid rgba(255,255,255,0.08)",
         }}>
