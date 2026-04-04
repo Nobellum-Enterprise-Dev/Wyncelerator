@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ArrowUpRight, Plus, Minus, Linkedin, Twitter, Instagram, Globe } from "lucide-react";
+import type { ElementType } from "react";
+import { ArrowUpRight, Plus, Minus, Linkedin, Twitter, Instagram, Globe, Globe2, Users, Zap, Heart, Rocket, Lightbulb, TrendingUp } from "lucide-react";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
 import nurselPhoto from "@assets/Nursel_Atar_Headshot_1775165927155.jpeg";
 import malcolmPhoto from "@assets/Malcolm_crop_1775165927154.jpg";
@@ -107,29 +108,27 @@ function Hero() {
         <Doodle1 style={{ position: "absolute", top: 40, right: 80, opacity: 0.9, zIndex: 2 }} />
         <Doodle2 style={{ position: "absolute", top: 155, right: 55, opacity: 0.85, zIndex: 2 }} />
 
-        {/* Cohort badge */}
-        <div style={{ position: "absolute", top: 52, left: 48, zIndex: 3 }}>
-          <span style={{
-            ...inter,
-            display: "inline-flex", alignItems: "center", gap: 8,
-            background: "rgba(10,30,10,0.75)", backdropFilter: "blur(10px)",
-            border: `1px solid rgba(198,167,92,0.25)`,
-            borderRadius: 999, padding: "7px 14px",
-            fontSize: "0.73rem", color: "#fff",
-          }}>
-            <span style={{ width: 8, height: 8, borderRadius: "50%", background: EMERALD, display: "inline-block", boxShadow: `0 0 0 3px rgba(46,139,87,0.35)` }} />
-            <span style={{ fontWeight: 700 }}>Cohort 2026</span>
-            <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
-            <span style={{ color: "rgba(255,255,255,0.7)", fontWeight: 400 }}>Applications now open</span>
-            <ArrowUpRight size={12} style={{ color: "rgba(255,255,255,0.5)" }} />
-          </span>
-        </div>
-
-        {/* Headline */}
+        {/* Badge + Headline — grouped together at bottom-left */}
         <div style={{
           position: "absolute", left: 48, bottom: 140, zIndex: 3,
           maxWidth: 560,
         }}>
+          <div style={{ marginBottom: 18 }}>
+            <span style={{
+              ...inter,
+              display: "inline-flex", alignItems: "center", gap: 8,
+              background: "rgba(10,30,50,0.75)", backdropFilter: "blur(10px)",
+              border: `1px solid rgba(198,167,92,0.25)`,
+              borderRadius: 999, padding: "7px 14px",
+              fontSize: "0.73rem", color: "#fff",
+            }}>
+              <span style={{ width: 8, height: 8, borderRadius: "50%", background: EMERALD, display: "inline-block", boxShadow: `0 0 0 3px rgba(46,139,87,0.35)` }} />
+              <span style={{ fontWeight: 700 }}>Cohort 2026</span>
+              <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
+              <span style={{ color: "rgba(255,255,255,0.7)", fontWeight: 400 }}>Applications now open</span>
+              <ArrowUpRight size={12} style={{ color: "rgba(255,255,255,0.5)" }} />
+            </span>
+          </div>
           <h1 style={{
             ...inter,
             fontSize: "clamp(2.4rem, 5vw, 3.8rem)",
@@ -230,11 +229,11 @@ function Stats() {
 /* ── Value Proposition ──────────────────────────────────────────── */
 
 function ValueProposition() {
-  const cards = [
-    { icon: "🌐", title: "Cross-Border by Design", desc: "Think and build internationally from day one. We connect founders to the Canadian market while fostering global collaboration." },
-    { icon: "🤝", title: "Diaspora-Powered Network", desc: "Leverage connections across communities, industries, and geographies. Real relationships unlock real opportunities." },
-    { icon: "⚡", title: "Real Access, Not Just Education", desc: "Beyond learning, gain direct access to ecosystems, partners, and opportunities that drive measurable business growth." },
-    { icon: "💚", title: "Integrated Support Model", desc: "Community + capital + mentorship working together. Holistic founder support that understands both ambition and humanity." },
+  const cards: { icon: ElementType; title: string; desc: string }[] = [
+    { icon: Globe, title: "Cross-Border by Design", desc: "Think and build internationally from day one. We connect founders to the Canadian market while fostering global collaboration." },
+    { icon: Users, title: "Diaspora-Powered Network", desc: "Leverage connections across communities, industries, and geographies. Real relationships unlock real opportunities." },
+    { icon: Zap, title: "Real Access, Not Just Education", desc: "Beyond learning, gain direct access to ecosystems, partners, and opportunities that drive measurable business growth." },
+    { icon: Heart, title: "Integrated Support Model", desc: "Community + capital + mentorship working together. Holistic founder support that understands both ambition and humanity." },
   ];
   return (
     <section style={{ background: NAV_BG, padding: "80px 48px" }}>
@@ -249,7 +248,9 @@ function ValueProposition() {
               background: "rgba(255,255,255,0.05)", borderRadius: 12, padding: "28px 28px",
               border: "1px solid rgba(255,255,255,0.08)",
             }}>
-              <span style={{ fontSize: "1.6rem", display: "block", marginBottom: 14 }}>{c.icon}</span>
+              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 10, background: `rgba(198,167,92,0.15)`, marginBottom: 14 }}>
+                <c.icon size={22} style={{ color: GOLD }} />
+              </div>
               <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: "#fff", margin: "0 0 8px" }}>{c.title}</h3>
               <p style={{ ...inter, fontSize: "0.83rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.65, margin: 0 }}>{c.desc}</p>
             </div>
@@ -317,11 +318,11 @@ function Programs() {
 /* ── Who We Serve ───────────────────────────────────────────────── */
 
 function WhoWeServe() {
-  const personas = [
-    { emoji: "🚀", title: "Women Founders", desc: "Leading ventures with vision and determination. Supported by a community that understands your unique journey." },
-    { emoji: "💡", title: "Youth Entrepreneurs", desc: "Bringing fresh ideas to market. Building the future with confidence and ambition. Under 35 and unstoppable." },
-    { emoji: "🌍", title: "Newcomers & Diaspora", desc: "Bridging cultures and markets. Leveraging your international networks to build global ventures." },
-    { emoji: "⬆️", title: "Early-Stage Startups", desc: "0–2 years in. Ready to validate, scale, and access capital. We support you through every milestone." },
+  const personas: { icon: ElementType; title: string; desc: string }[] = [
+    { icon: Rocket, title: "Women Founders", desc: "Leading ventures with vision and determination. Supported by a community that understands your unique journey." },
+    { icon: Lightbulb, title: "Youth Entrepreneurs", desc: "Bringing fresh ideas to market. Building the future with confidence and ambition. Under 35 and unstoppable." },
+    { icon: Globe2, title: "Newcomers & Diaspora", desc: "Bridging cultures and markets. Leveraging your international networks to build global ventures." },
+    { icon: TrendingUp, title: "Early-Stage Startups", desc: "0–2 years in. Ready to validate, scale, and access capital. We support you through every milestone." },
   ];
   return (
     <section style={{ background: NAV_BG, padding: "80px 48px" }}>
@@ -336,7 +337,9 @@ function WhoWeServe() {
               background: "rgba(255,255,255,0.06)", borderRadius: 12, padding: "26px 22px",
               border: "1px solid rgba(255,255,255,0.08)",
             }}>
-              <span style={{ fontSize: "1.8rem", display: "block", marginBottom: 14 }}>{p.emoji}</span>
+              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 10, background: `rgba(198,167,92,0.12)`, marginBottom: 14 }}>
+                <p.icon size={22} style={{ color: GOLD }} />
+              </div>
               <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.95rem", color: "#fff", margin: "0 0 8px" }}>{p.title}</h3>
               <p style={{ ...inter, fontSize: "0.81rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{p.desc}</p>
             </div>

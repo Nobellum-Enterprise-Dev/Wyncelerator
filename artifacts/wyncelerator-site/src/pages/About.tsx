@@ -1,6 +1,7 @@
+import type { ElementType } from "react";
 import { motion } from "framer-motion";
 import {
-  Globe, ArrowUpRight, Target, Eye, Heart, Users, Zap, Shield,
+  Globe, Globe2, Wifi, ArrowUpRight, Target, Eye, Heart, Users, Zap, Shield,
   Linkedin, ArrowRight, Award, TrendingUp,
 } from "lucide-react";
 import { HlsVideo } from "@/components/HlsVideo";
@@ -283,11 +284,11 @@ function Impact() {
 }
 
 function GlobalPresence() {
-  const regions = [
+  const regions: { flag: string | ElementType; country: string; role: string; desc: string }[] = [
     { flag: "🇨🇦", country: "Canada", role: "Headquarters", desc: "Toronto-based operations, DMZ partnership, and the heart of our founder community. Canada is the anchor." },
     { flag: "🇹🇷", country: "Türkiye", role: "Strategic Partner", desc: "Annual trade missions, government relations through the Turkish Consulate, and a pipeline of ambitious founders entering Canada." },
-    { flag: "🌍", country: "Global Diaspora", role: "Distributed Network", desc: "Founders and mentors connected across time zones. The diaspora is our greatest asset — bringing cultural intelligence and global reach." },
-    { flag: "🌐", country: "Virtual First", role: "Borderless Programs", desc: "Hybrid and fully virtual programming means any founder, anywhere, can access WyNcelerator's ecosystem and community." },
+    { flag: Globe2, country: "Global Diaspora", role: "Distributed Network", desc: "Founders and mentors connected across time zones. The diaspora is our greatest asset — bringing cultural intelligence and global reach." },
+    { flag: Wifi, country: "Virtual First", role: "Borderless Programs", desc: "Hybrid and fully virtual programming means any founder, anywhere, can access WyNcelerator's ecosystem and community." },
   ];
   return (
     <section className="py-24 px-6 md:px-16 bg-black">
@@ -299,9 +300,17 @@ function GlobalPresence() {
         </p>
       </div>
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {regions.map(({ flag, country, role, desc }) => (
+        {regions.map(({ flag: FlagOrIcon, country, role, desc }) => (
           <div key={country} className="liquid-glass rounded-2xl p-7 text-center">
-            <div className="text-4xl mb-4">{flag}</div>
+            <div className="flex items-center justify-center mb-4">
+              {typeof FlagOrIcon === "string" ? (
+                <span style={{ fontSize: "2.5rem", lineHeight: 1 }}>{FlagOrIcon}</span>
+              ) : (
+                <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 52, height: 52, borderRadius: 12, background: "rgba(198,167,92,0.12)" }}>
+                  <FlagOrIcon size={26} style={{ color: "#C6A75C" }} />
+                </div>
+              )}
+            </div>
             <h3 className="text-white text-lg mb-1" style={serif}>{country}</h3>
             <div className="text-white/40 text-xs font-medium tracking-wide uppercase mb-3" style={barlow}>{role}</div>
             <p className="text-white/60 text-sm leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>{desc}</p>
