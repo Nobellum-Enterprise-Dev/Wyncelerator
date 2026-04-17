@@ -1,132 +1,133 @@
 import type { ElementType } from "react";
-import { motion } from "framer-motion";
 import {
   Globe, Globe2, Wifi, ArrowUpRight, Target, Eye, Heart, Users, Zap, Shield,
-  Linkedin, ArrowRight, Award, TrendingUp,
+  Award, TrendingUp, Linkedin, ArrowRight,
 } from "lucide-react";
+import { Link } from "wouter";
 import { HlsVideo } from "@/components/HlsVideo";
+import { LaunchifyNav } from "@/components/LaunchifyNav";
 import nurselPhoto from "@assets/Nursel_Atar_Headshot_1775165927155.jpeg";
 import malcolmPhoto from "@assets/Malcolm_crop_1775165927154.jpg";
 import sedefPhoto from "@assets/Sedef_A_Headshot_1775165927156.jpeg";
 import bilgePhoto from "@assets/Bilge-OTBX_Buzz_1775165927156.jpg";
 
-const serif = { fontFamily: "'Instrument Serif', serif", fontStyle: "italic" as const };
-const barlow = { fontFamily: "'Barlow', sans-serif" };
+const NAV_BG = "#1F4E79";
+const GOLD = "#C6A75C";
+const CREAM = "#F4EFE8";
+const SAND = "#D9CFC1";
+const inter = { fontFamily: "'Inter', sans-serif" };
 
-function VideoFades() {
+function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <div className="absolute top-0 left-0 right-0 z-[1] pointer-events-none"
-        style={{ height: 200, background: "linear-gradient(to bottom, #000, transparent)" }} />
-      <div className="absolute bottom-0 left-0 right-0 z-[1] pointer-events-none"
-        style={{ height: 200, background: "linear-gradient(to top, #000, transparent)" }} />
-    </>
-  );
-}
-
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="liquid-glass rounded-full px-3.5 py-1 text-xs font-medium text-white inline-block mb-4" style={barlow}>
-      {children}
-    </span>
-  );
-}
-
-function SectionHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-[0.9]" style={serif}>
-      {children}
-    </h2>
+    <p style={{
+      ...inter, fontSize: "0.72rem", fontWeight: 700, color: GOLD,
+      letterSpacing: "0.13em", textTransform: "uppercase" as const,
+      marginBottom: 10, margin: "0 0 10px",
+    }}>{children}</p>
   );
 }
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-black" style={{ minHeight: 780 }}>
+    <div style={{ position: "relative", height: 520, overflow: "hidden" }}>
       <img
         src="/team/IMG_4011.jpg"
         alt="WyNcelerator team at BDC atrium"
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        style={{ filter: "saturate(0.08) brightness(0.6)" }}
+        style={{
+          position: "absolute", inset: 0, width: "100%", height: "100%",
+          objectFit: "cover", objectPosition: "center 25%",
+          filter: "saturate(0.07) brightness(0.62)",
+        }}
       />
-      <div className="absolute inset-0 bg-black/55 z-[1]" />
-      <VideoFades />
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 min-h-[780px]">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="liquid-glass rounded-full flex items-center gap-2 px-3 py-1.5 mb-8 text-sm" style={barlow}
-        >
-          <span className="bg-white text-black rounded-full px-2 py-0.5 text-xs font-medium">About</span>
-          <span className="text-white/80">Our mission, story, and values</span>
-        </motion.div>
-
-        <h1 className="text-white tracking-[-3px] leading-[0.88] mb-6"
-          style={{ ...serif, fontSize: "clamp(52px,7vw,88px)", maxWidth: 840 }}>
-          More than an accelerator.<br />A movement.
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "linear-gradient(to bottom, rgba(15,30,60,0.55) 0%, rgba(6,15,28,0.7) 100%)",
+      }} />
+      {/* SVG doodle */}
+      <svg viewBox="0 0 300 260" fill="none" style={{ position: "absolute", right: "5%", top: 70, width: 270, height: 230, pointerEvents: "none" }}>
+        <path d="M225 32 C205 14, 176 48, 234 66 C276 80, 258 28, 225 32" stroke="#C6A75C" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <line x1="233" y1="25" x2="248" y2="13" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <line x1="233" y1="25" x2="220" y2="14" stroke="#C6A75C" strokeWidth="2" strokeLinecap="round" />
+        <path d="M70 175 Q105 152 142 175 Q172 195 208 162" stroke="#C6A75C" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 3" />
+      </svg>
+      <div style={{ position: "relative", zIndex: 10, paddingTop: 130, paddingLeft: "2.5rem", paddingRight: "2.5rem", maxWidth: 700 }}>
+        <div style={{
+          display: "inline-flex", alignItems: "center", gap: 8,
+          background: "rgba(10,30,50,0.75)", backdropFilter: "blur(10px)",
+          borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 20,
+          border: "1px solid rgba(198,167,92,0.2)",
+        }}>
+          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
+          <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Our Story</span>
+          <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
+          <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>Mission, values & leadership</span>
+          <ArrowUpRight size={13} style={{ color: "rgba(255,255,255,0.5)" }} />
+        </div>
+        <h1 style={{
+          ...inter, fontWeight: 800,
+          fontSize: "clamp(2.4rem, 5vw, 3.5rem)",
+          lineHeight: 1.07, color: "#fff",
+          letterSpacing: "-0.035em", margin: 0,
+        }}>
+          More than an accelerator.<br />
+          <span style={{ color: GOLD, fontStyle: "italic" }}>A movement.</span>
         </h1>
-
-        <motion.p
-          initial={{ opacity: 0, filter: "blur(8px)" }} animate={{ opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="text-white/60 text-base max-w-xl leading-relaxed mb-10"
-          style={{ ...barlow, fontWeight: 300 }}
-        >
+        <p style={{ ...inter, fontWeight: 400, fontSize: "0.92rem", color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 500, lineHeight: 1.65 }}>
           WyNcelerator exists to close the gap between ambition and opportunity — for women founders, youth entrepreneurs, newcomers, and diaspora builders. We don't just educate. We open doors.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1 }}
-          className="flex items-center gap-4 flex-wrap justify-center"
-        >
-          <button className="liquid-glass-strong rounded-full flex items-center gap-2 px-6 py-3 text-white text-sm font-medium hover:opacity-90 transition-opacity" style={barlow}>
-            Meet the Team <ArrowUpRight size={16} />
-          </button>
-          <button className="text-white/60 text-sm hover:text-white transition-colors" style={{ ...barlow, fontWeight: 300 }}>
-            Read Our Story →
-          </button>
-        </motion.div>
+        </p>
       </div>
-    </section>
+    </div>
   );
 }
 
 function MissionVision() {
   return (
-    <section className="py-24 px-6 md:px-16 bg-black">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="liquid-glass rounded-2xl p-10">
-            <div className="liquid-glass-strong rounded-full w-12 h-12 flex items-center justify-center mb-6">
-              <Target size={20} className="text-white" />
+    <section style={{ background: CREAM, padding: "72px 2.5rem" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <SectionLabel>What We Stand For</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 40px", maxWidth: 560 }}>
+          Purpose-driven from day one.
+        </h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+          {[
+            {
+              icon: Target,
+              label: "Our Mission",
+              title: "Empower. Connect. Launch.",
+              desc: "WyNcelerator empowers women and youth entrepreneurs — including newcomers and diaspora — to build sustainable, internationally competitive ventures through education, mentorship, capital access, and cross-border network development. We are Canada's cross-border accelerator for the ambitious.",
+            },
+            {
+              icon: Eye,
+              label: "Our Vision",
+              title: "A world without borders for founders.",
+              desc: "A world where geography, gender, background, and access to capital are no longer barriers to building world-class ventures. Where every ambitious founder — regardless of where they start — has a pathway to global markets, meaningful partnerships, and sustainable growth.",
+            },
+          ].map((item) => (
+            <div key={item.label} style={{
+              background: "#fff", borderRadius: 14, padding: "32px 28px",
+              border: `1px solid ${SAND}`,
+            }}>
+              <div style={{
+                display: "inline-flex", alignItems: "center", justifyContent: "center",
+                width: 44, height: 44, borderRadius: 10, background: "rgba(198,167,92,0.12)", marginBottom: 16,
+              }}>
+                <item.icon size={22} style={{ color: GOLD }} />
+              </div>
+              <div style={{ ...inter, fontSize: "0.7rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase" as const, marginBottom: 10 }}>{item.label}</div>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.15rem", color: NAV_BG, margin: "0 0 12px", lineHeight: 1.25 }}>{item.title}</h3>
+              <p style={{ ...inter, fontSize: "0.85rem", color: "#555", lineHeight: 1.7, margin: 0 }}>{item.desc}</p>
             </div>
-            <div className="text-white/40 text-xs font-medium tracking-widest uppercase mb-3" style={barlow}>Our Mission</div>
-            <h3 className="text-white mb-4" style={{ ...serif, fontSize: "clamp(1.6rem,3vw,2.5rem)" }}>
-              Empower. Connect. Launch.
-            </h3>
-            <p className="text-white/60 text-sm leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
-              WyNcelerator empowers women and youth entrepreneurs — including newcomers and diaspora — to build sustainable, internationally competitive ventures through education, mentorship, capital access, and cross-border network development. We are Canada's cross-border accelerator for the ambitious.
-            </p>
-          </div>
-
-          <div className="liquid-glass rounded-2xl p-10">
-            <div className="liquid-glass-strong rounded-full w-12 h-12 flex items-center justify-center mb-6">
-              <Eye size={20} className="text-white" />
-            </div>
-            <div className="text-white/40 text-xs font-medium tracking-widest uppercase mb-3" style={barlow}>Our Vision</div>
-            <h3 className="text-white mb-4" style={{ ...serif, fontSize: "clamp(1.6rem,3vw,2.5rem)" }}>
-              A world without borders for founders.
-            </h3>
-            <p className="text-white/60 text-sm leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
-              A world where geography, gender, background, and access to capital are no longer barriers to building world-class ventures. Where every ambitious founder — regardless of where they start — has a pathway to global markets, meaningful partnerships, and sustainable growth.
-            </p>
-          </div>
+          ))}
         </div>
-
-        <div className="mt-12 text-center">
-          <blockquote className="text-white/40 text-xl max-w-2xl mx-auto leading-relaxed" style={serif}>
+        <div style={{ marginTop: 40, textAlign: "center" }}>
+          <blockquote style={{
+            ...inter, fontStyle: "italic", fontSize: "1.05rem", color: "#555",
+            maxWidth: 640, margin: "0 auto", lineHeight: 1.7, borderLeft: `3px solid ${GOLD}`,
+            paddingLeft: 20, textAlign: "left",
+          }}>
             "We believe the most powerful thing we can do is give a founder the right door at the right time."
           </blockquote>
-          <div className="text-white/30 text-sm mt-4" style={barlow}>— Nursel Atar, Founder &amp; Chair</div>
+          <div style={{ ...inter, fontSize: "0.78rem", color: "#888", marginTop: 12, marginLeft: 23, textAlign: "left" }}>— Nursel Atar, Founder &amp; Chair</div>
         </div>
       </div>
     </section>
@@ -143,37 +144,38 @@ function OurStory() {
     { year: "2025+", title: "Going Global", desc: "New markets, new programs, new cohorts. The next phase: scaling the model to more countries, more capital, and more doors opened for underrepresented founders worldwide." },
   ];
   return (
-    <section className="relative overflow-hidden bg-black" style={{ paddingTop: 128, paddingBottom: 128 }}>
-      <HlsVideo
-        src="https://stream.mux.com/NcU3HlHeF7CUL86azTTzpy3Tlb00d6iF3BmCdFslMJYM.m3u8"
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        style={{ filter: "saturate(0)" }}
-      />
-      <div className="absolute inset-0 z-[1]" style={{ background: "rgba(0,0,0,0.78)" }} />
-      <VideoFades />
-      <div className="relative z-10 px-6 md:px-16">
-        <div className="max-w-6xl mx-auto mb-16 text-center">
-          <Badge>Our Story</Badge>
-          <SectionHeading>Built from conviction, not convention.</SectionHeading>
-          <p className="mt-5 text-white/60 text-sm max-w-lg mx-auto leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
-            WyNcelerator didn't begin as a business plan. It began as a belief that the right connection, at the right moment, changes everything.
-          </p>
-        </div>
-        <div className="max-w-4xl mx-auto relative">
-          <div className="absolute left-[72px] top-6 bottom-6 w-px bg-white/10 hidden md:block" />
-          <div className="flex flex-col gap-6">
-            {timeline.map(({ year, title, desc }) => (
-              <div key={year} className="flex items-start gap-6">
-                <div className="liquid-glass rounded-full px-3 py-1.5 shrink-0 min-w-[58px] text-center" style={{ marginTop: 2 }}>
-                  <span className="text-white text-xs font-semibold" style={barlow}>{year}</span>
-                </div>
-                <div className="liquid-glass rounded-2xl p-6 flex-1">
-                  <h4 className="text-white text-base mb-1.5" style={serif}>{title}</h4>
-                  <p className="text-white/60 text-sm leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>{desc}</p>
-                </div>
+    <section style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <SectionLabel>Our Story</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 14px", maxWidth: 520 }}>
+          Built from conviction, not convention.
+        </h2>
+        <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 0 44px", maxWidth: 520 }}>
+          WyNcelerator didn't begin as a business plan. It began as a belief that the right connection, at the right moment, changes everything.
+        </p>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{
+            position: "absolute", left: 27, top: 8, bottom: 8, width: 1,
+            background: SAND,
+          }} />
+          {timeline.map(({ year, title, desc }) => (
+            <div key={year} style={{ display: "flex", gap: 20, alignItems: "flex-start" }}>
+              <div style={{
+                flexShrink: 0, minWidth: 56, background: GOLD,
+                borderRadius: 999, padding: "5px 10px", textAlign: "center",
+                zIndex: 1,
+              }}>
+                <span style={{ ...inter, fontWeight: 700, fontSize: "0.7rem", color: NAV_BG }}>{year}</span>
               </div>
-            ))}
-          </div>
+              <div style={{
+                background: CREAM, borderRadius: 12, padding: "18px 22px", flex: 1,
+                border: `1px solid ${SAND}`,
+              }}>
+                <h4 style={{ ...inter, fontWeight: 700, fontSize: "0.95rem", color: NAV_BG, margin: "0 0 6px" }}>{title}</h4>
+                <p style={{ ...inter, fontSize: "0.83rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -190,24 +192,34 @@ function Values() {
     { icon: Award, title: "Accountability & Excellence", desc: "We hold ourselves to the same standard we set for founders. We deliver on commitments. We celebrate milestones. We learn and iterate." },
   ];
   return (
-    <section className="py-24 px-6 md:px-16 bg-black">
-      <div className="max-w-6xl mx-auto mb-16 text-center">
-        <Badge>What We Stand For</Badge>
-        <SectionHeading>Values that guide every decision.</SectionHeading>
-        <p className="mt-5 text-white/60 text-sm max-w-lg mx-auto leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
-          These aren't aspirational words on a wall. They're the principles we use to decide who we support, how we work, and what success looks like.
-        </p>
-      </div>
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {values.map(({ icon: Icon, title, desc }) => (
-          <div key={title} className="liquid-glass rounded-2xl p-7">
-            <div className="liquid-glass-strong rounded-full w-10 h-10 flex items-center justify-center mb-4">
-              <Icon size={18} className="text-white" />
+    <section style={{ background: CREAM, padding: "72px 2.5rem" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ marginBottom: 40, textAlign: "center" }}>
+          <SectionLabel>What We Stand For</SectionLabel>
+          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 14px" }}>
+            Values that guide every decision.
+          </h2>
+          <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 auto", maxWidth: 500 }}>
+            These aren't aspirational words on a wall. They're the principles we use to decide who we support, how we work, and what success looks like.
+          </p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
+          {values.map(({ icon: Icon, title, desc }) => (
+            <div key={title} style={{
+              background: "#fff", borderRadius: 12, padding: "26px 24px",
+              border: `1px solid ${SAND}`,
+            }}>
+              <div style={{
+                display: "inline-flex", alignItems: "center", justifyContent: "center",
+                width: 40, height: 40, borderRadius: 10, background: "rgba(198,167,92,0.12)", marginBottom: 14,
+              }}>
+                <Icon size={20} style={{ color: GOLD }} />
+              </div>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.95rem", color: NAV_BG, margin: "0 0 8px" }}>{title}</h3>
+              <p style={{ ...inter, fontSize: "0.82rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{desc}</p>
             </div>
-            <h3 className="text-white text-lg mb-2" style={serif}>{title}</h3>
-            <p className="text-white/60 text-sm leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>{desc}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -220,25 +232,22 @@ function CohortPhotoStrip() {
     { src: "/team/IMG_6621.jpg", alt: "Cohort in workshop session" },
   ];
   return (
-    <section className="py-16 px-6 md:px-16 bg-black overflow-hidden">
-      <div className="max-w-6xl mx-auto mb-10 text-center">
-        <Badge>Cohort in Action</Badge>
-        <SectionHeading>Where the work happens.</SectionHeading>
-        <p className="mt-4 text-white/50 text-sm max-w-md mx-auto leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
-          Workshops, masterclasses, and events that turn founders into builders.
-        </p>
-      </div>
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
-        {photos.map((photo, i) => (
-          <div key={i} className="rounded-2xl overflow-hidden" style={{ aspectRatio: "4/3" }}>
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              className="w-full h-full object-cover"
-              style={{ filter: "saturate(0.1) brightness(0.75)" }}
-            />
-          </div>
-        ))}
+    <section style={{ background: "#0d1a0d", padding: "56px 2.5rem", overflow: "hidden" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <p style={{ ...inter, fontSize: "0.72rem", fontWeight: 700, color: "rgba(255,255,255,0.35)", letterSpacing: "0.12em", textTransform: "uppercase" as const, marginBottom: 8, textAlign: "center" }}>Cohort in Action</p>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.7rem,2.8vw,2.3rem)", color: "#fff", letterSpacing: "-0.03em", margin: "0 0 32px", textAlign: "center", lineHeight: 1.1 }}>
+          Where the work happens.
+        </h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+          {photos.map((photo, i) => (
+            <div key={i} style={{ borderRadius: 12, overflow: "hidden", aspectRatio: "4/3" }}>
+              <img
+                src={photo.src} alt={photo.alt}
+                style={{ width: "100%", height: "100%", objectFit: "cover", filter: "saturate(0.08) brightness(0.72)" }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -254,29 +263,27 @@ function Impact() {
     { value: "98%", label: "Would Recommend" },
   ];
   return (
-    <section className="relative overflow-hidden bg-black py-28 px-6">
-      <HlsVideo
-        src="https://stream.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q.m3u8"
-        className="absolute inset-0 w-full h-full object-cover z-0"
-      />
-      <div className="absolute inset-0 bg-black/65 z-[1]" />
-      <VideoFades />
-      <div className="relative z-10 max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <Badge>Our Impact</Badge>
-          <SectionHeading>The numbers speak for themselves.</SectionHeading>
-        </div>
-        <div className="liquid-glass rounded-3xl p-12 md:p-16">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-10 text-center">
-            {stats.map((s) => (
-              <div key={s.value}>
-                <div className="text-white leading-none mb-2" style={{ ...serif, fontSize: "clamp(2.2rem,4.5vw,3.5rem)" }}>
-                  {s.value}
-                </div>
-                <div className="text-white/60 text-sm" style={{ ...barlow, fontWeight: 300 }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
+    <section style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
+        <SectionLabel>Our Impact</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 40px" }}>
+          The numbers speak for themselves.
+        </h2>
+        <div style={{
+          display: "grid", gridTemplateColumns: "repeat(3, 1fr)",
+          gap: 0, background: "#fff", borderRadius: 14, border: `1px solid ${SAND}`, overflow: "hidden",
+          maxWidth: 800, margin: "0 auto",
+        }}>
+          {stats.map((s, i) => (
+            <div key={s.label} style={{
+              padding: "32px 24px", textAlign: "center",
+              borderRight: i % 3 < 2 ? `1px solid ${SAND}` : undefined,
+              borderBottom: i < 3 ? `1px solid ${SAND}` : undefined,
+            }}>
+              <div style={{ ...inter, fontWeight: 800, fontSize: "2rem", color: GOLD, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.value}</div>
+              <div style={{ ...inter, fontSize: "0.75rem", color: "#888", marginTop: 6 }}>{s.label}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -291,31 +298,38 @@ function GlobalPresence() {
     { flag: Wifi, country: "Virtual First", role: "Borderless Programs", desc: "Hybrid and fully virtual programming means any founder, anywhere, can access WyNcelerator's ecosystem and community." },
   ];
   return (
-    <section className="py-24 px-6 md:px-16 bg-black">
-      <div className="max-w-6xl mx-auto mb-16 text-center">
-        <Badge>Where We Operate</Badge>
-        <SectionHeading>Cross-border, by design.</SectionHeading>
-        <p className="mt-5 text-white/60 text-sm max-w-lg mx-auto leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
-          WyNcelerator is rooted in Canada but built for the world. Our programs, networks, and partnerships span borders.
-        </p>
-      </div>
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {regions.map(({ flag: FlagOrIcon, country, role, desc }) => (
-          <div key={country} className="liquid-glass rounded-2xl p-7 text-center">
-            <div className="flex items-center justify-center mb-4">
-              {typeof FlagOrIcon === "string" ? (
-                <span style={{ fontSize: "2.5rem", lineHeight: 1 }}>{FlagOrIcon}</span>
-              ) : (
-                <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 52, height: 52, borderRadius: 12, background: "rgba(198,167,92,0.12)" }}>
-                  <FlagOrIcon size={26} style={{ color: "#C6A75C" }} />
-                </div>
-              )}
+    <section style={{ background: CREAM, padding: "72px 2.5rem" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 40 }}>
+          <SectionLabel>Where We Operate</SectionLabel>
+          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 14px" }}>
+            Cross-border, by design.
+          </h2>
+          <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 auto", maxWidth: 480 }}>
+            WyNcelerator is rooted in Canada but built for the world. Our programs, networks, and partnerships span borders.
+          </p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 16 }}>
+          {regions.map(({ flag: FlagOrIcon, country, role, desc }) => (
+            <div key={country} style={{
+              background: "#fff", borderRadius: 12, padding: "28px 22px",
+              border: `1px solid ${SAND}`, textAlign: "center",
+            }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}>
+                {typeof FlagOrIcon === "string" ? (
+                  <span style={{ fontSize: "2.4rem", lineHeight: 1 }}>{FlagOrIcon}</span>
+                ) : (
+                  <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 10, background: "rgba(198,167,92,0.12)" }}>
+                    <FlagOrIcon size={24} style={{ color: GOLD }} />
+                  </div>
+                )}
+              </div>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.97rem", color: NAV_BG, margin: "0 0 4px" }}>{country}</h3>
+              <div style={{ ...inter, fontSize: "0.68rem", fontWeight: 700, color: "#888", letterSpacing: "0.1em", textTransform: "uppercase" as const, marginBottom: 10 }}>{role}</div>
+              <p style={{ ...inter, fontSize: "0.80rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{desc}</p>
             </div>
-            <h3 className="text-white text-lg mb-1" style={serif}>{country}</h3>
-            <div className="text-white/40 text-xs font-medium tracking-wide uppercase mb-3" style={barlow}>{role}</div>
-            <p className="text-white/60 text-sm leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>{desc}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -329,80 +343,97 @@ function Leadership() {
     { name: "Bilge Isikdogan", title: "Director", role: "Educator | Strategic Consultant | Community Builder", bio: "Toronto-based consultant at the intersection of international business and community. Passionate about accessible pathways for underrepresented founders.", photo: bilgePhoto },
   ];
   return (
-    <section id="leadership" className="relative overflow-hidden bg-black" style={{ paddingTop: 128, paddingBottom: 128 }}>
-      <HlsVideo
-        src="https://stream.mux.com/NcU3HlHeF7CUL86azTTzpy3Tlb00d6iF3BmCdFslMJYM.m3u8"
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        style={{ filter: "saturate(0)" }}
-      />
-      <div className="absolute inset-0 bg-black/80 z-[1]" />
-      <VideoFades />
-      <div className="relative z-10 px-6 md:px-16">
-        <div className="max-w-6xl mx-auto mb-16 text-center">
-          <Badge>Leadership</Badge>
-          <SectionHeading>The people behind the mission.</SectionHeading>
-          <p className="mt-5 text-white/60 text-sm max-w-md mx-auto leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
+    <section id="leadership" style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 44 }}>
+          <SectionLabel>Leadership</SectionLabel>
+          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 14px" }}>
+            The people behind the mission.
+          </h2>
+          <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 auto", maxWidth: 460 }}>
             Lawyers, educators, AI researchers, and business builders — united by a belief that founders deserve better.
           </p>
         </div>
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 20, marginBottom: 24 }}>
           {team.map(({ name, title, role, bio, photo }) => (
-            <div key={name} className="liquid-glass rounded-2xl overflow-hidden">
-              <div className="p-7 flex flex-col items-center text-center" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-                <div className="rounded-full w-20 h-20 overflow-hidden mb-4 ring-1 ring-white/20">
-                  <img src={photo} alt={name} className="w-full h-full object-cover object-top" />
+            <div key={name} style={{ background: CREAM, borderRadius: 14, overflow: "hidden", border: `1px solid ${SAND}` }}>
+              <div style={{ padding: "24px 20px 20px", borderBottom: `1px solid ${SAND}`, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+                <div style={{
+                  width: 80, height: 80, borderRadius: "50%", overflow: "hidden", marginBottom: 14,
+                  border: `2px solid ${SAND}`,
+                }}>
+                  <img src={photo} alt={name} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
                 </div>
-                <div className="text-white text-sm font-semibold mb-0.5" style={barlow}>{name}</div>
-                <div className="text-white/50 text-xs" style={barlow}>{title}</div>
+                <div style={{ ...inter, fontWeight: 700, fontSize: "0.92rem", color: NAV_BG, marginBottom: 3 }}>{name}</div>
+                <div style={{ ...inter, fontSize: "0.75rem", color: "#888" }}>{title}</div>
               </div>
-              <div className="p-5">
-                <p className="text-white/40 text-xs font-medium mb-2 uppercase tracking-wide" style={barlow}>{role}</p>
-                <p className="text-white/60 text-sm leading-relaxed mb-4" style={{ ...barlow, fontWeight: 300 }}>{bio}</p>
-                <a className="flex items-center gap-1.5 text-white/50 text-xs hover:text-white transition-colors cursor-pointer" style={barlow}>
-                  <Linkedin size={12} /> LinkedIn
+              <div style={{ padding: "16px 20px 20px" }}>
+                <p style={{ ...inter, fontSize: "0.7rem", fontWeight: 700, color: GOLD, marginBottom: 8, textTransform: "uppercase" as const, letterSpacing: "0.07em" }}>{role}</p>
+                <p style={{ ...inter, fontSize: "0.8rem", color: "#555", lineHeight: 1.65, margin: "0 0 14px" }}>{bio}</p>
+                <a style={{ display: "flex", alignItems: "center", gap: 5, color: "#888", fontSize: "0.75rem", cursor: "pointer", textDecoration: "none", ...inter }}>
+                  <Linkedin size={13} style={{ color: NAV_BG }} /> LinkedIn
                 </a>
               </div>
             </div>
           ))}
         </div>
-        <div className="max-w-6xl mx-auto">
-          <div className="liquid-glass rounded-2xl p-8 text-center">
-            <TrendingUp size={28} className="text-white/30 mx-auto mb-4" />
-            <h3 className="text-white text-xl mb-3" style={serif}>Advisory &amp; Extended Team</h3>
-            <p className="text-white/60 text-sm max-w-2xl mx-auto leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
-              WyNcelerator is supported by an extended network of advisors, mentors, and ecosystem partners from law, technology, finance, and education. Together we bring 100+ years of combined experience to the founders we serve.
-            </p>
-            <button className="mt-6 liquid-glass-strong rounded-full px-5 py-2.5 text-white text-sm font-medium hover:opacity-90 transition-opacity" style={barlow}>
-              Join Our Mentor Network <ArrowRight size={13} className="inline ml-1" />
+        <div style={{
+          background: CREAM, borderRadius: 14, padding: "32px 28px",
+          border: `1px solid ${SAND}`, textAlign: "center",
+        }}>
+          <TrendingUp size={26} style={{ color: GOLD, marginBottom: 12 }} />
+          <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.2rem", color: NAV_BG, margin: "0 0 10px" }}>Advisory &amp; Extended Team</h3>
+          <p style={{ ...inter, fontSize: "0.85rem", color: "#555", lineHeight: 1.7, margin: "0 auto 20px", maxWidth: 560 }}>
+            WyNcelerator is supported by an extended network of advisors, mentors, and ecosystem partners from law, technology, finance, and education. Together we bring 100+ years of combined experience to the founders we serve.
+          </p>
+          <Link href="/contact">
+            <button style={{
+              ...inter, background: NAV_BG, border: "none", cursor: "pointer",
+              color: "#fff", fontWeight: 700, fontSize: "0.85rem",
+              padding: "11px 22px", borderRadius: 5,
+              display: "inline-flex", alignItems: "center", gap: 6,
+            }}>
+              Join Our Mentor Network <ArrowRight size={14} />
             </button>
-          </div>
+          </Link>
         </div>
       </div>
     </section>
   );
 }
 
-function Partners() {
+function PartnersSection() {
   const partners = ["CTBC Women's Network", "Legisterra", "Nobellum", "Vector Institute", "DMZ", "Turkish Consulate"];
   return (
-    <section id="partners" className="py-24 px-6 md:px-16 bg-black">
-      <div className="max-w-6xl mx-auto text-center">
-        <Badge>Our Ecosystem</Badge>
-        <SectionHeading>Backed by the best.</SectionHeading>
-        <p className="mt-5 text-white/60 text-sm max-w-lg mx-auto leading-relaxed mb-12" style={{ ...barlow, fontWeight: 300 }}>
+    <section id="partners" style={{ background: CREAM, padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
+        <SectionLabel>Our Ecosystem</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 14px" }}>
+          Backed by the best.
+        </h2>
+        <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 auto 36px", maxWidth: 480 }}>
           Our partners are leaders in innovation, education, law, and ecosystem development across Canada and globally.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 10 }}>
           {partners.map((p) => (
-            <div key={p} className="liquid-glass rounded-full px-6 py-3">
-              <span className="text-white text-sm" style={barlow}>{p}</span>
+            <div key={p} style={{
+              background: "#fff", borderRadius: 999, padding: "10px 22px",
+              border: `1px solid ${SAND}`,
+            }}>
+              <span style={{ ...inter, fontSize: "0.85rem", color: NAV_BG, fontWeight: 500 }}>{p}</span>
             </div>
           ))}
         </div>
-        <div className="mt-10">
-          <button className="text-white/50 text-sm hover:text-white transition-colors" style={barlow}>
-            Interested in partnering? Get in touch →
-          </button>
+        <div style={{ marginTop: 28 }}>
+          <Link href="/contact">
+            <button style={{
+              ...inter, background: "none", border: "none", cursor: "pointer",
+              color: NAV_BG, fontWeight: 600, fontSize: "0.85rem",
+              display: "inline-flex", alignItems: "center", gap: 4,
+            }}>
+              Interested in partnering? Get in touch <ArrowUpRight size={14} />
+            </button>
+          </Link>
         </div>
       </div>
     </section>
@@ -411,59 +442,82 @@ function Partners() {
 
 function CTAFooter() {
   return (
-    <section className="relative overflow-hidden bg-black pb-0">
-      <HlsVideo
-        src="https://stream.mux.com/9JXDljEVWYwWu01PUkAemafDugK89o01BR6zqJ3aS9u00A.m3u8"
-        className="absolute inset-0 w-full h-full object-cover z-0"
-      />
-      <div className="absolute inset-0 bg-black/65 z-[1]" />
-      <VideoFades />
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 py-32">
-        <h2 className="text-white tracking-tight leading-[0.9] mb-6" style={{ ...serif, fontSize: "clamp(2.5rem,6vw,5rem)" }}>
-          Ready to build your future?
+    <section style={{
+      background: NAV_BG, padding: "80px 2.5rem",
+      textAlign: "center",
+    }}>
+      <div style={{ maxWidth: 600, margin: "0 auto" }}>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(2rem,4vw,3rem)", color: "#fff", lineHeight: 1.1, letterSpacing: "-0.03em", margin: "0 0 16px" }}>
+          Ready to build<br />
+          <span style={{ color: GOLD, fontStyle: "italic" }}>your future?</span>
         </h2>
-        <p className="text-white/60 text-base mb-10 max-w-md leading-relaxed" style={{ ...barlow, fontWeight: 300 }}>
+        <p style={{ ...inter, fontSize: "0.9rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 auto 32px", maxWidth: 440 }}>
           Join a community of ambitious founders building global ventures with WyNcelerator's support, network, and capital access.
         </p>
-        <div className="flex items-center gap-4 flex-wrap justify-center">
-          <button className="liquid-glass-strong rounded-full flex items-center gap-2 px-7 py-3.5 text-white text-sm font-medium hover:opacity-90 transition-opacity" style={barlow}>
-            Apply Now <ArrowUpRight size={16} />
-          </button>
-          <button className="bg-white text-black rounded-full px-7 py-3.5 text-sm font-medium hover:bg-white/90 transition-colors" style={barlow}>
-            Explore Programs
-          </button>
-        </div>
-      </div>
-      <div className="relative z-10 mt-4 pt-6 px-6 pb-6 flex items-center justify-between flex-wrap gap-3"
-        style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }}>
-        <div className="flex items-center gap-2">
-          <Globe size={14} className="text-white/40" />
-          <span className="text-white/40 text-xs" style={barlow}>WyNcelerator</span>
-        </div>
-        <span className="text-white/30 text-xs" style={barlow}>© 2026 WyNcelerator. All rights reserved.</span>
-        <div className="flex items-center gap-4">
-          {["Privacy", "Terms", "Contact"].map((link) => (
-            <button key={link} className="text-white/40 text-xs hover:text-white/70 transition-colors" style={barlow}>{link}</button>
-          ))}
+        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+          <Link href="/apply">
+            <button style={{
+              ...inter, background: GOLD, border: "none", cursor: "pointer",
+              color: NAV_BG, fontWeight: 700, fontSize: "0.9rem",
+              padding: "13px 28px", borderRadius: 5,
+              display: "inline-flex", alignItems: "center", gap: 7,
+            }}>
+              Apply Now <ArrowUpRight size={15} strokeWidth={2.5} />
+            </button>
+          </Link>
+          <Link href="/programs">
+            <button style={{
+              ...inter, background: "none", border: "1.5px solid rgba(255,255,255,0.25)", cursor: "pointer",
+              color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: "0.9rem",
+              padding: "13px 28px", borderRadius: 5,
+              display: "inline-flex", alignItems: "center", gap: 7,
+            }}>
+              Explore Programs
+            </button>
+          </Link>
         </div>
       </div>
     </section>
   );
 }
 
+function FooterBar() {
+  return (
+    <footer style={{
+      background: "#0d1a0d", padding: "16px 2.5rem",
+      display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12,
+      borderTop: "1px solid rgba(255,255,255,0.06)",
+    }}>
+      <span style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.4)" }}>WyNcelerator</span>
+      <span style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.3)" }}>© 2026 WyNcelerator. All rights reserved.</span>
+      <div style={{ display: "flex", gap: 16 }}>
+        {["Privacy", "Terms", "Contact"].map((l) => (
+          <Link key={l} href={l === "Contact" ? "/contact" : "#"}>
+            <span style={{ ...inter, fontSize: "0.75rem", color: "rgba(255,255,255,0.3)", cursor: "pointer" }}>{l}</span>
+          </Link>
+        ))}
+      </div>
+    </footer>
+  );
+}
+
 export default function About() {
   return (
-    <div className="bg-black overflow-x-hidden">
-      <Hero />
-      <MissionVision />
-      <OurStory />
-      <Values />
-      <CohortPhotoStrip />
-      <Impact />
-      <GlobalPresence />
-      <Leadership />
-      <Partners />
-      <CTAFooter />
+    <div style={{ ...inter, background: CREAM, minHeight: "100vh" }}>
+      <LaunchifyNav />
+      <div style={{ paddingTop: 60 }}>
+        <Hero />
+        <MissionVision />
+        <OurStory />
+        <Values />
+        <CohortPhotoStrip />
+        <Impact />
+        <GlobalPresence />
+        <Leadership />
+        <PartnersSection />
+        <CTAFooter />
+        <FooterBar />
+      </div>
     </div>
   );
 }
