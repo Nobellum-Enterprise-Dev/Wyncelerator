@@ -82,7 +82,7 @@ function Hero() {
 
 function MissionVision() {
   return (
-    <section style={{ background: CREAM, padding: "72px 2.5rem" }}>
+    <section id="mission" style={{ background: CREAM, padding: "72px 2.5rem" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <SectionLabel>What We Stand For</SectionLabel>
         <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 40px", maxWidth: 560 }}>
@@ -119,15 +119,105 @@ function MissionVision() {
             </div>
           ))}
         </div>
-        <div style={{ marginTop: 40, textAlign: "center" }}>
-          <blockquote style={{
-            ...inter, fontStyle: "italic", fontSize: "1.05rem", color: "#555",
-            maxWidth: 640, margin: "0 auto", lineHeight: 1.7, borderLeft: `3px solid ${GOLD}`,
-            paddingLeft: 20, textAlign: "left",
-          }}>
-            "We believe the most powerful thing we can do is give a founder the right door at the right time."
-          </blockquote>
-          <div style={{ ...inter, fontSize: "0.78rem", color: "#888", marginTop: 12, marginLeft: 23, textAlign: "left" }}>— Nursel Atar, Founder &amp; Chair</div>
+      </div>
+    </section>
+  );
+}
+
+function WhatWeDo() {
+  return (
+    <section id="what-we-do" style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <SectionLabel>What is Wyncelerator?</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 24px", maxWidth: 640 }}>
+          A multi-layered ecosystem designed to support founders at every stage.
+        </h2>
+        <p style={{ ...inter, fontSize: "1rem", color: "#555", lineHeight: 1.7, marginBottom: 40, maxWidth: 700 }}>
+          Wyncelerator is not a single program — it is a dedicated platform connecting women and youth entrepreneurs to education, mentorship, capital, and global opportunities.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+          {[
+            { title: "Practical Education", desc: "Mini Certificate Programs designed to build real-world business skills for the Canadian market." },
+            { title: "Accelerator Pathways", desc: "Incubation and structured support for early-stage startups ready to scale their ventures." },
+            { title: "Mentorship & Advisory", desc: "1:1 matching with diaspora leaders and industry experts who understand cross-border challenges." },
+            { title: "Access to Capital", desc: "Direct connections to investors, Demo Days, and grant navigation to fuel business growth." },
+            { title: "Trade Missions", desc: "Cross-border business opportunities connecting founders to international markets and partners." },
+            { title: "Founder Community", desc: "A long-term, growing network of peers and supporters that doesn't end after graduation." },
+          ].map((item) => (
+            <div key={item.title} style={{ padding: "24px", background: CREAM, borderRadius: 12, border: `1px solid ${SAND}` }}>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: NAV_BG, marginBottom: 8 }}>{item.title}</h3>
+              <p style={{ ...inter, fontSize: "0.85rem", color: "#666", lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 40, padding: "24px", background: "rgba(31,78,121,0.03)", borderRadius: 12, border: `1px dashed ${NAV_BG}` }}>
+          <p style={{ ...inter, fontSize: "0.95rem", color: NAV_BG, fontWeight: 600, margin: 0, textAlign: "center" }}>
+            👉 Unlike traditional accelerators, we focus on access, continuity, and global connection.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhatYouGain() {
+  return (
+    <section id="what-you-gain" style={{ background: CREAM, padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <SectionLabel>What You Gain</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 32px" }}>
+          The Wyncelerator Advantage.
+        </h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 24 }}>
+          {[
+            { icon: Users, title: "Expert Mentorship", desc: "Access to mentors and industry experts who provide high-level strategic guidance." },
+            { icon: Rocket, title: "Business Knowledge", desc: "Master the fundamentals: finance, strategy, marketing, and legal frameworks." },
+            { icon: Handshake, title: "Powerful Networking", desc: "Build meaningful relationships with founders, professionals, and global leaders." },
+            { icon: Globe, title: "Market Exposure", desc: "Direct pathways to both Canadian and international market opportunities." },
+            { icon: Target, title: "Funding Ready", desc: "Clear pathways to capital access, grant navigation, and investment readiness." },
+            { icon: Heart, title: "Long-term Support", desc: "Stay connected through an ecosystem that supports you beyond the program cycle." },
+          ].map((item) => (
+            <div key={item.title} style={{ display: "flex", gap: 16 }}>
+              <div style={{ color: GOLD, flexShrink: 0 }}><item.icon size={24} /></div>
+              <div>
+                <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.95rem", color: NAV_BG, marginBottom: 4 }}>{item.title}</h3>
+                <p style={{ ...inter, fontSize: "0.82rem", color: "#666", lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyWyncelerator() {
+  const cards = [
+    { icon: Globe, title: "Cross-Border Advantage", desc: "We connect founders to real international opportunities — not just local ecosystems." },
+    { icon: Users, title: "Diaspora-Powered Network", desc: "We leverage strong diaspora communities to create trust, access, and opportunity." },
+    { icon: Zap, title: "Beyond Education", desc: "We don’t stop at training — we support real business outcomes and market entry." },
+    { icon: Heart, title: "Community, Not Just Cohorts", desc: "You don’t graduate and leave — you stay part of the ecosystem for long-term growth." },
+  ];
+  return (
+    <section style={{ background: "#fff", padding: "80px 2.5rem", borderTop: `1px solid ${SAND}` }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <SectionLabel>Why Wyncelerator?</SectionLabel>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, maxWidth: 560, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px" }}>
+          Closing the gap between potential and opportunity.
+        </h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+          {cards.map((c) => (
+            <div key={c.title} style={{
+              background: CREAM, borderRadius: 12, padding: "28px 28px",
+              border: `1px solid ${SAND}`,
+            }}>
+              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 10, background: `rgba(198,167,92,0.12)`, marginBottom: 14 }}>
+                <c.icon size={22} style={{ color: GOLD }} />
+              </div>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: NAV_BG, margin: "0 0 8px" }}>{c.title}</h3>
+              <p style={{ ...inter, fontSize: "0.83rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{c.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -507,7 +597,10 @@ export default function About() {
       <LaunchifyNav />
       <div style={{ paddingTop: 60 }}>
         <Hero />
+        <WhatWeDo />
         <MissionVision />
+        <WhyWyncelerator />
+        <WhatYouGain />
         <OurStory />
         <Values />
         <CohortPhotoStrip />
