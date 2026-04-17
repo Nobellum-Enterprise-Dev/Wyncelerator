@@ -6,7 +6,6 @@ import Apply from "@/pages/Apply";
 import Community from "@/pages/Community";
 import Resources from "@/pages/Resources";
 import Contact from "@/pages/Contact";
-import { Agentation } from "agentation";
 
 function NotFound() {
   return (
@@ -41,7 +40,6 @@ function App() {
   return (
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <Router />
-      {import.meta.env.DEV && <Agentation />}
     </WouterRouter>
   );
 }

@@ -90,19 +90,19 @@ function Hero() {
     <div>
       <LaunchifyNav />
       {/* Hero image block */}
-      <div style={{ position: "relative", height: isMobile ? 460 : 600, overflow: "hidden" }}>
+      <div style={{ position: "relative", height: isMobile ? 420 : 560, overflow: "hidden" }}>
         <img
           src="/home-hero.png"
           alt="WyNcelerator founders"
           style={{
             position: "absolute", inset: 0, width: "100%", height: "100%",
             objectFit: "cover", objectPosition: "center 30%",
-            filter: "saturate(0.08) contrast(1.1) brightness(0.6)",
+            filter: "saturate(0.08) contrast(1.1) brightness(0.7)",
           }}
         />
         {/* Gradient to tie into dark editorial below */}
         <div style={{
-          position: "absolute", bottom: 0, left: 0, right: 0, height: 260,
+          position: "absolute", bottom: 0, left: 0, right: 0, height: 220,
           background: "linear-gradient(to bottom, transparent, #060f1c)",
           pointerEvents: "none",
         }} />
@@ -115,9 +115,9 @@ function Hero() {
         <div style={{
           position: "absolute",
           left: isMobile ? 16 : 48,
-          bottom: isMobile ? 100 : 160,
+          bottom: isMobile ? 80 : 140,
           zIndex: 3,
-          maxWidth: isMobile ? "calc(100% - 32px)" : 700,
+          maxWidth: isMobile ? "calc(100% - 32px)" : 560,
         }}>
           <div style={{ marginBottom: 14 }}>
             <span style={{
@@ -137,38 +137,26 @@ function Hero() {
           </div>
           <h1 style={{
             ...inter,
-            fontSize: isMobile ? "1.8rem" : "clamp(2.4rem, 5vw, 3.4rem)",
+            fontSize: isMobile ? "2rem" : "clamp(2.4rem, 5vw, 3.8rem)",
             fontWeight: 800, lineHeight: 1.1,
             color: "#fff", margin: 0,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
           }}>
-            From Canada to Global Markets —<br />
-            Built by <span style={{ color: GOLD, fontStyle: "italic" }}>Women</span>, for <span style={{ color: GOLD, fontStyle: "italic" }}>Women</span>.
+            The accelerator<br />
+            that helps women<br />
+            founders{" "}
+            <span style={{ color: GOLD, fontStyle: "italic" }}>build global</span>
+            <br />ventures.
           </h1>
-          <p style={{
-            ...inter,
-            fontSize: isMobile ? "0.9rem" : "1.05rem",
-            color: "rgba(255,255,255,0.8)",
-            marginTop: 20,
-            lineHeight: 1.6,
-            maxWidth: 600
-          }}>
-            Wyncelerator is a cross-border accelerator connecting women and youth entrepreneurs to education, mentorship, capital, and global opportunities.
-          </p>
-          <p style={{ ...inter, fontSize: "0.85rem", color: "rgba(255,255,255,0.6)", marginTop: 16, maxWidth: 540 }}>
-            Powered by diaspora networks and in collaboration with Canada Türkiye Business Council, we create real access to global business ecosystems — not just education.
-          </p>
         </div>
       </div>
 
-      {/* Card Tray (Restored) */}
+      {/* Card Tray */}
       <div style={{
         background: CREAM,
         margin: isMobile ? "0 12px" : "0 32px",
         borderRadius: "16px 16px 0 0",
-        position: "relative", zIndex: 4, marginTop: -48,
-        border: "1px solid #D9CFC1",
-        borderBottom: "none"
+        position: "relative", zIndex: 4, marginTop: -24,
       }}>
         <div style={{
           display: "grid",
@@ -201,13 +189,13 @@ function Hero() {
             <div
               key={card.title}
               style={{
-                padding: isMobile ? "24px 20px" : "32px 32px",
+                padding: isMobile ? "20px 20px 18px" : "28px 28px 24px",
                 borderRight: !isMobile && i < 2 ? "1px solid rgba(0,0,0,0.08)" : undefined,
                 borderBottom: isMobile && i < 2 ? "1px solid rgba(0,0,0,0.08)" : undefined,
               }}
             >
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.1rem", color: "#0d1a0d", margin: "0 0 10px" }}>{card.title}</h3>
-              <p style={{ ...inter, fontSize: "0.85rem", color: "#555", lineHeight: 1.6, margin: "0 0 20px" }}>{card.desc}</p>
+              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.05rem", color: "#0d1a0d", margin: "0 0 10px" }}>{card.title}</h3>
+              <p style={{ ...inter, fontSize: "0.82rem", color: "#555", lineHeight: 1.6, margin: "0 0 18px" }}>{card.desc}</p>
               {card.primary
                 ? <DarkBtn href={card.href}>{card.cta} <ArrowUpRight size={13} /></DarkBtn>
                 : <TextLink href={card.href}>{card.cta} <ArrowUpRight size={13} /></TextLink>
@@ -216,119 +204,7 @@ function Hero() {
           ))}
         </div>
       </div>
-
-      {/* Social Proof Bar */}
-      <div style={{ background: "#fff", padding: "20px 2.5rem", borderBottom: "1px solid #D9CFC1" }}>
-         <p style={{ ...inter, fontSize: "0.85rem", color: "#888", textAlign: "center", margin: 0 }}>
-           Join our pilot cohort of <span style={{ color: GOLD, fontWeight: 700 }}>41 selected participants</span> building global ventures.
-         </p>
-      </div>
     </div>
-  );
-}
-
-function WhatIsWyncelerator() {
-  const isMobile = useIsMobile();
-  return (
-    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel>What is Wyncelerator?</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, maxWidth: 640, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 20px" }}>
-          A multi-layered ecosystem designed to support founders at every stage.
-        </h2>
-        <p style={{ ...inter, fontSize: "1rem", color: "#555", lineHeight: 1.7, marginBottom: 40, maxWidth: 700 }}>
-          Wyncelerator is not a single program — it is a platform connecting women and youth entrepreneurs to education, mentorship, capital, and global opportunities.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
-          {[
-            { title: "Practical Education", desc: "Mini Certificate Programs helping founders build real-world business skills for the Canadian market." },
-            { title: "Accelerator Pathways", desc: "Structured support for early-stage startups ready to scale their ventures and operations." },
-            { title: "Mentorship & Advisory", desc: "1:1 matching with diaspora leaders and industry experts who understand cross-border challenges." },
-          ].map((item) => (
-            <div key={item.title} style={{ padding: "24px", background: "#fff", borderRadius: 12, border: "1px solid #D9CFC1" }}>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: NAV_BG, marginBottom: 8 }}>{item.title}</h3>
-              <p style={{ ...inter, fontSize: "0.85rem", color: "#666", lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 24, textAlign: "right" }}>
-          <TextLink href="/about#what-we-do">Learn more about our approach <ArrowUpRight size={14} /></TextLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhyWyncelerator() {
-  const isMobile = useIsMobile();
-  const cards: { icon: ElementType; title: string; desc: string }[] = [
-    { icon: Globe, title: "Cross-Border Advantage", desc: "We connect founders to real international opportunities — not just local ecosystems." },
-    { icon: Users, title: "Diaspora-Powered Network", desc: "We leverage strong diaspora communities to create trust, access, and opportunity." },
-    { icon: Zap, title: "Beyond Education", desc: "We don’t stop at training — we support real business outcomes and market entry." },
-    { icon: Heart, title: "Community, Not Just Cohorts", desc: "You don’t graduate and leave — you stay part of the ecosystem for long-term growth." },
-  ];
-  return (
-    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel>Why Wyncelerator?</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, maxWidth: 560, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px" }}>
-          Closing the gap between potential and opportunity.
-        </h2>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: 16 }}>
-          {cards.map((c) => (
-            <div key={c.title} style={{
-              background: "#fff", borderRadius: 12, padding: "28px 28px",
-              border: "1px solid #D9CFC1",
-            }}>
-              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 10, background: `rgba(198,167,92,0.12)`, marginBottom: 14 }}>
-                <c.icon size={22} style={{ color: GOLD }} />
-              </div>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: NAV_BG, margin: "0 0 8px" }}>{c.title}</h3>
-              <p style={{ ...inter, fontSize: "0.83rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{c.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ProgramPathways() {
-  const isMobile = useIsMobile();
-  const programs = [
-    { title: "Mini Business Certificate", badge: "Education", desc: "9–12 weeks hybrid program for business fundamentals and Canadian market entry." },
-    { title: "Accelerator Program", badge: "Core", desc: "3–6 months for investor readiness, strategic advisory, and scaling support." },
-    { title: "Trade Missions", badge: "Global", desc: "Connecting founders to international markets including Canada–Türkiye collaboration." },
-  ];
-  return (
-    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel>Our Ecosystem</SectionLabel>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
-          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, maxWidth: 420 }}>
-            Choose the pathway that fits your stage.
-          </h2>
-          <LimeBtn href="/programs">See all programs <ArrowUpRight size={14} /></LimeBtn>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
-          {programs.map((p) => (
-            <div key={p.title} style={{
-              background: "#fff", borderRadius: 12, padding: "24px 24px",
-              border: "1px solid rgba(0,0,0,0.07)",
-            }}>
-              <span style={{
-                ...inter, fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em",
-                textTransform: "uppercase", color: NAV_BG,
-                background: `${GOLD}55`, borderRadius: 4, padding: "3px 8px",
-                display: "inline-block", marginBottom: 12
-              }}>{p.badge}</span>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.97rem", color: "#0d1a0d", margin: "0 0 8px" }}>{p.title}</h3>
-              <p style={{ ...inter, fontSize: "0.82rem", color: "#555", lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -802,6 +678,11 @@ export default function Home() {
     <div style={{ background: CREAM, overflowX: "hidden" }}>
       <Hero />
       <Stats />
+      <ValueProposition />
+      <Programs />
+      <WhoWeServe />
+      <Leadership />
+      <Partners />
       <HowItWorks />
       <Testimonials />
       <FAQ />
