@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import type { ElementType } from "react";
-import { ArrowUpRight, Plus, Minus, Linkedin, Twitter, Instagram, Globe, Globe2, Users, Zap, Heart, Rocket, Lightbulb, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Plus, Minus, Linkedin, Twitter, Instagram, Globe2, Rocket, Lightbulb, TrendingUp } from "lucide-react";
 import { LaunchifyNav } from "@/components/LaunchifyNav";
 import { useIsMobile } from "@/hooks/use-mobile";
 import nurselPhoto from "@assets/Nursel_Atar_Headshot_1775165927155.jpeg";
@@ -240,47 +240,6 @@ function Stats() {
             <div style={{ ...inter, fontSize: "0.75rem", color: "#888", marginTop: 6 }}>{s.label}</div>
           </div>
         ))}
-      </div>
-    </section>
-  );
-}
-
-/* ── Value Proposition ──────────────────────────────────────────── */
-
-function ValueProposition() {
-  const isMobile = useIsMobile();
-  const cards: { icon: ElementType; title: string; desc: string }[] = [
-    { icon: Globe, title: "Cross-Border by Design", desc: "Think and build internationally from day one. We connect founders to the Canadian market while fostering global collaboration." },
-    { icon: Users, title: "Diaspora-Powered Network", desc: "Leverage connections across communities, industries, and geographies. Real relationships unlock real opportunities." },
-    { icon: Zap, title: "Real Access, Not Just Education", desc: "Beyond learning, gain direct access to ecosystems, partners, and opportunities that drive measurable business growth." },
-    { icon: Heart, title: "Integrated Support Model", desc: "Community + capital + mentorship working together. Holistic founder support that understands both ambition and humanity." },
-  ];
-  return (
-    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel>What Makes Us Different</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, maxWidth: 560, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px" }}>
-          Closing the gap between potential and opportunity.
-        </h2>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: 16 }}>
-          {cards.map((c) => (
-            <div key={c.title} style={{
-              background: "#fff", borderRadius: 12, padding: "28px 28px",
-              border: "1px solid #D9CFC1",
-            }}>
-              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 10, background: `rgba(198,167,92,0.12)`, marginBottom: 14 }}>
-                <c.icon size={22} style={{ color: GOLD }} />
-              </div>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1rem", color: NAV_BG, margin: "0 0 8px" }}>{c.title}</h3>
-              <p style={{ ...inter, fontSize: "0.83rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{c.desc}</p>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 32 }}>
-          <DarkBtn href="/about">
-            <span style={{ color: GOLD }}>Learn Our Story</span> <ArrowUpRight size={14} style={{ color: GOLD }} />
-          </DarkBtn>
-        </div>
       </div>
     </section>
   );
@@ -678,7 +637,6 @@ export default function Home() {
     <div style={{ background: CREAM, overflowX: "hidden" }}>
       <Hero />
       <Stats />
-      <ValueProposition />
       <Programs />
       <WhoWeServe />
       <Leadership />
