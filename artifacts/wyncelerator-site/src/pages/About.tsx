@@ -217,7 +217,7 @@ function OurStory() {
 
 function Values() {
   const values = [
-    { icon: Users, title: "Community First", desc: "Every program, every resource, every partnership exists to strengthen our founder community. Connection is the foundation of everything we build." },
+    { icon: Users, title: "Community First", desc: "Every program, partnership, and initiative is designed to strengthen our founder ecosystem. Community is at the center of everything we build." },
     { icon: Globe, title: "Cross-Border by Design", desc: "We don't just think locally. We build bridges between markets, cultures, and communities from day one." },
     { icon: Heart, title: "Inclusive by Default", desc: "WyNcelerator was built for those the mainstream ecosystem overlooks. Women, youth, newcomers — your background is a feature, not a barrier." },
     { icon: Zap, title: "Real Access, Not Just Advice", desc: "We open doors. Introductions to investors. Introductions to partners. Real opportunities, not just workshops and certificates." },
