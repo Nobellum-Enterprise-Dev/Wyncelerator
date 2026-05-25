@@ -400,47 +400,6 @@ function HowItWorks() {
   );
 }
 
-/* ── Testimonials ───────────────────────────────────────────────── */
-
-function Testimonials() {
-  const isMobile = useIsMobile();
-  const testimonials = [
-    { quote: "WyNcelerator gave me more than education — it gave me a network. The mentorship from diaspora leaders who understand cross-border challenges was invaluable.", name: "Aisha Khan", role: "Founder, TechStart Solutions" },
-    { quote: "As a young female founder from Türkiye, I was unsure about entering the Canadian market. WyNcelerator's trade mission connected me with the right partners and investors.", name: "Zeynep Ürün", role: "CEO, GlobalTech Ventures" },
-    { quote: "The integrated support model — community, capital, mentorship — is what sets WyNcelerator apart. They believed in our vision when we doubted ourselves.", name: "Marcus Johnson", role: "Co-Founder, Innovation Labs" },
-  ];
-  return (
-    <section style={{ background: "#fff", padding: isMobile ? "48px 16px" : "80px 48px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel>Community Voices</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", maxWidth: 420 }}>
-          Don't take our word for it.
-        </h2>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 16 }}>
-          {testimonials.map((t) => (
-            <div key={t.name} style={{
-              background: CREAM, borderRadius: 12, padding: "24px 22px",
-              border: "1px solid #D9CFC1",
-              display: "flex", flexDirection: "column", gap: 16,
-            }}>
-              <p style={{ ...inter, fontSize: "0.88rem", color: "#444", lineHeight: 1.7, fontStyle: "italic", margin: 0, flex: 1 }}>
-                "{t.quote}"
-              </p>
-              <div style={{ borderTop: "1px solid rgba(0,0,0,0.07)", paddingTop: 14 }}>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "0.84rem", color: NAV_BG }}>{t.name}</div>
-                <div style={{ ...inter, fontSize: "0.75rem", color: "#888", marginTop: 3 }}>{t.role}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 32, textAlign: "center" }}>
-          <p style={{ ...inter, fontSize: "0.82rem", color: "#888", marginBottom: 14 }}>Join 200+ founders building global ventures with WyNcelerator.</p>
-          <LimeBtn href="/community">Explore Our Community <ArrowUpRight size={14} /></LimeBtn>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ── FAQ ────────────────────────────────────────────────────────── */
 
@@ -574,7 +533,7 @@ export default function Home() {
       <Leadership />
       <Partners />
       <HowItWorks />
-      <Testimonials />
+
       <FAQ />
       <CTAFooter />
     </div>
