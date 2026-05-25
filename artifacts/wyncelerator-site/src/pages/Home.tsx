@@ -119,22 +119,7 @@ function Hero() {
           zIndex: 3,
           maxWidth: isMobile ? "calc(100% - 32px)" : 560,
         }}>
-          <div style={{ marginBottom: 14 }}>
-            <span style={{
-              ...inter,
-              display: "inline-flex", alignItems: "center", gap: 8,
-              background: "rgba(10,30,50,0.75)", backdropFilter: "blur(10px)",
-              border: `1px solid rgba(198,167,92,0.25)`,
-              borderRadius: 999, padding: "7px 14px",
-              fontSize: "0.73rem", color: "#fff",
-            }}>
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: EMERALD, display: "inline-block", boxShadow: `0 0 0 3px rgba(46,139,87,0.35)`, flexShrink: 0 }} />
-              <span style={{ fontWeight: 700 }}>Cohort 2026</span>
-              <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
-              <span style={{ color: "rgba(255,255,255,0.7)", fontWeight: 400 }}>Applications now open</span>
-              <ArrowUpRight size={12} style={{ color: "rgba(255,255,255,0.5)", flexShrink: 0 }} />
-            </span>
-          </div>
+
           <h1 style={{
             ...inter,
             fontSize: isMobile ? "1.75rem" : "clamp(2rem, 4vw, 3.2rem)",
