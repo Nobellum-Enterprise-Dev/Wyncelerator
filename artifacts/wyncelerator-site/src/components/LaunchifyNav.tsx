@@ -9,10 +9,11 @@ const GOLD = "#C6A75C";
 const inter = { fontFamily: "'Inter', sans-serif" };
 
 const LINKS = [
-  { label: "About", href: "/about" },
-  { label: "Programs", href: "/programs", hasDropdown: true },
-  { label: "Community", href: "/community", hasDropdown: true },
-  { label: "Resources", href: "/resources", hasDropdown: true },
+  { label: "About Us", href: "/about" },
+  { label: "Programs", href: "/programs" },
+  { label: "Events", href: "/resources" },
+  { label: "Join the Community", href: "/community" },
+  { label: "Partner With Us", href: "/contact" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -46,7 +47,7 @@ export function LaunchifyNav() {
         </Link>
 
         {!isMobile && (
-          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "2rem" }}>
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "1.4rem" }}>
             {LINKS.map(({ label, href, hasDropdown }) => {
               const isActive = href === "/" ? location === "/" : location.startsWith(href);
               return (
@@ -56,7 +57,7 @@ export function LaunchifyNav() {
                       ...inter,
                       background: "none", border: "none", cursor: "pointer",
                       color: isActive ? NAV_BG : "rgba(31,78,121,0.65)",
-                      fontSize: "0.875rem", fontWeight: isActive ? 600 : 450,
+                      fontSize: "0.8rem", fontWeight: isActive ? 600 : 450,
                       display: "flex", alignItems: "center", gap: "3px",
                       padding: "4px 0",
                       borderBottom: isActive ? `2px solid ${GOLD}` : "2px solid transparent",
