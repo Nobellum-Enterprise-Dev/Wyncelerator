@@ -106,9 +106,7 @@ function Hero() {
           border: "1px solid rgba(198,167,92,0.2)",
         }}>
           <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
-          <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>200+ Founders</span>
-          <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
-          <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>3 countries & growing</span>
+          <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Cross-Border Ecosystem</span>
           <ArrowUpRight size={13} style={{ color: "rgba(255,255,255,0.5)" }} />
         </div>
         <h1 style={{
