@@ -119,7 +119,7 @@ function Hero() {
           <span style={{ color: GOLD }}>for builders.</span>
         </h1>
         <p style={{ ...inter, fontWeight: 400, fontSize: "0.92rem", color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 480, lineHeight: 1.65 }}>
-          Founders who've been there. Mentors who've done it. A community that holds you accountable and celebrates your wins.
+          Founders, mentors, advisors, and collaborators connected through a shared belief that ambitious people grow faster in community.
         </p>
       </div>
     </div>
