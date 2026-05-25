@@ -1,6 +1,6 @@
 import type { ElementType } from "react";
 import {
-  Globe, Globe2, Wifi, ArrowUpRight, Target, Eye, Heart, Users, Zap, Shield,
+  Globe, Globe2, ArrowUpRight, Target, Eye, Heart, Users, Zap, Shield,
   Award, TrendingUp, Linkedin, ArrowRight,
 } from "lucide-react";
 import { Link } from "wouter";
@@ -328,7 +328,6 @@ function GlobalPresence() {
     { flag: "🇨🇦", country: "Canada", role: "Headquarters", desc: "Toronto-based operations, DMZ partnership, and the heart of our founder community. Canada is the anchor." },
     { flag: "🇹🇷", country: "Türkiye", role: "Strategic Partner", desc: "Annual trade missions, government relations through the Turkish Consulate, and a pipeline of ambitious founders entering Canada." },
     { flag: Globe2, country: "Global Diaspora", role: "Distributed Network", desc: "Founders and mentors connected across time zones. The diaspora is our greatest asset — bringing cultural intelligence and global reach." },
-    { flag: Wifi, country: "Virtual First", role: "Borderless Programs", desc: "Hybrid and fully virtual programming means any founder, anywhere, can access WyNcelerator's ecosystem and community." },
   ];
   return (
     <section style={{ background: CREAM, padding: "72px 2.5rem" }}>
