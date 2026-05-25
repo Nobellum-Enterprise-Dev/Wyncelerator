@@ -167,42 +167,6 @@ function Hero() {
   );
 }
 
-/* ── Stats ──────────────────────────────────────────────────────── */
-
-function Stats() {
-  const isMobile = useIsMobile();
-  const items = [
-    { value: "200+", label: "Founders Supported" },
-    { value: "6", label: "Program Pathways" },
-    { value: "3+", label: "Countries Connected" },
-    { value: "0%", label: "Equity Taken" },
-  ];
-  return (
-    <section style={{ background: CREAM, padding: isMobile ? "20px 16px 32px" : "40px 48px 56px" }}>
-      <div style={{
-        maxWidth: 900, margin: "0 auto",
-        background: "#fff", borderRadius: 14,
-        border: "1px solid #D9CFC1",
-        display: "grid",
-        gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)",
-        overflow: "hidden",
-      }}>
-        {items.map((s, i) => (
-          <div key={s.label} style={{
-            padding: isMobile ? "20px 16px" : "32px 24px", textAlign: "center",
-            borderRight: isMobile
-              ? (i % 2 === 0 ? "1px solid #D9CFC1" : undefined)
-              : (i < 3 ? "1px solid #D9CFC1" : undefined),
-            borderBottom: isMobile && i < 2 ? "1px solid #D9CFC1" : undefined,
-          }}>
-            <div style={{ ...inter, fontWeight: 800, fontSize: isMobile ? "1.8rem" : "2.2rem", color: GOLD, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.value}</div>
-            <div style={{ ...inter, fontSize: "0.75rem", color: "#888", marginTop: 6 }}>{s.label}</div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ── Programs ───────────────────────────────────────────────────── */
 
@@ -595,7 +559,7 @@ export default function Home() {
   return (
     <div style={{ background: CREAM, overflowX: "hidden" }}>
       <Hero />
-      <Stats />
+
       <Programs />
       <WhoWeServe />
       <Leadership />
