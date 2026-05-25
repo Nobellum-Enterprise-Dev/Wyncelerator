@@ -103,17 +103,6 @@ function Hero() {
         </svg>
       )}
       <div style={{ position: "relative", zIndex: 10, paddingTop: isMobile ? 90 : 120, paddingLeft: isMobile ? "1rem" : "2.5rem", paddingRight: isMobile ? "1rem" : "2.5rem", maxWidth: 680 }}>
-        <div style={{
-          display: "inline-flex", alignItems: "center", gap: 8,
-          background: "rgba(10,30,50,0.75)", backdropFilter: "blur(10px)", borderRadius: 999, padding: "6px 14px 6px 10px", marginBottom: 18,
-          border: "1px solid rgba(198,167,92,0.2)",
-        }}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#2E8B57", flexShrink: 0, boxShadow: "0 0 0 3px rgba(46,139,87,0.25)" }} />
-          <span style={{ ...inter, fontWeight: 600, fontSize: "0.78rem", color: "#fff" }}>Founder Library</span>
-          <span style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem" }}>·</span>
-          <span style={{ ...inter, fontWeight: 450, fontSize: "0.78rem", color: "rgba(255,255,255,0.75)" }}>Free for all founders</span>
-          <ArrowUpRight size={13} style={{ color: "rgba(255,255,255,0.5)" }} />
-        </div>
         <h1 style={{
           ...inter, fontWeight: 800,
           fontSize: isMobile ? "1.9rem" : "clamp(2.2rem, 4.5vw, 3.3rem)",
