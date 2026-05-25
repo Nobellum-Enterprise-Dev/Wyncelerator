@@ -84,7 +84,7 @@ export function LaunchifyNav() {
                 letterSpacing: "-0.01em",
               }}
             >
-              Application <ArrowUpRight size={14} strokeWidth={2.5} />
+              Apply Now <ArrowUpRight size={14} strokeWidth={2.5} />
             </button>
           </Link>
         )}
