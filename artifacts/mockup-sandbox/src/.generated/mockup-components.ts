@@ -8,10 +8,10 @@ export const modules: ModuleMap = {
   "./components/mockups/synapse-hero/HeroSection.tsx": () => import("../components/mockups/synapse-hero/HeroSection.tsx"),
   "./components/mockups/velorah-hero/VelorahCinematicHero.tsx": () => import("../components/mockups/velorah-hero/VelorahCinematicHero.tsx"),
   "./components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx": () => import("../components/mockups/velorah-hero-copy-yT4I4LRC/VelorahHeroCopyYT4I4LRC.tsx"),
-  "./components/mockups/wyncelerator/WyNcelerator.tsx": () => import("../components/mockups/wyncelerator/WyNcelerator.tsx"),
-  "./components/mockups/wyncelerator/WyNceleratorAbout.tsx": () => import("../components/mockups/wyncelerator/WyNceleratorAbout.tsx"),
   "./components/mockups/wyn-color-schemes/BlueAuthority.tsx": () => import("../components/mockups/wyn-color-schemes/BlueAuthority.tsx"),
   "./components/mockups/wyn-color-schemes/GoldLedWarmth.tsx": () => import("../components/mockups/wyn-color-schemes/GoldLedWarmth.tsx"),
   "./components/mockups/wyn-color-schemes/IvoryEditorial.tsx": () => import("../components/mockups/wyn-color-schemes/IvoryEditorial.tsx"),
+  "./components/mockups/wyncelerator/WyNcelerator.tsx": () => import("../components/mockups/wyncelerator/WyNcelerator.tsx"),
+  "./components/mockups/wyncelerator/WyNceleratorAbout.tsx": () => import("../components/mockups/wyncelerator/WyNceleratorAbout.tsx"),
   "./components/mockups/wyncelerator-launchify-hero/WyNceleratorLaunchifyHero.tsx": () => import("../components/mockups/wyncelerator-launchify-hero/WyNceleratorLaunchifyHero.tsx")
 };
