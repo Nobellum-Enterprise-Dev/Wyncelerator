@@ -148,6 +148,28 @@ function Hero() {
             <span style={{ color: GOLD, fontStyle: "italic" }}>build global</span>
             <br />ventures.
           </h1>
+          <p style={{
+            ...inter,
+            fontSize: isMobile ? "0.85rem" : "0.97rem",
+            color: "rgba(255,255,255,0.75)",
+            lineHeight: 1.6,
+            margin: "14px 0 0",
+            maxWidth: 520,
+            fontWeight: 400,
+          }}>
+            A cross-border innovation and entrepreneurship ecosystem for women, youth, startups, and globally minded founders.
+          </p>
+          <p style={{
+            ...inter,
+            fontSize: isMobile ? "0.78rem" : "0.85rem",
+            color: "rgba(255,255,255,0.5)",
+            lineHeight: 1.65,
+            margin: "10px 0 0",
+            maxWidth: 500,
+            fontWeight: 400,
+          }}>
+            Supporting founders through education, mentorship, capital readiness, community, and international market access — starting with the Canada–Türkiye business bridge.
+          </p>
         </div>
       </div>
 
