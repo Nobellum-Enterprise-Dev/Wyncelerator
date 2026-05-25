@@ -513,7 +513,7 @@ function CTAFooter() {
           Your next chapter<br />starts here.
         </h2>
         <p style={{ ...inter, fontSize: "0.9rem", color: "rgba(255,255,255,0.55)", maxWidth: 460, margin: "0 auto 32px", lineHeight: 1.7, position: "relative", zIndex: 1 }}>
-          Join a community of ambitious women and youth founders building global ventures. Get mentorship, access capital, and scale internationally.
+          Join a global community of founders, innovators, and entrepreneurs building across borders. Get mentorship, access capital, and scale internationally.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", position: "relative", zIndex: 1 }}>
           <LimeBtn href="/apply">Apply Now <ArrowUpRight size={14} /></LimeBtn>
