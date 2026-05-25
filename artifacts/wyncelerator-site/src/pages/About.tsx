@@ -417,7 +417,7 @@ function Leadership() {
           <TrendingUp size={26} style={{ color: GOLD, marginBottom: 12 }} />
           <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.2rem", color: NAV_BG, margin: "0 0 10px" }}>Advisory &amp; Extended Team</h3>
           <p style={{ ...inter, fontSize: "0.85rem", color: "#555", lineHeight: 1.7, margin: "0 auto 20px", maxWidth: 560 }}>
-            WyNcelerator is supported by an extended network of advisors, mentors, and ecosystem partners from law, technology, finance, and education. Together we bring 100+ years of combined experience to the founders we serve.
+            WyNcelerator is supported by an extended network of mentors, advisors, academics, and ecosystem partners across law, innovation, education, finance, and technology.
           </p>
           <Link href="/contact">
             <button style={{
