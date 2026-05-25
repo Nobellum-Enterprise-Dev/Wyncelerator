@@ -94,7 +94,7 @@ function MissionVision() {
               icon: Target,
               label: "Our Mission",
               title: "Empower. Connect. Launch.",
-              desc: "WyNcelerator empowers women and youth entrepreneurs — including newcomers and diaspora — to build sustainable, internationally competitive ventures through education, mentorship, capital access, and cross-border network development. We are Canada's cross-border accelerator for the ambitious.",
+              desc: "WyNcelerator supports women, youth entrepreneurs, startups, newcomers, and diaspora founders through education, mentorship, capital readiness, and cross-border ecosystem building.\n\nWe help ambitious founders build sustainable ventures with global potential.",
             },
             {
               icon: Eye,
@@ -115,7 +115,9 @@ function MissionVision() {
               </div>
               <div style={{ ...inter, fontSize: "0.7rem", fontWeight: 700, color: "#888", letterSpacing: "0.12em", textTransform: "uppercase" as const, marginBottom: 10 }}>{item.label}</div>
               <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.15rem", color: NAV_BG, margin: "0 0 12px", lineHeight: 1.25 }}>{item.title}</h3>
-              <p style={{ ...inter, fontSize: "0.85rem", color: "#555", lineHeight: 1.7, margin: 0 }}>{item.desc}</p>
+              {item.desc.split("\n\n").map((chunk, i) => (
+                <p key={i} style={{ ...inter, fontSize: "0.85rem", color: "#555", lineHeight: 1.7, margin: i > 0 ? "10px 0 0" : 0 }}>{chunk}</p>
+              ))}
             </div>
           ))}
         </div>
