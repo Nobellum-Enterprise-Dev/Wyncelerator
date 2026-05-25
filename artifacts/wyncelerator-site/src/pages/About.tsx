@@ -442,10 +442,13 @@ function PartnersSection() {
       <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
         <SectionLabel>Our Ecosystem</SectionLabel>
         <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 14px" }}>
-          Backed by the best.
+          Built through community, collaboration, and global networks.
         </h2>
-        <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 auto 36px", maxWidth: 480 }}>
-          Our partners are leaders in innovation, education, law, and ecosystem development across Canada and globally.
+        <p style={{ ...inter, fontSize: "0.88rem", color: "#555", lineHeight: 1.7, margin: "0 auto 12px", maxWidth: 620 }}>
+          WyNcelerator's ecosystem includes founders, mentors, advisors, speakers, and participants connected to leading organizations across innovation, education, law, business, and technology.
+        </p>
+        <p style={{ ...inter, fontSize: "0.85rem", color: "#888", lineHeight: 1.65, margin: "0 auto 36px", maxWidth: 620 }}>
+          Past participants and ecosystem connections include individuals from organizations such as:
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 10 }}>
           {partners.map((p) => (
