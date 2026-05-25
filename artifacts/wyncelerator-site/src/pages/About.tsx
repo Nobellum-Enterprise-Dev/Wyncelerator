@@ -222,7 +222,7 @@ function Values() {
     { icon: Heart, title: "Inclusive by Default", desc: "WyNcelerator was built for those the mainstream ecosystem overlooks. Women, youth, newcomers — your background is a feature, not a barrier." },
     { icon: Zap, title: "Real Access, Not Just Advice", desc: "We open doors. Introductions to investors. Introductions to partners. Real opportunities, not just workshops and certificates." },
     { icon: Shield, title: "Equity-Free Support", desc: "We believe founders should build what's theirs. Our support model is designed to help you grow without giving up ownership." },
-    { icon: Award, title: "Accountability & Excellence", desc: "We hold ourselves to the same standard we set for founders. We deliver on commitments. We celebrate milestones. We learn and iterate." },
+    { icon: Award, title: "Accountability & Excellence", desc: "We hold ourselves to the same standards we encourage in founders — integrity, consistency, ambition, and continuous growth." },
   ];
   return (
     <section style={{ background: CREAM, padding: "72px 2.5rem" }}>
