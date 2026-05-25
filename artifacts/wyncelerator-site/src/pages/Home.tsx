@@ -306,47 +306,18 @@ function Leadership() {
 
 function Partners() {
   const isMobile = useIsMobile();
-  const partners = [
-    { name: "CTBC Women's Network", abbr: "CTBC WoN", desc: "Canada–Türkiye business collaboration and women's economic participation." },
-    { name: "Legisterra", abbr: "LEG", desc: "International business consulting connecting Turkish companies with the Canadian market." },
-    { name: "Nobellum", abbr: "NOB", desc: "Strategic partnerships and ecosystem development for innovative ventures." },
-    { name: "Vector Institute", abbr: "VEC", desc: "Canada's AI hub. Building workforce capacity in artificial intelligence." },
-    { name: "DMZ", abbr: "DMZ", desc: "Canada's largest startup incubator and innovation hub in downtown Toronto." },
-    { name: "Turkish Consulate", abbr: "TC", desc: "Supporting diplomatic ties and business relations between Canada and Türkiye." },
-  ];
   return (
-    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
+    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px", borderTop: `1px solid ${SAND}` }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <SectionLabel>Global Network</SectionLabel>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
-          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, maxWidth: 400 }}>
-            Partners & collaborators.
-          </h2>
-          {!isMobile && <p style={{ ...inter, fontSize: "0.82rem", color: "#888", margin: 0, maxWidth: 280 }}>Working with leading organizations across Canada and globally.</p>}
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 12 }}>
-          {partners.map(({ name, abbr, desc }) => (
-            <div key={name} style={{
-              background: "#fff", borderRadius: 12, padding: "20px 20px",
-              border: "1px solid #D9CFC1",
-              display: "flex", gap: 14, alignItems: "flex-start",
-            }}>
-              <div style={{
-                width: 44, height: 44, borderRadius: 8, flexShrink: 0,
-                background: `rgba(198,167,92,0.1)`, display: "flex", alignItems: "center", justifyContent: "center",
-              }}>
-                <span style={{ ...inter, fontWeight: 700, fontSize: "0.65rem", color: GOLD, textAlign: "center", lineHeight: 1.2 }}>{abbr}</span>
-              </div>
-              <div>
-                <div style={{ ...inter, fontWeight: 700, fontSize: "0.88rem", color: NAV_BG, marginBottom: 5 }}>{name}</div>
-                <p style={{ ...inter, fontSize: "0.78rem", color: "#555", lineHeight: 1.6, margin: 0 }}>{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 32, textAlign: "center" }}>
-          <p style={{ ...inter, fontSize: "0.82rem", color: "#888", marginBottom: 14 }}>Interested in partnering with WyNcelerator?</p>
-          <LimeBtn href="/contact">Get in Touch <ArrowUpRight size={14} /></LimeBtn>
+        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 16px", maxWidth: 480 }}>
+          Partners & Collaborators
+        </h2>
+        <p style={{ ...inter, fontSize: "0.95rem", color: "#666", lineHeight: 1.7, margin: "0 0 36px", maxWidth: 560 }}>
+          Trusted by and connected with organizations across Canada and internationally.
+        </p>
+        <div style={{ marginTop: 8 }}>
+          <LimeBtn href="/contact">Partner With Us <ArrowUpRight size={14} /></LimeBtn>
         </div>
       </div>
     </section>
