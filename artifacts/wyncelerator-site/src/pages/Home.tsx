@@ -151,58 +151,17 @@ function Hero() {
         </div>
       </div>
 
-      {/* Card Tray */}
+      {/* CTA Buttons */}
       <div style={{
         background: CREAM,
         margin: isMobile ? "0 12px" : "0 32px",
         borderRadius: "16px 16px 0 0",
         position: "relative", zIndex: 4, marginTop: -24,
+        padding: isMobile ? "24px 20px" : "32px 36px",
+        display: "flex", gap: 12, flexWrap: "wrap",
       }}>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
-          gap: 0, padding: "0",
-        }}>
-          {[
-            {
-              title: "Programs",
-              desc: "6 pathways: Mini Certificate, Accelerator, Mentorship, Capital, Trade Mission & Community.",
-              cta: "To the programs",
-              href: "/programs",
-              primary: true,
-            },
-            {
-              title: "Community",
-              desc: "Discover our founders, global mentors, partner investors, and cross-border collaborators.",
-              cta: "Discover community",
-              href: "/community",
-              primary: false,
-            },
-            {
-              title: "Resources",
-              desc: "Access workshops, press kit, founder stories, blog posts, and upcoming events.",
-              cta: "Explore resources",
-              href: "/resources",
-              primary: false,
-            },
-          ].map((card, i) => (
-            <div
-              key={card.title}
-              style={{
-                padding: isMobile ? "20px 20px 18px" : "28px 28px 24px",
-                borderRight: !isMobile && i < 2 ? "1px solid rgba(0,0,0,0.08)" : undefined,
-                borderBottom: isMobile && i < 2 ? "1px solid rgba(0,0,0,0.08)" : undefined,
-              }}
-            >
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "1.05rem", color: "#0d1a0d", margin: "0 0 10px" }}>{card.title}</h3>
-              <p style={{ ...inter, fontSize: "0.82rem", color: "#555", lineHeight: 1.6, margin: "0 0 18px" }}>{card.desc}</p>
-              {card.primary
-                ? <DarkBtn href={card.href}>{card.cta} <ArrowUpRight size={13} /></DarkBtn>
-                : <TextLink href={card.href}>{card.cta} <ArrowUpRight size={13} /></TextLink>
-              }
-            </div>
-          ))}
-        </div>
+        <LimeBtn href="/programs">Explore Programs <ArrowUpRight size={14} /></LimeBtn>
+        <DarkBtn href="/community">Join the Community <ArrowUpRight size={13} /></DarkBtn>
       </div>
     </div>
   );
