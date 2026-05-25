@@ -540,12 +540,21 @@ function CTAFooter() {
           <span style={{ ...inter, fontWeight: 700, fontSize: "0.85rem", color: "#fff" }}>WyNcelerator</span>
         </div>
         <span style={{ ...inter, fontSize: "0.72rem", color: "rgba(255,255,255,0.35)" }}>© 2026 WyNcelerator. All rights reserved.</span>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
           {[Linkedin, Twitter, Instagram].map((Icon, i) => (
             <a key={i} style={{ color: "rgba(255,255,255,0.4)", cursor: "pointer" }}><Icon size={14} /></a>
           ))}
-          {["Privacy", "Terms", "Contact"].map((link) => (
-            <span key={link} style={{ ...inter, fontSize: "0.72rem", color: "rgba(255,255,255,0.4)", cursor: "pointer" }}>{link}</span>
+          <div style={{ width: 1, height: 14, background: "rgba(255,255,255,0.12)" }} />
+          {[
+            { label: "About Us", href: "/about" },
+            { label: "FAQ", href: "/faq" },
+            { label: "Programs", href: "/programs" },
+            { label: "Contact", href: "/contact" },
+          ].map(({ label, href }) => (
+            <a key={label} href={href} style={{ ...inter, fontSize: "0.72rem", color: "rgba(255,255,255,0.5)", textDecoration: "none", cursor: "pointer" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "rgba(255,255,255,0.85)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.5)")}
+            >{label}</a>
           ))}
         </div>
       </div>

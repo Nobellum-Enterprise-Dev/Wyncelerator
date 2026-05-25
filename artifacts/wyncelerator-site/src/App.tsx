@@ -6,6 +6,7 @@ import Apply from "@/pages/Apply";
 import Community from "@/pages/Community";
 import Resources from "@/pages/Resources";
 import Contact from "@/pages/Contact";
+import Faq from "@/pages/Faq";
 
 function NotFound() {
   return (
@@ -31,6 +32,7 @@ function Router() {
       <Route path="/community" component={Community} />
       <Route path="/resources" component={Resources} />
       <Route path="/contact" component={Contact} />
+      <Route path="/faq" component={Faq} />
       <Route component={NotFound} />
     </Switch>
   );
