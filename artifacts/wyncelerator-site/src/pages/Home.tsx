@@ -353,52 +353,6 @@ function Partners() {
   );
 }
 
-/* ── How It Works ───────────────────────────────────────────────── */
-
-function HowItWorks() {
-  const isMobile = useIsMobile();
-  const steps = [
-    { num: "01", title: "Apply", desc: "Tell us about your vision. We review applications and select founders committed to building sustainable, ambitious ventures." },
-    { num: "02", title: "Join the Community", desc: "Connect with mentors, peers, and our ecosystem. Attend workshops, events, and gain exposure to the WyNcelerator network." },
-    { num: "03", title: "Build & Scale", desc: "Develop your business with structured support, strategic advisory, and access to capital. We're with you every step." },
-    { num: "04", title: "Launch & Grow", desc: "Take your venture to market. Access investors, partnerships, and new markets. Your success is our mission." },
-  ];
-  return (
-    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel>Your Journey</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 32px", maxWidth: 420 }}>
-          Your path to growth.
-        </h2>
-        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: 16 }}>
-          {steps.map((s, i) => (
-            <div key={s.num} style={{ position: "relative" }}>
-              {!isMobile && i < 3 && (
-                <div style={{
-                  position: "absolute", top: 20, left: "calc(100% + 8px)", width: "calc(100% - 16px)",
-                  height: 1, background: "rgba(0,0,0,0.12)", zIndex: 0,
-                }} />
-              )}
-              <div style={{
-                width: 40, height: 40, borderRadius: "50%",
-                background: NAV_BG, display: "flex", alignItems: "center", justifyContent: "center",
-                marginBottom: 14, position: "relative", zIndex: 1,
-              }}>
-                <span style={{ ...inter, fontWeight: 700, fontSize: "0.75rem", color: GOLD }}>{s.num}</span>
-              </div>
-              <h3 style={{ ...inter, fontWeight: 700, fontSize: "0.92rem", color: NAV_BG, margin: "0 0 8px" }}>{s.title}</h3>
-              <p style={{ ...inter, fontSize: "0.78rem", color: "#555", lineHeight: 1.6, margin: 0 }}>{s.desc}</p>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 36, display: "flex", gap: 14, flexWrap: "wrap" }}>
-          <LimeBtn href="/apply">Apply Now <ArrowUpRight size={14} /></LimeBtn>
-          <DarkBtn href="/contact">Schedule a Call <ArrowUpRight size={13} /></DarkBtn>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 
 /* ── FAQ ────────────────────────────────────────────────────────── */
@@ -532,7 +486,7 @@ export default function Home() {
       <WhoWeServe />
       <Leadership />
       <Partners />
-      <HowItWorks />
+
 
       <FAQ />
       <CTAFooter />
