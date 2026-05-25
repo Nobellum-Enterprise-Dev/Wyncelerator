@@ -141,7 +141,7 @@ function WhatMakesUsDifferent() {
     { icon: Globe, title: "Cross-Border by Design", desc: "Think and build internationally from day one. We connect founders to the Canadian market while fostering global collaboration." },
     { icon: Users, title: "Diaspora-Powered Network", desc: "Leverage connections across communities, industries, and geographies. Real relationships unlock real opportunities." },
     { icon: Zap, title: "Real Access, Not Just Education", desc: "Beyond learning, gain direct access to ecosystems, partners, and opportunities that drive measurable business growth." },
-    { icon: Heart, title: "Integrated Support Model", desc: "Community + capital + mentorship working together. Holistic founder support that understands both ambition and humanity." },
+    { icon: Heart, title: "Community-Driven Growth", desc: "Mentorship, collaboration, and long-term ecosystem building, not just short-term programming." },
   ];
   return (
     <section style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
