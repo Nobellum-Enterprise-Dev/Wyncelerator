@@ -482,7 +482,7 @@ function CTAFooter() {
       <div style={{ maxWidth: 600, margin: "0 auto" }}>
         <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(2rem,4vw,3rem)", color: "#fff", lineHeight: 1.1, letterSpacing: "-0.03em", margin: "0 0 16px" }}>
           Ready to build<br />
-          <span style={{ color: GOLD, fontStyle: "italic" }}>your future?</span>
+          <span style={{ color: GOLD, fontStyle: "italic" }}>beyond borders?</span>
         </h2>
         <p style={{ ...inter, fontSize: "0.9rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.65, margin: "0 auto 32px", maxWidth: 440 }}>
           Join a community of ambitious founders building global ventures with WyNcelerator's support, network, and capital access.
