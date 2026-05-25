@@ -373,7 +373,7 @@ function Leadership() {
     { name: "Nursel Atar", title: "Founder & Chair", role: "35 yrs international law | CTBC WoN Founder", bio: "Legal powerhouse with deep expertise in cross-border transactions. The visionary behind WyNcelerator's mission to empower women founders globally.", photo: nurselPhoto },
     { name: "Malcolm Wright", title: "Vice Chair", role: "Co-Founder Nobellum | Founder Wrightway Education", bio: "Partnership architect focused on international collaboration and accessible learning. Brings strategic business development to every ecosystem he builds.", photo: malcolmPhoto },
     { name: "Sedef Akinli Kocak, PhD", title: "Director", role: "AI Director, Vector Institute | Adjunct Prof., Ontario Tech", bio: "Canada's Top 25 Women in AI. AI researcher and workforce capacity builder bringing cutting-edge tech insight and responsible innovation leadership.", photo: sedefPhoto },
-    { name: "Bilge Isikdogan", title: "Director", role: "Educator | Strategic Consultant | Community Builder", bio: "Toronto-based consultant at the intersection of international business and community. Passionate about accessible pathways for underrepresented founders.", photo: bilgePhoto },
+    { name: "Bilge Isikdogan", title: "Director", role: "Educator | Strategic Consultant | Community Builder", bio: "Toronto-based strategist and community builder working at the intersection of entrepreneurship, international business, and ecosystem development.", photo: bilgePhoto },
   ];
   return (
     <section id="leadership" style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
