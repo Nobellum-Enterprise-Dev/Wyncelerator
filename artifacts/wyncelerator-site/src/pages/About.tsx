@@ -167,47 +167,31 @@ function WhatMakesUsDifferent() {
   );
 }
 
-function OurStory() {
-  const timeline = [
-    { year: "2018", title: "The Spark", desc: "Nursel Atar founds the Canada-Turkey Business Council Women's Network (CTBC WoN), connecting women entrepreneurs across two countries and cultures." },
-    { year: "2020", title: "Cross-Border Begins", desc: "First cohort of cross-border founder exchanges between Canada and Türkiye. The model works — founders gain networks and markets they couldn't access alone." },
-    { year: "2022", title: "WyNcelerator is Born", desc: "The accelerator is formally launched. The team grows to include Malcolm Wright, Dr. Sedef Akinli Kocak, and Bilge Isikdogan — bringing AI, education, and business strategy to the mission." },
-    { year: "2023", title: "Ecosystem Expands", desc: "Partnerships with Vector Institute, DMZ, and the Turkish Consulate formalized. Trade missions to Türkiye launch. Capital access programs begin." },
-    { year: "2024", title: "200+ Founders", desc: "The community surpasses 200 supported founders across six programs. $2M+ in capital facilitated. WyNcelerator becomes recognized as a leading cross-border accelerator." },
-    { year: "2025+", title: "Going Global", desc: "New markets, new programs, new cohorts. The next phase: scaling the model to more countries, more capital, and more doors opened for underrepresented founders worldwide." },
+function WhyWeExist() {
+  const paragraphs = [
+    "Too many talented founders lack access to the networks, mentorship, capital, and international opportunities needed to grow.",
+    "WyNcelerator was created to help close that gap — especially for women, youth entrepreneurs, startups, newcomers, diaspora communities, and globally minded founders building across borders.",
+    "We believe innovation should not depend on geography, background, or who already has access to the room.",
+    "Our goal is simple: create meaningful pathways for ambitious founders to build, connect, and grow globally.",
   ];
   return (
     <section style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <SectionLabel>Our Story</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 14px", maxWidth: 520 }}>
-          Built from conviction, not convention.
-        </h2>
-        <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 0 44px", maxWidth: 520 }}>
-          WyNcelerator didn't begin as a business plan. It began as a belief that the right connection, at the right moment, changes everything.
-        </p>
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{
-            position: "absolute", left: 27, top: 8, bottom: 8, width: 1,
-            background: SAND,
-          }} />
-          {timeline.map(({ year, title, desc }) => (
-            <div key={year} style={{ display: "flex", gap: 20, alignItems: "flex-start" }}>
-              <div style={{
-                flexShrink: 0, minWidth: 56, background: GOLD,
-                borderRadius: 999, padding: "5px 10px", textAlign: "center",
-                zIndex: 1,
-              }}>
-                <span style={{ ...inter, fontWeight: 700, fontSize: "0.7rem", color: NAV_BG }}>{year}</span>
-              </div>
-              <div style={{
-                background: CREAM, borderRadius: 12, padding: "18px 22px", flex: 1,
-                border: `1px solid ${SAND}`,
-              }}>
-                <h4 style={{ ...inter, fontWeight: 700, fontSize: "0.95rem", color: NAV_BG, margin: "0 0 6px" }}>{title}</h4>
-                <p style={{ ...inter, fontSize: "0.83rem", color: "#555", lineHeight: 1.65, margin: 0 }}>{desc}</p>
-              </div>
-            </div>
+      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
+        <div>
+          <SectionLabel>Why WyNcelerator Exists</SectionLabel>
+          <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 0" }}>
+            Built to close the gap.
+          </h2>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          {paragraphs.map((p, i) => (
+            <p key={i} style={{
+              ...inter, fontSize: "0.9rem", color: i === 2 ? NAV_BG : "#555",
+              lineHeight: 1.75, margin: 0,
+              fontWeight: i === 2 ? 600 : 400,
+              borderLeft: i === 2 ? `3px solid ${GOLD}` : undefined,
+              paddingLeft: i === 2 ? 16 : undefined,
+            }}>{p}</p>
           ))}
         </div>
       </div>
@@ -507,7 +491,7 @@ export default function About() {
         <Hero />
         <MissionVision />
         <WhatMakesUsDifferent />
-        <OurStory />
+        <WhyWeExist />
         <Values />
         <CohortPhotoStrip />
         <GlobalPresence />
