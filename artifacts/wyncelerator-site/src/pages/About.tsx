@@ -286,43 +286,6 @@ function CohortPhotoStrip() {
   );
 }
 
-function Impact() {
-  const stats = [
-    { value: "200+", label: "Founders Supported" },
-    { value: "$2M+", label: "Capital Facilitated" },
-    { value: "6", label: "Program Pathways" },
-    { value: "3+", label: "Countries Connected" },
-    { value: "50+", label: "Mentor Network" },
-    { value: "98%", label: "Would Recommend" },
-  ];
-  return (
-    <section style={{ background: "#fff", padding: "72px 2.5rem", borderTop: `1px solid ${SAND}` }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
-        <SectionLabel>Our Impact</SectionLabel>
-        <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.6rem)", color: NAV_BG, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 40px" }}>
-          The numbers speak for themselves.
-        </h2>
-        <div style={{
-          display: "grid", gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 0, background: "#fff", borderRadius: 14, border: `1px solid ${SAND}`, overflow: "hidden",
-          maxWidth: 800, margin: "0 auto",
-        }}>
-          {stats.map((s, i) => (
-            <div key={s.label} style={{
-              padding: "32px 24px", textAlign: "center",
-              borderRight: i % 3 < 2 ? `1px solid ${SAND}` : undefined,
-              borderBottom: i < 3 ? `1px solid ${SAND}` : undefined,
-            }}>
-              <div style={{ ...inter, fontWeight: 800, fontSize: "2rem", color: GOLD, letterSpacing: "-0.03em", lineHeight: 1 }}>{s.value}</div>
-              <div style={{ ...inter, fontSize: "0.75rem", color: "#888", marginTop: 6 }}>{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function GlobalPresence() {
   const regions: { flag: string | ElementType; country: string; role: string; desc: string }[] = [
     { flag: "🇨🇦", country: "Canada", role: "Headquarters", desc: "Toronto-based operations, DMZ partnership, and the heart of our founder community. Canada is the anchor." },
@@ -547,7 +510,6 @@ export default function About() {
         <OurStory />
         <Values />
         <CohortPhotoStrip />
-        <Impact />
         <GlobalPresence />
         <Leadership />
         <PartnersSection />
