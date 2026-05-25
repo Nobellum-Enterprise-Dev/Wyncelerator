@@ -339,7 +339,7 @@ function GlobalPresence() {
             Cross-border, by design.
           </h2>
           <p style={{ ...inter, fontSize: "0.88rem", color: "#888", lineHeight: 1.65, margin: "0 auto", maxWidth: 480 }}>
-            WyNcelerator is rooted in Canada but built for the world. Our programs, networks, and partnerships span borders.
+            WyNcelerator is rooted in Canada and connected globally through diaspora networks, strategic partnerships, and cross-border collaboration.
           </p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 16 }}>
