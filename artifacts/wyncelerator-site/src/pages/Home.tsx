@@ -316,7 +316,7 @@ function Leadership() {
 function Partners() {
   const isMobile = useIsMobile();
   return (
-    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px", borderTop: `1px solid ${SAND}` }}>
+    <section style={{ background: CREAM, padding: isMobile ? "48px 16px" : "80px 48px", borderTop: "1px solid #D9CFC1" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <SectionLabel>Global Network</SectionLabel>
         <h2 style={{ ...inter, fontWeight: 800, fontSize: "clamp(1.8rem,3.5vw,2.8rem)", color: NAV_BG, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 16px", maxWidth: 480 }}>
