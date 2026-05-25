@@ -137,28 +137,15 @@ function Hero() {
           </div>
           <h1 style={{
             ...inter,
-            fontSize: isMobile ? "2rem" : "clamp(2.4rem, 5vw, 3.8rem)",
-            fontWeight: 800, lineHeight: 1.1,
+            fontSize: isMobile ? "1.75rem" : "clamp(2rem, 4vw, 3.2rem)",
+            fontWeight: 800, lineHeight: 1.12,
             color: "#fff", margin: 0,
             letterSpacing: "-0.02em",
+            maxWidth: 600,
           }}>
-            The accelerator<br />
-            that helps women<br />
-            founders{" "}
-            <span style={{ color: GOLD, fontStyle: "italic" }}>build global</span>
-            <br />ventures.
+            A cross-border innovation and entrepreneurship ecosystem for women, youth, startups, and{" "}
+            <span style={{ color: GOLD, fontStyle: "italic" }}>globally minded founders.</span>
           </h1>
-          <p style={{
-            ...inter,
-            fontSize: isMobile ? "0.85rem" : "0.97rem",
-            color: "rgba(255,255,255,0.75)",
-            lineHeight: 1.6,
-            margin: "14px 0 0",
-            maxWidth: 520,
-            fontWeight: 400,
-          }}>
-            A cross-border innovation and entrepreneurship ecosystem for women, youth, startups, and globally minded founders.
-          </p>
           <p style={{
             ...inter,
             fontSize: isMobile ? "0.78rem" : "0.85rem",
