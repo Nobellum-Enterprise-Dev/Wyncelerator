@@ -40,8 +40,8 @@ export function LaunchifyNav() {
               <path d="M11 2C6.5 2 3 6 3 11s3.5 9 8 9 8-4 8-9-3.5-9-8-9z" fill={GOLD} opacity="0.9" />
               <path d="M8 11l2 2 4-4" stroke="#F4EFE8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span style={{ ...inter, fontWeight: 700, fontSize: "1.05rem", color: NAV_BG, letterSpacing: "-0.02em" }}>
-              WyNcelerator
+            <span style={{ ...inter, fontWeight: 700, fontSize: "0.9rem", color: NAV_BG, letterSpacing: "0.08em" }}>
+              WYNCELERATOR
             </span>
           </div>
         </Link>
