@@ -73,7 +73,7 @@ function Hero() {
           <span style={{ color: GOLD, fontStyle: "italic" }}>A movement.</span>
         </h1>
         <p style={{ ...inter, fontWeight: 400, fontSize: "0.92rem", color: "rgba(255,255,255,0.7)", marginTop: 14, maxWidth: 500, lineHeight: 1.65 }}>
-          WyNcelerator exists to close the gap between ambition and opportunity — for women founders, youth entrepreneurs, newcomers, and diaspora builders. We don't just educate. We open doors.
+          WyNcelerator exists to close the gap between ambition and opportunity, for women founders, youth entrepreneurs, newcomers, and diaspora builders. We don't just educate founders. We connect them to real opportunities.
         </p>
       </div>
     </div>
