@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
-import LaunchifyNav from "@/components/LaunchifyNav";
+import { LaunchifyNav } from "@/components/LaunchifyNav";
 
 const NAV_BG = "#1F4E79";
 const GOLD = "#C6A75C";
